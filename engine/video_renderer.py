@@ -39,6 +39,25 @@ NASA_SEARCH_API = "https://images-api.nasa.gov/search"
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 WIKIPEDIA_SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary"
 WIKIPEDIA_SEARCH_API = "https://en.wikipedia.org/w/api.php"
+ARCHIVE_SEARCH_API = "https://archive.org/advancedsearch.php"
+ARCHIVE_META_API = "https://archive.org/metadata"
+VERIFIED_ARCHIVE_COLLECTIONS = "(prelinger OR fedflix OR usnationalarchives OR nasa)"
+
+GENERIC_MATCH_WORDS = {
+    "white", "black", "red", "blue", "green", "yellow", "dark", "light",
+    "house", "home", "boost", "fast", "big", "new", "old", "high", "low",
+    "world", "time", "year", "years", "people", "man", "woman", "car",
+    "road", "street", "wall", "door", "day", "night", "city", "work",
+    "life", "power", "open", "real", "free", "best", "top", "first",
+    "last", "more", "next", "great", "good", "bad", "long", "short",
+    "action", "dramatic", "massive", "huge", "secret", "hidden", "future",
+}
+
+OFF_TOPIC_VIDEO_WORDS = {
+    "porsche", "ferrari", "lamborghini", "sports car", "luxury car", "car door",
+    "makeup", "lipstick", "wedding", "bride", "groom", "graffiti", "street mural",
+    "latte", "espresso", "yoga", "massage", "manicure", "haircut", "selfie",
+}
 
 HTTP_HEADERS = {
     "User-Agent": "AetherStudioUS/5.3 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
@@ -79,6 +98,7 @@ SKIP_IMG_WORDS = {
     "motherboard", "pcb", "circuit board", "guitar", "concert", "singer",
     "bill nelson", "nelson", "senator", "headshot", "official portrait", "administrator",
     "diagram", "mmsev", "statue", "sculpture", "mural", "museum", "louvre", "glasses", "laptop",
+    "dsn", "50 years", "anniversary", "deep space network", "graffiti", "street art", "porsche", "sports car",
 }
 
 SPACE_KEYWORDS = {
@@ -144,6 +164,25 @@ def _clean_tts_text(text: str) -> str:
         "2029": "twenty twenty nine",
     }
     out = re.sub(r"\b(202[0-9])\b", lambda m: year_words[m.group(1)], out)
+
+    # Natural American spoken years (1900-1999): "1972" -> "nineteen seventy two"
+    _ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    _teens = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+    _tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+    def _speak_1900s(m: re.Match) -> str:
+        yy = int(m.group(1)[2:])
+        if yy == 0:
+            return "nineteen hundred"
+        if yy < 10:
+            return f"nineteen oh {_ones[yy]}"
+        if yy < 20:
+            return f"nineteen {_teens[yy - 10]}"
+        t_word = _tens[yy // 10]
+        o_word = _ones[yy % 10]
+        return f"nineteen {t_word} {o_word}".strip()
+
+    out = re.sub(r"\b(19[0-9]{2})\b", _speak_1900s, out)
     return out
 
 
@@ -343,21 +382,69 @@ def _download_file(url: str, out_path: Path, min_bytes: int = 18_000) -> bool:
         return False
 
 
-def _clip_relevance_score(title: str, desc: str, tags_text: str, query_words: list[str]) -> int:
+def _clip_relevance_score(
+    title: str, desc: str, tags_text: str, query_words: list[str], topic_words: list[str] | None = None
+) -> int:
     blob = f"{title} {desc} {tags_text}".lower()
     if not _is_brand_safe(blob) or any(bad in blob for bad in AD_BLOCK_WORDS):
         return -100
+    topic_blob = " ".join(topic_words or query_words).lower()
+    for off in OFF_TOPIC_VIDEO_WORDS:
+        if off in blob and off not in topic_blob:
+            return -100
     score = 0
+    domain_hits = 0
+    t_low = title.lower()
+    tg_low = tags_text.lower()
+    d_low = desc.lower()
     for w in query_words:
-        if re.search(rf"\b{re.escape(w)}\b", title.lower()):
-            score += 5
-        elif w in title.lower():
+        is_generic = w in GENERIC_MATCH_WORDS
+        if re.search(rf"\b{re.escape(w)}\b", t_low):
+            score += 1 if is_generic else 6
+            if not is_generic:
+                domain_hits += 1
+        elif w in t_low and not is_generic:
             score += 3
-        elif re.search(rf"\b{re.escape(w)}\b", tags_text.lower()):
+            domain_hits += 1
+        elif re.search(rf"\b{re.escape(w)}\b", tg_low):
+            score += 1 if is_generic else 3
+            if not is_generic:
+                domain_hits += 1
+        elif re.search(rf"\b{re.escape(w)}\b", d_low) and not is_generic:
             score += 2
-        elif w in desc.lower():
-            score += 1
+            domain_hits += 1
+    if domain_hits == 0:
+        return 0
+    if topic_words:
+        for tw in topic_words:
+            if tw not in GENERIC_MATCH_WORDS and re.search(rf"\b{re.escape(tw)}\b", blob):
+                score += 3
     return score
+
+
+def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 2.0, max_dur: float = 7.5) -> bool:
+    """Fast HTTP-range video grab (fetches only ~2-4 MB instead of full 200 MB NASA/Archive/Wikimedia files)."""
+    try:
+        cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-user_agent", HTTP_HEADERS["User-Agent"],
+            "-ss", f"{seek_s:.1f}", "-i", url,
+            "-t", f"{max_dur:.1f}", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            str(out_path),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=28)
+        if res.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
+            return True
+        if seek_s > 0.0:
+            cmd[cmd.index("-ss") + 1] = "0.0"
+            res2 = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+            if res2.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
+                return True
+    except Exception as exc:
+        print(f"[renderer] Remote video slice skipped ({url[:55]}...): {exc}")
+    out_path.unlink(missing_ok=True)
+    return False
 
 
 def _is_good_photo_meta(url: str, title: str = "", desc: str = "") -> bool:
@@ -383,7 +470,7 @@ def _validate_image(path: Path) -> bool:
 # VIDEO PROVIDERS (STRICT MATCH)
 # -----------------------------
 
-def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str) -> dict | None:
+def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str, topic_words: list[str] | None = None) -> dict | None:
     api_key = os.environ.get("COVERR_API_KEY", "").strip()
     if not api_key:
         return None
@@ -418,8 +505,8 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
             if vid_id in used_ids:
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
-            rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words)
-            if rel >= 4:
+            rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words, topic_words)
+            if rel >= 6:
                 scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
 
@@ -484,6 +571,212 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
                     "license": "Pixabay License (Free Commercial)",
                     "source_url": vid.get("pageURL", "https://pixabay.com"),
                 }
+    return None
+
+def fetch_nasa_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str, topic_words: list[str] | None = None) -> dict | None:
+    """Fetches real 100% Public-Domain 1080p/720p MP4 footage from NASA Image & Video Library (no extra key)."""
+    key = f"nasa_vid:{query.lower().strip()}"
+    if key not in cache:
+        items = []
+        try:
+            r = requests.get(
+                NASA_SEARCH_API,
+                params={"q": query, "media_type": "video", "page_size": 10},
+                headers=HTTP_HEADERS,
+                timeout=15,
+            )
+            if r.status_code == 200:
+                items = (r.json().get("collection") or {}).get("items") or []
+        except Exception as exc:
+            print(f"[renderer] NASA Video skipped for '{query}': {exc}")
+        cache[key] = items
+
+    q_words = _extract_keywords(query, limit=4)
+    for item in cache[key]:
+        data = (item.get("data") or [{}])[0]
+        nasa_id = str(data.get("nasa_id") or "")
+        vid_key = f"nasav:{nasa_id}"
+        title = str(data.get("title") or "")
+        desc = str(data.get("description") or "")
+        if not nasa_id or vid_key in used_ids:
+            continue
+        if any(b in f"{title} {desc}".lower() for b in ("interview", "press conference", "briefing", "panel", "q&a", "webinar", "livestream")):
+            continue
+        rel = _clip_relevance_score(title, desc, " ".join(data.get("keywords") or []), q_words, topic_words)
+        if rel < 5:
+            continue
+        coll_href = item.get("href", "")
+        if not coll_href:
+            continue
+        try:
+            cr = requests.get(coll_href, headers=HTTP_HEADERS, timeout=10)
+            if cr.status_code != 200 or not isinstance(cr.json(), list):
+                continue
+            mp4s = [u for u in cr.json() if isinstance(u, str) and u.lower().endswith(".mp4")]
+            if not mp4s:
+                continue
+            chosen = (
+                next((u for u in mp4s if "~medium.mp4" in u.lower()), None)
+                or next((u for u in mp4s if "~small.mp4" in u.lower()), None)
+                or next((u for u in mp4s if "~mobile.mp4" in u.lower()), None)
+                or mp4s[0]
+            )
+            if _grab_remote_video_slice(chosen, out_path, seek_s=4.0, max_dur=7.5):
+                used_ids.add(vid_key)
+                print(f"[renderer] {label}: NASA VIDEO '{title[:40]}' (score={rel})")
+                return {
+                    "type": "Video Clip", "query": query, "provider": "NASA Video",
+                    "license": "Public Domain (NASA Media Guidelines)",
+                    "source_url": f"https://images.nasa.gov/details/{nasa_id}",
+                }
+        except Exception as exc:
+            print(f"[renderer] NASA Video manifest skipped ({nasa_id}): {exc}")
+    return None
+
+
+def fetch_wikimedia_video(query: str, anchor_words: list[str], out_path: Path, used_ids: set[str], cache: dict, label: str) -> dict | None:
+    """Fetches real commercial-safe CC0/PD/CC-BY video clips from Wikimedia Commons (all niches, zero API key)."""
+    q_words = _extract_keywords(query, limit=4)
+    if not q_words:
+        return None
+    wm_key = f"wmv:{query.lower().strip()}"
+    if wm_key not in cache:
+        hits = []
+        try:
+            r = requests.get(
+                WIKIMEDIA_API,
+                params={
+                    "action": "query", "format": "json", "generator": "search",
+                    "gsrsearch": f"{query} filetype:video", "gsrnamespace": "6", "gsrlimit": "8",
+                    "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+                },
+                headers=HTTP_HEADERS,
+                timeout=15,
+            )
+            if r.status_code == 200:
+                for page in ((r.json().get("query") or {}).get("pages") or {}).values():
+                    title = str(page.get("title") or "")
+                    infos = page.get("imageinfo") or []
+                    if not infos:
+                        continue
+                    info = infos[0]
+                    mime = str(info.get("mime") or "")
+                    if not mime.startswith("video/"):
+                        continue
+                    if (info.get("width") or 0) < 640:
+                        continue
+                    ext = info.get("extmetadata") or {}
+                    lic = str((ext.get("LicenseShortName") or {}).get("value", "")).lower()
+                    if any(bad in lic for bad in ("nc", "nd", "copyrighted", "fair use")):
+                        continue
+                    if not any(ok in lic for ok in ("cc0", "public domain", "pd", "cc by", "cc-by")):
+                        continue
+                    desc = str((ext.get("ImageDescription") or {}).get("value", ""))
+                    cats = str((ext.get("Categories") or {}).get("value", ""))
+                    url = info.get("url") or ""
+                    if not url:
+                        continue
+                    rel = _clip_relevance_score(title, desc, cats, q_words, anchor_words)
+                    if rel >= 6:
+                        hits.append({
+                            "rel": rel, "url": url, "title": title,
+                            "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
+                        })
+        except Exception as exc:
+            print(f"[renderer] Wikimedia Video skipped for '{query}': {exc}")
+        hits.sort(key=lambda x: x["rel"], reverse=True)
+        cache[wm_key] = hits
+
+    for item in cache[wm_key][:3]:
+        vid_key = f"wmv:{item['url']}"
+        if vid_key in used_ids:
+            continue
+        if _grab_remote_video_slice(item["url"], out_path, seek_s=2.0, max_dur=7.5):
+            used_ids.add(vid_key)
+            print(f"[renderer] {label}: Wikimedia VIDEO '{item['title'][:40]}' (score={item['rel']})")
+            return {
+                "type": "Video Clip", "query": query, "provider": "Wikimedia Commons Video",
+                "license": "Free / Creative Commons (Wikimedia)",
+                "source_url": item["page_url"],
+            }
+    return None
+
+
+def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: Path, used_ids: set[str], cache: dict, label: str) -> dict | None:
+    """STRICT VERIFIED MODE: Only institutional Public Domain collections (Prelinger, FedFlix, US National Archives, NASA)."""
+    q_words = [w for w in _extract_keywords(query, limit=3) if w not in GENERIC_MATCH_WORDS]
+    if not q_words:
+        return None
+    ia_q = " ".join(q_words[:2])
+    ia_key = f"ia_verified:{ia_q.lower()}"
+    if ia_key not in cache:
+        docs = []
+        try:
+            solr = (
+                f'collection:{VERIFIED_ARCHIVE_COLLECTIONS} '
+                f'AND title:({ia_q}) AND mediatype:movies '
+                f'AND licenseurl:(*publicdomain* OR *zero*)'
+            )
+            r = requests.get(
+                ARCHIVE_SEARCH_API,
+                params={
+                    "q": solr, "fl[]": ["identifier", "title", "description", "licenseurl", "collection"],
+                    "sort[]": "downloads desc", "rows": "6", "output": "json",
+                },
+                headers=HTTP_HEADERS,
+                timeout=15,
+            )
+            if r.status_code == 200:
+                docs = ((r.json().get("response") or {}).get("docs") or [])
+        except Exception as exc:
+            print(f"[renderer] Internet Archive Verified skipped for '{ia_q}': {exc}")
+        cache[ia_key] = docs
+
+    allowed_cols = {"prelinger", "fedflix", "usnationalarchives", "nasa"}
+    for doc in cache[ia_key][:4]:
+        ident = str(doc.get("identifier") or "")
+        vid_key = f"ia:{ident}"
+        if not ident or vid_key in used_ids:
+            continue
+        # Double-verify institutional collection membership & explicit publicdomain/zero license
+        cols = doc.get("collection") or []
+        if isinstance(cols, str):
+            cols = [cols]
+        if not any(str(c).lower() in allowed_cols for c in cols):
+            continue
+        lic_url = str(doc.get("licenseurl") or "").lower()
+        if not ("publicdomain" in lic_url or "/zero/" in lic_url):
+            continue
+        title = str(doc.get("title") or "")
+        desc = str(doc.get("description") or "")
+        rel = _clip_relevance_score(title, desc, "", q_words, anchor_words)
+        if rel < 6:
+            continue
+        try:
+            mr = requests.get(f"{ARCHIVE_META_API}/{quote(ident)}", headers=HTTP_HEADERS, timeout=12)
+            if mr.status_code != 200:
+                continue
+            files = mr.json().get("files") or []
+            mp4_files = [
+                f for f in files
+                if str(f.get("name", "")).lower().endswith((".mp4", ".webm"))
+                and int(float(f.get("width") or 0)) >= 480
+            ]
+            if not mp4_files:
+                continue
+            mp4_files.sort(key=lambda f: int(float(f.get("width") or 0)), reverse=True)
+            chosen_name = mp4_files[0]["name"]
+            dl_url = f"https://archive.org/download/{quote(ident)}/{quote(chosen_name)}"
+            if _grab_remote_video_slice(dl_url, out_path, seek_s=8.0, max_dur=7.5):
+                used_ids.add(vid_key)
+                print(f"[renderer] {label}: Verified Archive VIDEO '{title[:40]}' (score={rel})")
+                return {
+                    "type": "Video Clip", "query": ia_q, "provider": "Internet Archive (Verified PD)",
+                    "license": "Public Domain (Internet Archive - Verified)",
+                    "source_url": f"https://archive.org/details/{ident}",
+                }
+        except Exception as exc:
+            print(f"[renderer] Internet Archive metadata skipped ({ident}): {exc}")
     return None
 
 
@@ -599,10 +892,13 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
         cache[cache_key] = results
         time.sleep(0.15)
 
+    q_words = _extract_keywords(query, limit=4)
     for item in cache[cache_key]:
         img_id = item.get("id", "")
         desc = str(item.get("alt_description") or item.get("description") or "")
         if not img_id or f"us:{img_id}" in used_urls or not _is_good_photo_meta(img_id, desc, ""):
+            continue
+        if q_words and _clip_relevance_score(desc, "", "", q_words) < 3:
             continue
         raw_u = (item.get("urls") or {}).get("raw")
         url = (
@@ -787,26 +1083,32 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
         canvas.save(prepared_png, optimize=False)
 
     frames = max(15, int(round(duration * 30)))
-    mode = cut_index % 3
+    mode = cut_index % 4
     if mode == 0:
-        # Smooth cinematic push-in
-        z_expr = "min(zoom+0.0022,1.15)"
+        # Punchy documentary push-in
+        z_expr = "min(zoom+0.0032,1.18)"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
     elif mode == 1:
-        # Gentle pan left-to-right at 1.12x
-        z_expr = "1.12"
+        # Smooth pan left-to-right at 1.14x
+        z_expr = "1.14"
         x_expr = f"(iw-iw/zoom)*on/{frames}"
         y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 2:
+        # Smooth pan right-to-left at 1.14x
+        z_expr = "1.14"
+        x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
+        y_expr = "ih/2-(ih/zoom/2)"
     else:
-        # Smooth cinematic pull-out
-        z_expr = "if(eq(on,1),1.15,max(1.0,zoom-0.0022))"
+        # Punchy pull-out reveal
+        z_expr = "if(eq(on,1),1.18,max(1.0,zoom-0.0032))"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
 
     vf = (
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
         f"d={frames}:s={width}x{height}:fps=30,"
+        f"fade=t=in:st=0:d=0.14,"
         f"unsharp=5:5:0.75:5:5:0.0,eq=contrast=1.06:saturation=1.10,format=yuv420p"
     )
     run_ffmpeg([
@@ -901,27 +1203,48 @@ def _resolve_smart_cut(
 ) -> tuple[dict | None, str]:
     q0 = queries[0] if queries else "news"
 
-    # Motion-Video-First mixing: alternate moving Coverr HD clips with crisp HD photos to avoid slideshow look
-    prefer_motion = (".1 " in label) or (".2 " in label and vtype != "space_nasa")
+    # All-Niche Real-Motion-First routing (NASA Video + Wikimedia Video + Strict Verified Archive + Strict Coverr)
+    is_opening = label.startswith("Scene 1.")
+    prefer_motion = is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa")
     if vtype == "space_nasa":
-        order = ["coverr", "nasa", "wikimedia", "unsplash"] if prefer_motion else ["nasa", "coverr", "wikimedia", "unsplash"]
+        order = (
+            ["nasa_video", "wikimedia_video", "nasa", "archive_video", "coverr", "wikimedia", "unsplash"]
+            if prefer_motion
+            else ["nasa", "nasa_video", "wikimedia_video", "wikimedia", "unsplash"]
+        )
     elif vtype == "real_photo":
-        order = ["coverr", "wikimedia", "unsplash", "cf_ai"] if prefer_motion else ["wikimedia", "coverr", "unsplash", "cf_ai"]
+        order = (
+            ["wikimedia_video", "coverr", "archive_video", "wikimedia", "unsplash", "cf_ai"]
+            if prefer_motion
+            else ["wikimedia", "wikimedia_video", "coverr", "unsplash", "cf_ai"]
+        )
     elif vtype == "aesthetic_photo":
-        order = ["coverr", "unsplash", "wikimedia", "cf_ai"]
+        order = ["coverr", "wikimedia_video", "unsplash", "wikimedia", "cf_ai"]
     elif vtype == "ai_art":
-        order = ["cf_ai", "coverr", "unsplash", "wikimedia"]
-    else:  # stock_video
-        order = ["coverr", "unsplash", "wikimedia", "cf_ai"]
+        order = ["cf_ai", "coverr", "wikimedia_video", "unsplash", "wikimedia"]
+    else:  # stock_video (Tech, Finance, History, Gaming, World News)
+        order = ["coverr", "wikimedia_video", "archive_video", "unsplash", "wikimedia", "cf_ai"]
 
     for q in queries:
         for provider in order:
-            if provider == "nasa":
+            if provider == "nasa_video":
+                meta = fetch_nasa_video(q, raw_vid, used_vid_ids, cache, label, topic_words=anchor_words)
+                if meta:
+                    return meta, "video"
+            elif provider == "wikimedia_video":
+                meta = fetch_wikimedia_video(q, anchor_words, raw_vid, used_vid_ids, cache, label)
+                if meta:
+                    return meta, "video"
+            elif provider == "archive_video":
+                meta = fetch_internet_archive_video(q, anchor_words, raw_vid, used_vid_ids, cache, label)
+                if meta:
+                    return meta, "video"
+            elif provider == "nasa":
                 meta = fetch_nasa_photo(q, raw_img, used_img_urls, cache, label)
                 if meta:
                     return meta, "photo"
             elif provider == "coverr":
-                meta = fetch_coverr_video(q, raw_vid, used_vid_ids, cache, label)
+                meta = fetch_coverr_video(q, raw_vid, used_vid_ids, cache, label, topic_words=anchor_words)
                 if meta:
                     return meta, "video"
             elif provider == "pixabay":
@@ -987,8 +1310,9 @@ def generate_retention_sfx_wav(out_wav: Path, duration: float, hit_times: list[f
             if 0 <= pos < total_samples:
                 t = k / sr
                 env = math.exp(-t * 14.0)
-                sub = 0.22 * env * math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 5.0)) * t)
-                click = 0.09 * math.exp(-t * 55.0) * math.sin(2.0 * math.pi * 1200.0 * t)
+                boost = 1.35 if idx == 0 else 1.0
+                sub = 0.24 * boost * env * math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 5.0)) * t)
+                click = 0.11 * boost * math.exp(-t * 55.0) * math.sin(2.0 * math.pi * 1200.0 * t)
                 buf[pos] += sub + click
 
     with wave.open(str(out_wav), "wb") as wf:
@@ -1036,8 +1360,8 @@ def build_viral_ass_subtitles(
     play_res_x, play_res_y = (1080, 1920) if vertical else (1920, 1080)
     font_size = 68 if vertical else 56
     margin_v = 430 if vertical else 115
-    hook_size = 54 if vertical else 44
-    hook_margin = 240 if vertical else 70
+    hook_size = 68 if vertical else 52
+    hook_margin = 215 if vertical else 65
     rehook_size = 46 if vertical else 38
     rehook_margin = 265 if vertical else 75
 
@@ -1064,7 +1388,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     banner_txt = _format_banner_text(hook_banner, max_words=7)
     if banner_txt:
         lines.append(
-            f"Dialogue: 2,0:00:00.00,0:00:03.20,HookBanner,,0,0,0,,{{\\fad(120,220)}}{banner_txt}"
+            f"Dialogue: 2,0:00:00.00,0:00:03.60,HookBanner,,0,0,0,,{{\\fscx72\\fscy72\\t(0,180,\\fscx106\\fscy106)\\t(180,280,\\fscx100\\fscy100)\\fad(80,220)}}{banner_txt}"
         )
 
     # 2. Mid-video Re-Hook Pattern-Interrupt Badge (snaps attention back halfway through)

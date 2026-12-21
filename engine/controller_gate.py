@@ -19,6 +19,7 @@ SAFE_LICENSES = {
     "Coverr License (Free Commercial)",
     "Unsplash License (Free Commercial)",
     "Public Domain (NASA Media Guidelines)",
+    "Public Domain (Internet Archive - Verified)",
     "Wikimedia Commons (Free License)",
     "Free / Creative Commons (Wikimedia)",
     "Cloudflare Workers AI (Original Generated)",
