@@ -1,5 +1,91 @@
 [
   {
+    "id": 1797858442682,
+    "title": "This Screen-Free Digital Camera Prints Photos Instantly",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 13:07 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "This new screen-free digital camera changes everything.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital camera",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/kFIWW2ZQ4U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/w1XyLRrNaf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "laptop coding",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "retro camera",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/faWTmnMnrN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person smiling",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/3SxoThMHTn"
+      },
+      {
+        "type": "Video Clip",
+        "query": "printing photo",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/j0XUr6Bumj"
+      },
+      {
+        "type": "Video Clip",
+        "query": "empty desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dSQV92GiaN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "holding photo",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/6cTgF47jhe"
+      },
+      {
+        "type": "Video Clip",
+        "query": "modern office",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TJTSl6AfEp"
+      }
+    ]
+  },
+  {
     "id": 1797857009524,
     "title": "How One Voice Changed Egyptian Pop Forever",
     "channel": "History, Unpacked",
