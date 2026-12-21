@@ -1,5 +1,191 @@
 [
   {
+    "id": 1797884604668,
+    "title": "Bryce Underwood's Shocking Michigan Exit",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 20:23 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Millions spent, and the top star is already leaving.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Caleb Woods)",
+      "Unsplash (Carol Highsmith's America)",
+      "Unsplash (Emma Dau)",
+      "Unsplash (Gene Gallin)",
+      "Unsplash (Jackson Barger)",
+      "Unsplash (Jake Banasik)",
+      "Unsplash (Jake Weirick)",
+      "Unsplash (James Hoey)",
+      "Unsplash (Muyuan Ma)",
+      "Unsplash (Nathan Y)",
+      "Unsplash (Nathaniel Hutcheson)",
+      "Unsplash (Riley McCullough)",
+      "Unsplash (Tim Mossholder)",
+      "Unsplash (Zach Miller)",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Michigan Wolverines football stadium dramatic action",
+        "provider": "Unsplash (James Hoey)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/american-football-game-played-in-a-stadium-with-spectators-J14yTYO77A8"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Michigan Wolverines football stadium dramatic action",
+        "provider": "Unsplash (Caleb Woods)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-football-stadium-filled-with-lots-of-people-TngXXOz6QY0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Bryce Underwood quarterback football",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Bryce_Underwood"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "bryce underwood bryce",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Bryce_Canyon_Lodge"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "high school football star recruit",
+        "provider": "Unsplash (Muyuan Ma)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/closeup-photo-of-football-players--xHZBzv4Naw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "high school football star recruit",
+        "provider": "Unsplash (Riley McCullough)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-holding-brown-football-ball-m5pz9D6MfUk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football scoreboard losing",
+        "provider": "Unsplash (Jake Weirick)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/group-of-people-at-football-stadium-k0KToO3CoaE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football scoreboard losing",
+        "provider": "Unsplash (Zach Miller)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/fans-celebrate-at-a-football-stadium-with-scoreboards-FUJ5f5EmzOE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dramatic college football press conference",
+        "provider": "Unsplash (Emma Dau)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/football-players-on-field-U75jDt9YtqE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "modern college football facilities",
+        "provider": "Unsplash (Jake Banasik)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/football-field-with-goalposts-bleachers-and-scoreboard-at-sunset-CKqsHtJxWsE"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "bryce underwood football head coach on sideline",
+        "provider": "Unsplash (Tim Mossholder)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-football-player-talking-to-a-referee-on-the-sidelines-6Arj0CDEBZk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "football head coach on sideline",
+        "provider": "Unsplash (Nathan Y)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/coach-with-clipboard-on-football-field-Cw3RXAMvdZM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college quarterback throwing football",
+        "provider": "Unsplash (Gene Gallin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-football-player-standing-on-a-field-with-his-arms-in-the-air-zZgq0_SqPtU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college quarterback throwing football",
+        "provider": "Unsplash (Carol Highsmith's America)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/university-of-alabama-football-game-tuscaloosa-alabama-YcVe7gL9A0s"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football stadium lights night",
+        "provider": "Unsplash (Jackson Barger)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/stadium-illuminated-with-red-lights-at-night-HzEbXnpPA-M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football stadium lights night",
+        "provider": "Unsplash (Nathaniel Hutcheson)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/football-players-competing-on-green-field-d0-VTXWjwn8"
+      }
+    ]
+  },
+  {
     "id": 1797883017922,
     "title": "NASA Just Opened the Door to the Moon",
     "channel": "History, Unpacked",
