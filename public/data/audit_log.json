@@ -1,5 +1,24 @@
 [
   {
+    "title": "NASA's Artemis Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Microsoft Edge-TTS",
+      "NASA",
+      "Unsplash (Gower Brown)",
+      "Unsplash (SpaceX)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T18:39:15.657242+00:00"
+  },
+  {
     "title": "NASA's Extra Kick for the Moon",
     "channel": "History, Unpacked",
     "format": "Shorts",

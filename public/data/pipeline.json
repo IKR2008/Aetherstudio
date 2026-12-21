@@ -1,5 +1,193 @@
 [
   {
+    "id": 1797878355657,
+    "title": "NASA's Artemis Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 18:39 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "The White House just threw two billion dollars at the Moon.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Microsoft Edge-TTS",
+      "NASA",
+      "Unsplash (Gower Brown)",
+      "Unsplash (SpaceX)",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis rocket launch pad NASA dramatic action",
+        "provider": "Unsplash (SpaceX)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/gray-spacecraft-taking-off-during-daytime-OHOU-5UVIYQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis white dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Bill_Nelson"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Apollo moon landing historical space photo",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_10"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo moon landing historical space photo",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-2014-3247"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240223-PH-RNS01_0008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis already",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20260825-PH-RCR01_0070"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis astronaut inspecting Orion spacecraft VAB",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_I"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis astronauts",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_071424_Victor Glover at Core Stage II-5"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis futuristic digital countdown clock screen",
+        "provider": "Unsplash (Gower Brown)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-and-blue-industrial-machine-u-1x8ds9Lg4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis international space station Earth view",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_II"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "international space station Earth view",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss058e005282"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Kazakhstan Baikonur cosmodrome launch pad",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Kazakhstan Baikonur cosmodrome launch pad",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ201909230036"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon base habitat concept art NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis italian",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202612080017"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Space Launch System booster static fire test",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Space_Launch_System"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Space Launch System booster static fire test",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/List_of_Starship_launches"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Moon surface view with Earth rising",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_11"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon surface view with Earth rising",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA26362"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis astronaut footprint on the Moon Apollo",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_17"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut footprint on the Moon Apollo",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-AS-11-40-5902"
+      }
+    ]
+  },
+  {
     "id": 1797877493430,
     "title": "NASA's Extra Kick for the Moon",
     "channel": "History, Unpacked",
