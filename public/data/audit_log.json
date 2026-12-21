@@ -1,5 +1,25 @@
 [
   {
+    "title": "Linux 7.4 Just Dropped: What's Inside",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alicia Christin Gerald)",
+      "Unsplash (Domaintechnik)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T23:33:12.350793+00:00"
+  },
+  {
     "title": "The Hidden History and Wild Realities of Country Music",
     "channel": "History, Unpacked",
     "format": "Long-Form",
