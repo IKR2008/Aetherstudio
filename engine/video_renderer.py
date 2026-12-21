@@ -99,6 +99,8 @@ SKIP_IMG_WORDS = {
     "bill nelson", "nelson", "senator", "headshot", "official portrait", "administrator",
     "diagram", "mmsev", "statue", "sculpture", "mural", "museum", "louvre", "glasses", "laptop",
     "dsn", "50 years", "anniversary", "deep space network", "graffiti", "street art", "porsche", "sports car",
+    "collage", "women of", "microphone", "podium", "speech", "ceremony", "press", "conference",
+    "speaking", "lectern", "audience", "diplomat", "ambassador", "handshake", "tribute", "portrait", "interview",
 }
 
 SPACE_KEYWORDS = {
@@ -422,25 +424,62 @@ def _clip_relevance_score(
     return score
 
 
-def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 2.0, max_dur: float = 7.5) -> bool:
-    """Fast HTTP-range video grab (fetches only ~2-4 MB instead of full 200 MB NASA/Archive/Wikimedia files)."""
+def _slice_has_clean_frames(clip_path: Path) -> bool:
+    """Rejects video slices with black transitions or dark NASA promo title-card screens."""
     try:
-        cmd = [
-            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-user_agent", HTTP_HEADERS["User-Agent"],
-            "-ss", f"{seek_s:.1f}", "-i", url,
-            "-t", f"{max_dur:.1f}", "-an",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            str(out_path),
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=28)
-        if res.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
-            return True
-        if seek_s > 0.0:
-            cmd[cmd.index("-ss") + 1] = "0.0"
-            res2 = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
-            if res2.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
-                return True
+        bd = subprocess.run(
+            [
+                "ffmpeg", "-hide_banner", "-i", str(clip_path),
+                "-vf", "blackdetect=d=0.25:pix_th=0.10", "-an", "-f", "null", "-",
+            ],
+            capture_output=True, text=True, timeout=12,
+        )
+        if "black_start:" in (bd.stderr or ""):
+            return False
+        # Sample mid-frame and reject near-black / sparse white-text-on-black title cards
+        frame_jpg = clip_path.with_suffix(".chk.jpg")
+        subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "1.2", "-i", str(clip_path), "-frames:v", "1", str(frame_jpg)],
+            capture_output=True, text=True, timeout=8,
+        )
+        if frame_jpg.exists():
+            try:
+                with Image.open(frame_jpg) as im:
+                    gray = im.convert("L").resize((64, 64))
+                    pixels = list(gray.getdata())
+                    mean_luma = sum(pixels) / max(1, len(pixels))
+                    dark_ratio = sum(1 for p in pixels if p < 16) / max(1, len(pixels))
+                    if mean_luma < 18.0 or dark_ratio > 0.85:
+                        return False
+            finally:
+                frame_jpg.unlink(missing_ok=True)
+        return True
+    except Exception:
+        return True
+
+
+def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 12.0, max_dur: float = 7.5) -> bool:
+    """Fast HTTP-range video grab with automatic deeper seek to skip intro title cards & black frames."""
+    try:
+        seek_candidates = [seek_s]
+        if seek_s >= 6.0:
+            seek_candidates.append(seek_s + 14.0)
+        seek_candidates.append(2.0)
+
+        for st in seek_candidates:
+            cmd = [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-user_agent", HTTP_HEADERS["User-Agent"],
+                "-ss", f"{st:.1f}", "-i", url,
+                "-t", f"{max_dur:.1f}", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                str(out_path),
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=28)
+            if res.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
+                if _slice_has_clean_frames(out_path):
+                    return True
+                out_path.unlink(missing_ok=True)
     except Exception as exc:
         print(f"[renderer] Remote video slice skipped ({url[:55]}...): {exc}")
     out_path.unlink(missing_ok=True)
@@ -600,7 +639,14 @@ def fetch_nasa_video(query: str, out_path: Path, used_ids: set[str], cache: dict
         desc = str(data.get("description") or "")
         if not nasa_id or vid_key in used_ids:
             continue
-        if any(b in f"{title} {desc}".lower() for b in ("interview", "press conference", "briefing", "panel", "q&a", "webinar", "livestream")):
+        if any(
+            b in f"{title} {desc}".lower()
+            for b in (
+                "interview", "press conference", "briefing", "panel", "q&a", "webinar", "livestream",
+                "overview", "progress", "highlights", "promo", "trailer", "teaser", "what is",
+                "recap", "explainer", "music video", "anthem", "tribute", "celebration", "women of",
+            )
+        ):
             continue
         rel = _clip_relevance_score(title, desc, " ".join(data.get("keywords") or []), q_words, topic_words)
         if rel < 5:
@@ -621,7 +667,7 @@ def fetch_nasa_video(query: str, out_path: Path, used_ids: set[str], cache: dict
                 or next((u for u in mp4s if "~mobile.mp4" in u.lower()), None)
                 or mp4s[0]
             )
-            if _grab_remote_video_slice(chosen, out_path, seek_s=4.0, max_dur=7.5):
+            if _grab_remote_video_slice(chosen, out_path, seek_s=14.0, max_dur=7.5):
                 used_ids.add(vid_key)
                 print(f"[renderer] {label}: NASA VIDEO '{title[:40]}' (score={rel})")
                 return {
@@ -767,7 +813,7 @@ def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: 
             mp4_files.sort(key=lambda f: int(float(f.get("width") or 0)), reverse=True)
             chosen_name = mp4_files[0]["name"]
             dl_url = f"https://archive.org/download/{quote(ident)}/{quote(chosen_name)}"
-            if _grab_remote_video_slice(dl_url, out_path, seek_s=8.0, max_dur=7.5):
+            if _grab_remote_video_slice(dl_url, out_path, seek_s=16.0, max_dur=7.5):
                 used_ids.add(vid_key)
                 print(f"[renderer] {label}: Verified Archive VIDEO '{title[:40]}' (score={rel})")
                 return {
