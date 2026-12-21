@@ -78,7 +78,7 @@ jobs:
       - name: Install Python Engine Dependencies
         run: pip install -r engine/requirements.txt
 
-      - name: Run US Viral Video Engine (Multi-API Router v5.1)
+      - name: Run US Viral Video Engine (Smart Router v5.6)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
@@ -89,6 +89,9 @@ jobs:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+          CURRENTS_API_KEY: ${{ secrets.CURRENTS_API_KEY }}
+          NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

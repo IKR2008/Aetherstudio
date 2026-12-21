@@ -68,6 +68,75 @@ def _parse_json_strict(raw_text: str) -> dict:
     return data
 
 
+def _fetch_currents_news(topic: str, limit: int = 4) -> tuple[list[str], list[str]]:
+    """Optional real-time US/English news headlines via Currents API (250 req/day free)."""
+    api_key = os.environ.get("CURRENTS_API_KEY", "").strip()
+    if not api_key:
+        return [], []
+    lines: list[str] = []
+    urls: list[str] = []
+    try:
+        r = requests.get(
+            "https://api.currentsapi.services/v1/search",
+            headers={"Authorization": f"Bearer {api_key}", "User-Agent": USER_AGENT},
+            params={"keywords": topic, "language": "en", "page_size": limit},
+            timeout=10,
+        )
+        if r.status_code != 200:
+            return [], []
+        for item in (r.json().get("news") or [])[:limit]:
+            title = _strip_html(item.get("title", ""))
+            desc = _strip_html(item.get("description", ""))
+            pub = _strip_html(item.get("published", ""))[:16]
+            link = (item.get("url") or "").strip()
+            if not title:
+                continue
+            line = f"- [Currents News | {pub}] {title}"
+            if desc and desc.lower() != title.lower():
+                line += f" — {desc[:240]}"
+            lines.append(line)
+            if link:
+                urls.append(f"Currents source: {link}")
+    except Exception as exc:
+        print(f"[script_writer] Currents API skipped: {exc}")
+    return lines, urls
+
+
+def _fetch_newsdata_news(topic: str, limit: int = 4) -> tuple[list[str], list[str]]:
+    """Optional structured US news backup via NewsData.io (200 credits/day free)."""
+    api_key = os.environ.get("NEWSDATA_API_KEY", "").strip()
+    if not api_key:
+        return [], []
+    lines: list[str] = []
+    urls: list[str] = []
+    try:
+        r = requests.get(
+            "https://newsdata.io/api/1/latest",
+            headers={"X-ACCESS-KEY": api_key, "User-Agent": USER_AGENT},
+            params={"q": topic, "country": "us", "language": "en"},
+            timeout=10,
+        )
+        if r.status_code != 200:
+            return [], []
+        for item in (r.json().get("results") or [])[:limit]:
+            title = _strip_html(item.get("title", ""))
+            desc = _strip_html(item.get("description", ""))
+            src = _strip_html(item.get("source_name") or item.get("source_id") or "NewsData US")
+            pub = _strip_html(item.get("pubDate", ""))[:16]
+            link = (item.get("link") or "").strip()
+            if not title:
+                continue
+            line = f"- [{src} | {pub}] {title}"
+            if desc and desc.lower() != title.lower():
+                line += f" — {desc[:240]}"
+            lines.append(line)
+            if link:
+                urls.append(f"{src}: {link}")
+    except Exception as exc:
+        print(f"[script_writer] NewsData.io skipped: {exc}")
+    return lines, urls
+
+
 def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str]]:
     """Fetches real US news headlines/snippets + Wikipedia intro paragraphs (₹0, no API key)."""
     chunks: list[str] = []
@@ -127,6 +196,20 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
                             source_urls.append(f"Wikipedia ({page_title}): {page_url}")
     except Exception as exc:
         print(f"[script_writer] Wikipedia lookup failed: {exc}")
+
+    # Enrich/fallback with Currents API (real-time) and NewsData.io (US backup)
+    if len(chunks) < 6:
+        c_lines, c_urls = _fetch_currents_news(topic, limit=4)
+        chunks.extend(c_lines)
+        for u in c_urls:
+            if len(source_urls) < 8:
+                source_urls.append(u)
+    if len(chunks) < 6:
+        n_lines, n_urls = _fetch_newsdata_news(topic, limit=4)
+        chunks.extend(n_lines)
+        for u in n_urls:
+            if len(source_urls) < 8:
+                source_urls.append(u)
 
     if not chunks:
         return (
@@ -336,6 +419,47 @@ STRICT AUDIT RULES:
         return draft, f"skipped({draft_provider})"
 
 
+
+def choose_best_brain(topic: str, verified_context: str, channel: str, is_short: bool) -> tuple[list[str], str]:
+    """Dynamically inspects EACH video's topic + source depth to pick the best primary AI & 2 backups."""
+    blob = f"{topic} {channel}".lower()
+
+    deep_research_kw = {
+        "history", "ancient", "century", "war", "apollo", "artemis", "nasa",
+        "mission", "mystery", "discovered", "origin", "timeline", "empire",
+        "biography", "science", "documentary", "space", "moon", "mars",
+    }
+    fast_viral_kw = {
+        "leak", "leaked", "launch", "launched", "update", "snapdragon", "qualcomm",
+        "iphone", "apple", "samsung", "galaxy", "android", "nvidia", "ai", "game",
+        "gaming", "gta", "trailer", "breaking", "announced", "vs", "ban", "viral",
+    }
+    analytical_kw = {
+        "money", "stock", "market", "billion", "million", "price", "cost", "tax",
+        "economy", "recession", "fed", "bank", "invest", "salary", "debt", "profit",
+        "law", "policy", "rule", "secret", "truth", "why", "crash", "inflation",
+    }
+
+    deep_score = sum(1 for k in deep_research_kw if k in blob) + (2 if not is_short else 0) + (1 if len(verified_context) > 2200 else 0)
+    fast_score = sum(1 for k in fast_viral_kw if k in blob) + (1 if is_short else 0)
+    anal_score = sum(1 for k in analytical_kw if k in blob)
+
+    if deep_score >= fast_score and deep_score >= anal_score and deep_score > 0:
+        return (
+            ["gemini", "groq", "openrouter", "cloudflare"],
+            f"Gemini primary (deep research/long-context score={deep_score}); Groq & OpenRouter backups",
+        )
+    if anal_score > fast_score and anal_score > 0:
+        return (
+            ["openrouter", "groq", "gemini", "cloudflare"],
+            f"OpenRouter primary (analytical/finance reasoning score={anal_score}); Groq & Gemini backups",
+        )
+    return (
+        ["groq", "openrouter", "gemini", "cloudflare"],
+        f"Groq primary (fast breaking/viral pacing score={fast_score}); OpenRouter & Gemini backups",
+    )
+
+
 def generate_viral_script(
     topic: str,
     channel: str = "Tech Briefing",
@@ -395,7 +519,9 @@ STRICT ACCURACY RULES:
   "description": "string",
   "tags": ["string"],
   "hook_candidates": ["string", "string", "string", "string", "string"],
-  "selected_hook": "string",
+  "selected_hook": "string (ultra-punchy <= 10-word curiosity-gap opening line)",
+  "hook_banner": "string (3-5 ALL-CAPS words for 0:00-0:03 top headline card, e.g. NASA'S SECRET MOON KICK)",
+  "rehook_banner": "string (2-4 ALL-CAPS words for mid-video twist badge, e.g. THE HIDDEN CATCH)",
   "self_audit": {{
     "hook_strength": 92,
     "originality_score": 96,
@@ -409,15 +535,17 @@ STRICT ACCURACY RULES:
       "chapter": "Hook",
       "narration": "Spoken line for this scene.",
       "visual_type": "real_photo | space_nasa | stock_video | aesthetic_photo | ai_art",
+      "is_rehook": false,
       "visual_query": "short specific search query matching visual_type",
       "mood": "energetic | suspense | inspiring | analytical"
     }}
   ]
 }}"""
 
-    # Primary draft order: Gemini (1M context) -> Groq (ultra-fast) -> OpenRouter -> Cloudflare
+    draft_order, route_reason = choose_best_brain(topic, verified_context, channel, is_short)
+    print(f"[script_writer] Dynamic Brain Choice: {route_reason}")
     draft, draft_provider = call_smart_llm(
-        draft_prompt, temperature=0.35, prefer_order=["gemini", "groq", "openrouter", "cloudflare"]
+        draft_prompt, temperature=0.35, prefer_order=draft_order
     )
     final_data, audit_provider = audit_script_facts(draft, verified_context, draft_provider)
 
@@ -425,6 +553,7 @@ STRICT ACCURACY RULES:
     final_data["llm_router"] = {
         "draft_provider": draft_provider,
         "audit_provider": audit_provider,
+        "route_reason": route_reason,
     }
 
     desc = (final_data.get("description") or "").strip()
