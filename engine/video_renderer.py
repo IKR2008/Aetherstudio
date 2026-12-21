@@ -1,25 +1,28 @@
-"""100% Free 1080p Smart Multi-API Video Renderer v5.1 (Brand-Safe & Clean).
+"""100% Free 1080p Smart Multi-API Video Renderer v5.3 (Pro Polish).
 
-Fixes from v5.0 audit:
-- REMOVED Openverse (pulled unmoderated/NSFW Flickr photos).
-- STRICT NSFW + brand-safety blocklist + required title keyword matching on Wikimedia/Wikipedia.
-- NASA switched to `media_type=image` ONLY (clean HD space photos — no cropped 16:9 documentary text videos).
-- Blocks unreadable charts/infographics/timelines.
-- Locks ONE consistent narrator voice across the entire video (no mid-video voice switching).
+Upgrades over v5.2:
+1. Topic-anchored queries: prefixes sub-cut searches with the core topic (no more random guitar/motherboard photos).
+2. Full-bleed 9:16 cinematic Ken Burns motion (zoom-in, gentle pan, zoom-out) + subtle caption-contrast vignette — no letterbox bars.
+3. Original ₹0 cinematic ambient music bed synthesized locally & mixed softly (-22 dB) under narration (zero copyright claims).
+4. Roman numeral TTS normalizer ("Artemis I" -> "Artemis 1", "World War II" -> "World War 2") so voice never says "Artemis eye".
+5. Brand-safe 48 kHz stereo AAC audio + locked single narrator voice + strict NSFW & infographic blocklists.
 """
 
 import asyncio
+import math
 import os
 import re
+import struct
 import subprocess
 import tempfile
 import time
+import wave
 from pathlib import Path
 from urllib.parse import quote
 
 import edge_tts
 import requests
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 US_VOICES = {
     "andrew": "en-US-AndrewMultilingualNeural",
@@ -38,7 +41,7 @@ WIKIPEDIA_SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary"
 WIKIPEDIA_SEARCH_API = "https://en.wikipedia.org/w/api.php"
 
 HTTP_HEADERS = {
-    "User-Agent": "AetherStudioUS/5.1 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
+    "User-Agent": "AetherStudioUS/5.3 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
 }
 
 AD_BLOCK_WORDS = {
@@ -62,7 +65,9 @@ STOP_WORDS = {
     "next", "very", "just", "more", "most", "some", "such", "than", "then",
     "will", "would", "could", "should", "have", "has", "had", "been", "were",
     "clip", "video", "photo", "image", "shot", "view", "close", "closeup",
-    "modern", "scene", "stock", "footage", "background", "into", "onto",
+    "modern", "scene", "stock", "footage", "background", "onto", "here",
+    "part", "nobody", "noticed", "changes", "soon", "major", "extra", "even",
+    "built", "planned", "marks", "ultimate", "goal", "ready", "watch", "back",
 }
 
 SKIP_IMG_WORDS = {
@@ -71,6 +76,7 @@ SKIP_IMG_WORDS = {
     "wikinews", "placeholder", "stub", ".svg", "timeline", "infographic",
     "poster", "brochure", "flyer", "screenshot", "table", "schematic",
     "patch", "insignia", "badge", "cover", "book", "newspaper", "headline",
+    "motherboard", "pcb", "circuit board", "guitar", "concert", "singer",
 }
 
 SPACE_KEYWORDS = {
@@ -85,6 +91,11 @@ BRAND_NEWS_HINTS = {
     "microsoft", "meta", "tesla", "amazon", "intel", "amd", "samsung", "sony",
     "blizzard", "storm", "traverse city", "washington", "congress", "president",
     "white house", "sec", "fed", "openai", "gemini", "chip", "processor",
+}
+
+ROMAN_MAP = {
+    "I": "1", "II": "2", "III": "3", "IV": "4", "V": "5",
+    "VI": "6", "VII": "7", "VIII": "8", "IX": "9", "X": "10",
 }
 
 
@@ -106,17 +117,79 @@ def probe_duration(path: Path) -> float:
     return max(0.5, float(res.stdout.strip()))
 
 
+def _clean_tts_text(text: str) -> str:
+    """Normalizes Roman numerals after titles/missions so Edge-TTS never says 'Artemis eye'."""
+    def _repl(match: re.Match) -> str:
+        prefix = match.group(1)
+        roman = match.group(2)
+        return f"{prefix} {ROMAN_MAP.get(roman, roman)}"
+
+    pattern = re.compile(
+        r"\b(Artemis|Apollo|Gemini|Voyager|Pioneer|World War|Phase|Part|Chapter|Mark|Gen|Tier|Stage|Version|Episode|Season)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X)\b"
+    )
+    return pattern.sub(_repl, text)
+
+
+def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 48000) -> None:
+    """Synthesizes a warm, copyright-free cinematic ambient pad (₹0, 100% original)."""
+    total_samples = max(sample_rate, int(math.ceil((duration + 1.0) * sample_rate)))
+    # Warm D-minor9 cinematic pad frequencies (D2, A2, D3, F3, A3, E4)
+    tones = [
+        (73.42, 0.30, 0.11),
+        (110.00, 0.24, 0.07),
+        (146.83, 0.18, 0.13),
+        (174.61, 0.13, 0.09),
+        (220.00, 0.10, 0.17),
+        (329.63, 0.05, 0.05),
+    ]
+    fade_samples = int(min(1.8, duration * 0.15) * sample_rate)
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+
+        chunk_size = 4800
+        for start in range(0, total_samples, chunk_size):
+            end = min(total_samples, start + chunk_size)
+            frames = bytearray()
+            for i in range(start, end):
+                t = i / sample_rate
+                env = 1.0
+                if i < fade_samples:
+                    env = i / max(1, fade_samples)
+                elif i > total_samples - fade_samples:
+                    env = max(0.0, (total_samples - i) / max(1, fade_samples))
+
+                l_val = 0.0
+                r_val = 0.0
+                for idx, (freq, amp, lfo_hz) in enumerate(tones):
+                    breath = 0.72 + 0.28 * math.sin(2.0 * math.pi * lfo_hz * t + idx)
+                    s_l = math.sin(2.0 * math.pi * freq * t)
+                    s_r = math.sin(2.0 * math.pi * (freq * 1.002) * t + 0.4)
+                    l_val += s_l * amp * breath
+                    r_val += s_r * amp * breath
+
+                # Subtle volume (~-22 dB bed) so voice stays crystal clear
+                scale = 0.085 * env
+                il = max(-32767, min(32767, int(l_val * scale * 32767)))
+                ir = max(-32767, min(32767, int(r_val * scale * 32767)))
+                frames.extend(struct.pack("<hh", il, ir))
+            wf.writeframes(bytes(frames))
+
+
 async def synthesize_voice_with_timings(
     text: str, active_voice: str, out_mp3: Path
 ) -> tuple[list[dict], str]:
     """Retries the SAME voice 3x first so the narrator never switches mid-video."""
+    spoken_text = _clean_tts_text(text)
     attempts = [active_voice, active_voice, active_voice, US_VOICES["christopher"], US_VOICES["ava"]]
     last_error: Exception | None = None
 
     for idx, voice in enumerate(attempts):
         try:
             communicate = edge_tts.Communicate(
-                text, voice=voice, rate="+8%", boundary="WordBoundary"
+                spoken_text, voice=voice, rate="+8%", boundary="WordBoundary"
             )
             word_timings = []
             with open(out_mp3, "wb") as f:
@@ -241,7 +314,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
     if not keywords:
         return None
 
-    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2]), keywords[0]]):
+    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2])]):
         if not q:
             continue
         key = f"coverr:{q.lower()}"
@@ -269,7 +342,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
             rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words)
-            if rel >= 3:
+            if rel >= 4:
                 scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
 
@@ -322,7 +395,7 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
                 continue
             tags_text = str(vid.get("tags") or "")
             rel = _clip_relevance_score(tags_text, "", tags_text, q_words)
-            if rel < 3:
+            if rel < 4:
                 continue
             vids = vid.get("videos") or {}
             chosen = vids.get("medium") or vids.get("large") or vids.get("small")
@@ -338,18 +411,17 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
 
 
 # -----------------------------
-# PHOTO & AI IMAGE PROVIDERS (BRAND-SAFE + STRICT MATCH)
+# PHOTO & AI IMAGE PROVIDERS (BRAND-SAFE + TOPIC-LOCKED)
 # -----------------------------
 
 def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
-    """NASA Image Library (IMAGES ONLY — crisp public-domain photos, zero cropped documentary text)."""
     key = f"nasa_img:{query.lower().strip()}"
     if key not in cache:
         items = []
         try:
             r = requests.get(
                 NASA_SEARCH_API,
-                params={"q": query, "media_type": "image", "page_size": 12},
+                params={"q": query, "media_type": "image", "page_size": 15},
                 headers=HTTP_HEADERS,
                 timeout=15,
             )
@@ -364,9 +436,7 @@ def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict
         nasa_id = data.get("nasa_id", "")
         title = data.get("title", "")
         desc = data.get("description", "")
-        if not nasa_id or nasa_id in used_urls:
-            continue
-        if not _is_good_photo_meta(nasa_id, title, desc):
+        if not nasa_id or nasa_id in used_urls or not _is_good_photo_meta(nasa_id, title, desc):
             continue
         links = item.get("links") or []
         img_url = next((lk.get("href") for lk in links if lk.get("rel") == "preview" and lk.get("href")), None)
@@ -426,11 +496,14 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
     return None
 
 
-def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
-    """Wikipedia lead images + Wikimedia Commons with STRICT NSFW filter & title keyword match."""
+def fetch_wikimedia_or_wikipedia_photo(
+    query: str, topic_anchor_words: list[str], out_img: Path, used_urls: set[str], cache: dict, label: str
+) -> dict | None:
+    """Wikipedia + Wikimedia Commons with STRICT NSFW filter AND topic-anchor check."""
     q_words = _extract_keywords(query, limit=4)
     if not q_words:
         return None
+    must_match = topic_anchor_words or q_words
 
     wp_key = f"wp:{query.lower().strip()}"
     if wp_key not in cache:
@@ -459,8 +532,8 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
                         continue
                     if not _is_good_photo_meta(img_url, t, extract):
                         continue
-                    # Must match at least one real query keyword in article title or extract
-                    if not any(w in f"{t} {extract}".lower() for w in q_words):
+                    hay = f"{t} {extract}".lower()
+                    if not any(w in hay for w in must_match):
                         continue
                     hits_out.append({
                         "url": img_url, "title": t, "provider": "Wikipedia",
@@ -501,8 +574,8 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
                     cats = str((ext.get("Categories") or {}).get("value", ""))
                     if not dl_url or not _is_good_photo_meta(dl_url, title, f"{desc} {cats}"):
                         continue
-                    # STRICT: filename/title or categories MUST actually contain a query keyword
-                    if not any(w in f"{title} {cats}".lower() for w in q_words):
+                    hay = f"{title} {cats}".lower()
+                    if not any(w in hay for w in must_match):
                         continue
                     wm_out.append({
                         "url": dl_url, "title": title, "provider": "Wikimedia Commons",
@@ -558,31 +631,53 @@ def fetch_cloudflare_ai_image(prompt: str, out_img: Path, label: str) -> dict | 
 
 
 # -----------------------------
-# VIDEO ASSEMBLY HELPERS
+# VIDEO ASSEMBLY (FULL-BLEED 9:16 + SUBTLE VIGNETTE)
 # -----------------------------
 
 def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int, duration: float, cut_index: int) -> None:
+    """Full-bleed 9:16/16:9 cinematic motion (zero ugly letterbox bars) + soft bottom scrim for captions."""
     with Image.open(img_path) as raw:
         im = ImageOps.exif_transpose(raw).convert("RGB")
-        bg = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS)
-        bg = bg.filter(ImageFilter.GaussianBlur(radius=34))
-        bg = Image.eval(bg, lambda px: int(px * 0.45))
+        # Overscan 1.16x so smooth zoom & pan stay razor-sharp edge-to-edge
+        over_w, over_h = int(width * 1.16), int(height * 1.16)
+        canvas = ImageOps.fit(im, (over_w, over_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.45))
 
-        fg_max_w = int(width * 0.96)
-        fg_max_h = int(height * 0.72)
-        ratio = min(fg_max_w / im.width, fg_max_h / im.height)
-        new_w, new_h = max(1, int(im.width * ratio)), max(1, int(im.height * ratio))
-        fg = im.resize((new_w, new_h), Image.Resampling.LANCZOS)
+        # Subtle bottom gradient scrim so white/gold viral captions always pop cleanly
+        scrim = Image.new("RGBA", (over_w, over_h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(scrim)
+        scrim_start = int(over_h * 0.58)
+        span = max(1, over_h - scrim_start)
+        for y in range(scrim_start, over_h):
+            alpha = int(125 * ((y - scrim_start) / span) ** 1.4)
+            draw.line([(0, y), (over_w, y)], fill=(0, 0, 0, alpha))
 
-        canvas = bg.copy()
-        canvas.paste(fg, ((width - new_w) // 2, max(40, (height - new_h) // 2 - int(height * 0.04))))
-        canvas = canvas.resize((int(width * 1.12), int(height * 1.12)), Image.Resampling.LANCZOS)
+        canvas = Image.alpha_composite(canvas.convert("RGBA"), scrim).convert("RGB")
         prepared_png = out_path.with_suffix(".png")
         canvas.save(prepared_png, optimize=False)
 
     frames = max(15, int(round(duration * 30)))
-    z_expr = "min(zoom+0.0018,1.12)" if cut_index % 2 == 0 else "if(eq(on,1),1.12,max(1.0,zoom-0.0018))"
-    vf = f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30,format=yuv420p"
+    mode = cut_index % 3
+    if mode == 0:
+        # Smooth cinematic push-in
+        z_expr = "min(zoom+0.0022,1.15)"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 1:
+        # Gentle pan left-to-right at 1.12x
+        z_expr = "1.12"
+        x_expr = f"(iw-iw/zoom)*on/{frames}"
+        y_expr = "ih/2-(ih/zoom/2)"
+    else:
+        # Smooth cinematic pull-out
+        z_expr = "if(eq(on,1),1.15,max(1.0,zoom-0.0022))"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = "ih/2-(ih/zoom/2)"
+
+    vf = (
+        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
+        f"d={frames}:s={width}x{height}:fps=30,"
+        f"eq=contrast=1.06:saturation=1.10,format=yuv420p"
+    )
     run_ffmpeg([
         "-loop", "1", "-i", str(prepared_png), "-t", f"{duration:.3f}", "-vf", vf, "-an",
         "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out_path),
@@ -634,25 +729,38 @@ def _detect_best_visual_type(scene: dict, topic: str) -> str:
     return "stock_video"
 
 
-def _build_scene_queries(visual_query: str, narration: str, topic: str) -> list[str]:
+def _build_scene_queries(visual_query: str, narration: str, topic: str) -> tuple[list[str], list[str]]:
+    """Anchors every sub-cut query to the main topic so stray guitar/motherboard photos never appear."""
+    anchor_words = _extract_keywords(topic, limit=2)
+    anchor_str = " ".join(anchor_words)
+
     queries = []
-    if visual_query.strip():
-        queries.append(visual_query.strip())
-    narr_kw = _extract_keywords(narration, limit=4)
+    vq = visual_query.strip()
+    if vq:
+        # If visual_query doesn't already mention the topic anchor, create an anchored variant first
+        if anchor_words and not any(w in vq.lower() for w in anchor_words):
+            queries.append(f"{anchor_str} {vq}")
+        queries.append(vq)
+
+    narr_kw = _extract_keywords(narration, limit=3)
     if narr_kw:
-        queries.append(" ".join(narr_kw[:3]))
-        queries.append(" ".join(narr_kw[:2]))
+        if anchor_str:
+            queries.append(f"{anchor_str} {narr_kw[0]}")
+        if len(narr_kw) >= 2 and anchor_str:
+            queries.append(f"{anchor_str} {' '.join(narr_kw[:2])}")
+
     if topic.strip():
         queries.append(topic.strip())
-        topic_kw = _extract_keywords(topic, limit=3)
-        if topic_kw:
-            queries.append(" ".join(topic_kw[:2]))
-    return list(dict.fromkeys(q for q in queries if q))
+    if anchor_str:
+        queries.append(anchor_str)
+
+    return list(dict.fromkeys(q for q in queries if q)), anchor_words
 
 
 def _resolve_smart_cut(
     vtype: str,
     queries: list[str],
+    anchor_words: list[str],
     raw_img: Path,
     raw_vid: Path,
     used_vid_ids: set[str],
@@ -692,7 +800,7 @@ def _resolve_smart_cut(
                 if meta:
                     return meta, "photo"
             elif provider == "wikimedia":
-                meta = fetch_wikimedia_or_wikipedia_photo(q, raw_img, used_img_urls, cache, label)
+                meta = fetch_wikimedia_or_wikipedia_photo(q, anchor_words, raw_img, used_img_urls, cache, label)
                 if meta:
                     return meta, "photo"
             elif provider == "cf_ai" and q == q0:
@@ -711,8 +819,8 @@ def format_ass_time(seconds: float) -> str:
 
 def build_viral_ass_subtitles(all_timings: list[dict], out_ass: Path, vertical: bool) -> None:
     play_res_x, play_res_y = (1080, 1920) if vertical else (1920, 1080)
-    font_size = 66 if vertical else 56
-    margin_v = 440 if vertical else 115
+    font_size = 68 if vertical else 56
+    margin_v = 430 if vertical else 115
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -742,7 +850,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     out_ass.write_text("\n".join(lines), encoding="utf-8")
 
 
-def _split_scene_durations(total_dur: float, max_cut: float = 4.2) -> list[float]:
+def _split_scene_durations(total_dur: float, max_cut: float = 4.0) -> list[float]:
     if total_dur <= max_cut:
         return [total_dur]
     n_cuts = max(2, int((total_dur + max_cut - 0.01) // max_cut))
@@ -766,10 +874,17 @@ def render_video(
         voice.lower(),
         voice if voice.startswith("en-") else US_VOICES["andrew"],
     )
-    license_manifest = [{
-        "type": "Voiceover", "query": voice, "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)", "source_url": "edge-tts",
-    }]
+    license_manifest = [
+        {
+            "type": "Voiceover", "query": voice, "provider": "Microsoft Edge-TTS",
+            "license": "Edge-TTS Neural Voice (Original)", "source_url": "edge-tts",
+        },
+        {
+            "type": "Background Music", "query": "ambient-cinematic-pad",
+            "provider": "AetherStudio Synth", "license": "Original Procedural Audio (100% Copyright-Free)",
+            "source_url": "local",
+        },
+    ]
 
     used_vid_ids: set[str] = set()
     used_img_urls: set[str] = set()
@@ -802,8 +917,8 @@ def render_video(
                 })
 
             vtype = _detect_best_visual_type(scene, topic)
-            queries = _build_scene_queries(scene.get("visual_query") or "", narration, topic)
-            cut_durs = _split_scene_durations(dur, max_cut=4.2 if vertical else 6.0)
+            queries, anchor_words = _build_scene_queries(scene.get("visual_query") or "", narration, topic)
+            cut_durs = _split_scene_durations(dur, max_cut=4.0 if vertical else 6.0)
 
             for sub_idx, sub_dur in enumerate(cut_durs):
                 label = f"Scene {idx + 1}.{sub_idx + 1} [{vtype}]"
@@ -812,7 +927,9 @@ def render_video(
                 raw_img = tmp_dir / f"img_{global_cut_idx:03d}.jpg"
 
                 rotated = queries[sub_idx % len(queries) :] + queries[: sub_idx % len(queries)] if queries else ["news"]
-                meta, kind = _resolve_smart_cut(vtype, rotated, raw_img, raw_vid, used_vid_ids, used_img_urls, cache, label)
+                meta, kind = _resolve_smart_cut(
+                    vtype, rotated, anchor_words, raw_img, raw_vid, used_vid_ids, used_img_urls, cache, label
+                )
 
                 if meta and kind == "video" and raw_vid.exists():
                     normalize_video_clip(raw_vid, norm_clip, width, height, sub_dur)
@@ -838,16 +955,28 @@ def render_video(
         concat_audio = tmp_dir / "concat_audio.mp3"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)])
 
+        # Generate original subtle cinematic background pad matching total voice duration
+        bgm_wav = tmp_dir / "ambient_bed.wav"
+        generate_ambient_bed_wav(bgm_wav, duration=timeline_offset)
+
         ass_path = tmp_dir / "captions.ass"
         build_viral_ass_subtitles(all_timings, ass_path, vertical)
         ass_escaped = ass_path.as_posix().replace(":", "\\:")
 
+        # Mix loudnorm'd voice + subtle ambient bed into universal 48 kHz stereo AAC
         run_ffmpeg([
-            "-i", str(concat_video), "-i", str(concat_audio),
-            "-vf", f"ass='{ass_escaped}'",
-            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+            "-i", str(concat_video),
+            "-i", str(concat_audio),
+            "-i", str(bgm_wav),
+            "-filter_complex",
+            f"[0:v]ass='{ass_escaped}'[vout];"
+            "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
+            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
+            "[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
+            "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out_path),
+            "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
+            "-movflags", "+faststart", "-shortest", str(out_path),
         ])
 
     return out_path, license_manifest
