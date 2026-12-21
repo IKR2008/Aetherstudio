@@ -68,14 +68,14 @@ const chart = [
 
 const DEFAULT_BRAINS = {
   'Master Controller':
-    'Target US audience strictly (American English, USD $, fast 3-second hooks). Never reuse copyrighted footage—only Pexels/Pixabay CC0 clips + original Edge-TTS voiceovers + Gemini original scripts.',
+    'Target US audience strictly (American English, USD $, fast 3-second hooks). Never reuse copyrighted footage—only Coverr/Unsplash/NASA/Wikimedia verified assets + Kokoro-82M Apache 2.0 voiceovers + 10-API Smart Router original scripts.',
   'Tech Briefing': 'US AI & Silicon Valley breakthroughs. Open with a shocking number or contrast. Switch visuals every 3 seconds.',
   'Money, Decoded': 'US personal finance, 401(k), taxes, and business stories. Always explain how it affects an everyday American wallet.',
   'Pixel Lore': 'US gaming secrets, hidden mechanics, and pop-culture mysteries. High energy, seamless Shorts loop ending.',
   'History, Unpacked': 'Wild forgotten facts & hidden US/world history. Hook with an unexpected twist in the first 2 seconds.',
   'Design Guidelines': '1080x1920 (Shorts) or 1920x1080 (Long-Form), bold centered captions in safe zone, -14 LUFS loudness.',
   'Content Do’s & Don’ts': 'DO: use curiosity gaps & concrete numbers. DON’T: start with "Hey guys" or make unverified claims.',
-  'Copyright Rules': '100% verified Pexels/Pixabay/procedural visuals + Edge-TTS narration. Auto-reject any unverified asset.',
+  'Copyright Rules': '100% verified Coverr/Unsplash/NASA/Wikimedia Motion-Edit visuals + Kokoro-82M Apache 2.0 narration. Auto-reject any unverified asset.',
 };
 
 function App() {
@@ -364,7 +364,7 @@ function App() {
                   ['IN PRODUCTION', videos.filter((v) => v.stage === 'In Production').length.toString().padStart(2, '0'), 'Cloud FFmpeg 1080p', '#22d3ee', Clapperboard],
                   ['US PEAK SLOTS', '2/day', '12 PM & 6 PM EST', '#fbbf24', Clock],
                   ['PUBLISHED', videos.filter((v) => v.stage === 'Scheduled / Published').length.toString().padStart(2, '0'), 'en-US metadata', '#34d399', Play],
-                  ['COPYRIGHT SAFE', '100%', 'Pexels + Edge-TTS', '#34d399', ShieldCheck],
+                  ['COPYRIGHT SAFE', '100%', 'Kokoro-82M + CC0', '#34d399', ShieldCheck],
                 ].map(([l, num, delta, col, I]) => (
                   <div className="metric" key={l}>
                     <div className="metrichead">
@@ -779,7 +779,7 @@ function App() {
                         </div>
                         <div className="checks">
                           {[
-                            ['Pexels/Edge-TTS License', 'Pass'],
+                            ['Kokoro-82M & CC0 License', 'Pass'],
                             ['Original US Script', 'Pass'],
                             ['3-Sec Hook Strength', 'Pass'],
                             ['YouTube AI Disclosure', 'Pass'],
@@ -937,9 +937,19 @@ function App() {
                   </span>
                 </div>
                 {[
-                  ['Visuals', 'Pexels / Pixabay Free License'],
-                  ['Voiceover', 'Edge-TTS US Neural Voice (Free)'],
-                  ['Script', 'Gemini Original Transformative Commentary'],
+                  [
+                    'Visuals',
+                    Array.isArray(sel.media_providers) && sel.media_providers.length
+                      ? sel.media_providers.join(' · ')
+                      : 'Coverr / Unsplash / NASA / Wikimedia HD',
+                  ],
+                  ['Voiceover', 'Kokoro-82M US Voice (Apache 2.0 Commercial)'],
+                  [
+                    'Script AI',
+                    sel.writer_ai
+                      ? `${sel.writer_ai}${sel.auditor_ai ? ` · Audit: ${sel.auditor_ai}` : ''}`
+                      : '10-API Smart Router (Original Commentary)',
+                  ],
                 ].map((x) => (
                   <div className="manifest" key={x[0]}>
                     <span>{x[0]}</span>

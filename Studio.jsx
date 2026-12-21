@@ -20,11 +20,11 @@ import { triggerCloudRender, draftScenesWithGemini, fetchCloudRuns, getCloudConf
 
 const styles = ['Aurora', 'Orbit', 'Signal grid', 'Neon waves'];
 const US_VOICES = [
-  ['andrew', 'Andrew · US Male (Natural)'],
-  ['christopher', 'Christopher · US Deep'],
-  ['ava', 'Ava · US Female (Energetic)'],
-  ['brian', 'Brian · US Documentary'],
-  ['jenny', 'Jenny · US Conversational'],
+  ['andrew', 'Michael (Kokoro-82M) · US Natural'],
+  ['christopher', 'Onyx (Kokoro-82M) · US Deep'],
+  ['ava', 'Heart (Kokoro-82M) · US Energetic'],
+  ['brian', 'Adam (Kokoro-82M) · US Documentary'],
+  ['jenny', 'Bella (Kokoro-82M) · US Conversational'],
 ];
 
 const initial = [
@@ -403,7 +403,7 @@ export default function Studio({ notify, openSettings }) {
           <h1>
             Video Studio <span>✳</span>
           </h1>
-          <p>Render real 1080p MP4 videos with US neural voices, Pexels B-roll & viral captions for ₹0.</p>
+          <p>Render real 1080p MP4 videos with Kokoro-82M commercial US voices, Motion-Edit B-roll & retention banners for ₹0.</p>
         </div>
         <select className="formatselect" value={format} onChange={(e) => setFormat(e.target.value)}>
           <option>Shorts · 9:16</option>
@@ -421,8 +421,8 @@ export default function Studio({ notify, openSettings }) {
           <div>
             <b>Free Cloud 1080p MP4 Engine (GitHub Actions · ₹0)</b>
             <p>
-              Runs Gemini US scriptwriting + free Edge-TTS US voiceover + Pexels/Pixabay copyright-free HD video + viral
-              captions + optional YouTube upload while your phone sleeps.
+              Runs 10-API Smart AI Router (Gemini · Groq · OpenRouter · Cloudflare) + Kokoro-82M Apache 2.0 US voiceover +
+              Coverr/Unsplash/NASA Motion-Edit visuals + hook banners & progress bar while your phone sleeps.
             </p>
           </div>
         </div>
@@ -448,7 +448,7 @@ export default function Studio({ notify, openSettings }) {
           </div>
           <div>
             <label className="fieldlabel">
-              <Volume2 size={11} /> US NEURAL VOICE (FREE)
+              <Volume2 size={11} /> KOKORO-82M US VOICE (COMMERCIAL FREE)
             </label>
             <select className="modalinput" value={voice} onChange={(e) => setVoice(e.target.value)}>
               {US_VOICES.map(([id, label]) => (
@@ -664,16 +664,16 @@ export default function Studio({ notify, openSettings }) {
           <div className="whatworks">
             <b>Cloud 1080p Engine includes</b>
             <span>
-              <CheckCircle2 size={13} /> Gemini Free US Viral Script + 5-Hook Lab
+              <CheckCircle2 size={13} /> 10-API Smart AI Router (Gemini · Groq · OpenRouter · Cloudflare)
             </span>
             <span>
-              <CheckCircle2 size={13} /> Free Edge-TTS American Neural Voices
+              <CheckCircle2 size={13} /> Kokoro-82M Apache 2.0 Commercial American Voices
             </span>
             <span>
-              <CheckCircle2 size={13} /> Pexels & Pixabay Copyright-Free HD Clips
+              <CheckCircle2 size={13} /> Coverr Motion Clips + Unsplash · NASA · Wikimedia HD
             </span>
             <span>
-              <CheckCircle2 size={13} /> Synced Word-by-Word Shorts Captions + -14 LUFS Audio
+              <CheckCircle2 size={13} /> Hook/Re-Hook Banners, StatPop Callouts & Live Progress Bar
             </span>
             <span>
               <CheckCircle2 size={13} /> YouTube Data API v3 Upload (en-US Metadata)
