@@ -1,0 +1,39 @@
+{
+  "region": "US",
+  "updatedAt": "2026-12-21T10:00:00Z",
+  "count": 4,
+  "items": [
+    {
+      "title": "Why US Tech Giants Are Racing to Build Nuclear-Powered AI Data Centers",
+      "virality_score": 95,
+      "format": "Short 9:16",
+      "channel": "Tech Briefing",
+      "source": "Google Trends US",
+      "url": "https://trends.google.com/trending?geo=US"
+    },
+    {
+      "title": "The Hidden 401(k) Rule Most Americans Miss Before Age 35",
+      "virality_score": 92,
+      "format": "Short 9:16",
+      "channel": "Money, Decoded",
+      "source": "Reddit US · r/personalfinance",
+      "url": "https://reddit.com/r/personalfinance"
+    },
+    {
+      "title": "How a 1990s Indie Game Accidentally Invented Modern Open-World Physics",
+      "virality_score": 89,
+      "format": "Long-Form 16:9",
+      "channel": "Pixel Lore",
+      "source": "Reddit US · r/gaming",
+      "url": "https://reddit.com/r/gaming"
+    },
+    {
+      "title": "The Forgotten 1904 Olympic Marathon That Almost Ended the Games Forever",
+      "virality_score": 87,
+      "format": "Long-Form 16:9",
+      "channel": "History, Unpacked",
+      "source": "Reddit US · r/todayilearned",
+      "url": "https://reddit.com/r/todayilearned"
+    }
+  ]
+}
