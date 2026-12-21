@@ -1,8 +1,10 @@
-"""Fact-grounded, US-audience viral script generator v3.3 (₹0, no billing required).
+"""Fact-grounded Multi-LLM Smart Router v5.0 (₹0, no credit card required).
 
-Layer 1: Live Google News US RSS + full Wikipedia intro extracts (real source URLs).
-Layer 2: High-retention script draft with strict scroll-stopper hook rules + multi-model fallback.
-Layer 3: Strict Fact Auditor pass (temperature=0.0) that strips/fixes unsupported claims while keeping real product/brand names.
+Active multi-provider routing:
+- Draft generation: Gemini 3.x Flash -> Groq (gpt-oss-120b / qwen) -> OpenRouter (:free) -> Cloudflare Workers AI
+- Fact-Auditor pass: prefers a DIFFERENT provider (cross-model verification when 2+ keys exist)
+- Adds per-scene `visual_type` hints (`space_nasa`, `real_photo`, `stock_video`, `aesthetic_photo`, `ai_art`)
+  so video_renderer.py picks the BEST media website for each individual shot (not just fallbacks).
 """
 
 import html
@@ -17,7 +19,7 @@ import requests
 from google import genai
 from google.genai import types
 
-USER_AGENT = "AetherStudio-US-FactChecker/3.3 (Educational/Creator Tool)"
+USER_AGENT = "AetherStudioUS/5.0 (https://github.com/IKR2008/Aetherstudio; educational creator tool)"
 
 DEFAULT_BRAIN_RULES = {
     "Tech Briefing": "Fast-paced US tech & AI explainer. Use concrete verified numbers, bold contrasts, no filler intros, American English.",
@@ -26,6 +28,25 @@ DEFAULT_BRAIN_RULES = {
     "History, Unpacked": "Mind-blowing US/world facts & real documented history. Open with an unexpected real twist and build to a memorable payoff.",
 }
 
+GEMINI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+]
+
+GROQ_MODELS = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+]
+
+OPENROUTER_MODELS = [
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3-ultra:free",
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "openrouter/auto",
+]
+
 
 def _strip_html(raw: str) -> str:
     text = html.unescape(raw or "")
@@ -33,8 +54,22 @@ def _strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _parse_json_strict(raw_text: str) -> dict:
+    cleaned = (raw_text or "").strip()
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.MULTILINE).strip()
+    # Extract outermost JSON object if model added brief preamble text
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    data = json.loads(cleaned)
+    if not isinstance(data, dict) or not data.get("scenes"):
+        raise ValueError("LLM returned empty or invalid scenes JSON.")
+    return data
+
+
 def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str]]:
-    """Fetches real US news headlines/snippets + Wikipedia intro paragraphs (100% free, no API key)."""
+    """Fetches real US news headlines/snippets + Wikipedia intro paragraphs (₹0, no API key)."""
     chunks: list[str] = []
     source_urls: list[str] = []
 
@@ -95,65 +130,189 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
 
     if not chunks:
         return (
-            "NO LIVE SOURCES FOUND. Stick strictly to widely established, verifiable facts. Do NOT state specific percentages, dates, benchmarks, or dollar figures.",
+            "NO LIVE SOURCES FOUND. Stick strictly to widely established, verifiable facts. Do NOT invent specific percentages, dates, benchmarks, or dollar figures.",
             [],
         )
 
     return "\n".join(chunks), source_urls
 
 
-FALLBACK_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-3.8-flash",
-]
+def _call_gemini(prompt: str, temperature: float) -> tuple[dict, str]:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    client = genai.Client(api_key=api_key)
+    primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    models = [primary] + [m for m in GEMINI_MODELS if m != primary]
+    last_err = None
 
-
-def _call_gemini_json(client: genai.Client, model_name: str, prompt: str, temperature: float) -> dict:
-    """Calls Gemini with automatic model fallback so a 503 spike on one model never fails the run."""
-    models_to_try = [model_name] + [m for m in FALLBACK_MODELS if m != model_name]
-    last_error: Exception | None = None
-
-    for candidate in models_to_try:
+    for model_name in models:
         for attempt in range(1, 3):
             try:
                 cfg_kwargs = {"response_mime_type": "application/json"}
-                # 3.5 Flash-Lite ignores custom temperature; keep it only on other models
-                if "3.5-flash-lite" not in candidate:
+                if "3.5-flash-lite" not in model_name:
                     cfg_kwargs["temperature"] = temperature
-                response = client.models.generate_content(
-                    model=candidate,
+                resp = client.models.generate_content(
+                    model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(**cfg_kwargs),
                 )
-                raw_text = (response.text or "").strip()
-                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.MULTILINE)
-                data = json.loads(raw_text)
-                if not data.get("scenes"):
-                    raise ValueError("Gemini returned an empty scene list.")
-                if candidate != model_name:
-                    print(f"[script_writer] Succeeded using fallback model: {candidate}")
-                return data
+                return _parse_json_strict(resp.text or ""), f"gemini:{model_name}"
             except Exception as exc:
-                last_error = exc
-                err_str = str(exc)
-                if "404" in err_str or "NOT_FOUND" in err_str:
-                    print(f"[script_writer] Model {candidate} unavailable (404); switching...")
+                last_err = exc
+                if "404" in str(exc) or "NOT_FOUND" in str(exc):
                     break
-                wait_s = attempt * 3
-                print(f"[script_writer] {candidate} attempt {attempt}/2 failed ({err_str[:120]}); retrying in {wait_s}s...")
-                time.sleep(wait_s)
+                time.sleep(attempt * 2)
+    raise RuntimeError(f"Gemini failed: {last_err}")
 
-    raise RuntimeError(f"All Gemini models failed: {last_error}")
+
+def _call_openai_compat(
+    base_url: str,
+    api_key: str,
+    models: list[str],
+    prompt: str,
+    temperature: float,
+    provider_label: str,
+    extra_headers: dict | None = None,
+) -> tuple[dict, str]:
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    last_err = None
+
+    for model_name in models:
+        try:
+            payload = {
+                "model": model_name,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "You are a precision JSON generator. Respond ONLY with valid JSON matching the requested schema.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": temperature,
+            }
+            r = requests.post(
+                f"{base_url.rstrip('/')}/chat/completions",
+                headers=headers,
+                json=payload,
+                timeout=45,
+            )
+            if r.status_code in (400, 404):
+                last_err = f"{r.status_code}: {r.text[:160]}"
+                continue
+            r.raise_for_status()
+            content = r.json()["choices"][0]["message"]["content"]
+            return _parse_json_strict(content), f"{provider_label}:{model_name}"
+        except Exception as exc:
+            last_err = exc
+            time.sleep(1.5)
+    raise RuntimeError(f"{provider_label} failed: {last_err}")
+
+
+def _call_groq(prompt: str, temperature: float) -> tuple[dict, str]:
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY not set")
+    return _call_openai_compat(
+        "https://api.groq.com/openai/v1", api_key, GROQ_MODELS, prompt, temperature, "groq"
+    )
+
+
+def _call_openrouter(prompt: str, temperature: float) -> tuple[dict, str]:
+    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("OPENROUTER_API_KEY not set")
+    return _call_openai_compat(
+        "https://openrouter.ai/api/v1",
+        api_key,
+        OPENROUTER_MODELS,
+        prompt,
+        temperature,
+        "openrouter",
+        extra_headers={
+            "HTTP-Referer": "https://ikr2008.github.io/Aetherstudio/",
+            "X-Title": "AetherStudio US Autopilot",
+        },
+    )
+
+
+def _call_cloudflare_llm(prompt: str, temperature: float) -> tuple[dict, str]:
+    account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    token = os.environ.get("CF_API_TOKEN", "").strip()
+    if not account_id or not token:
+        raise RuntimeError("CF_ACCOUNT_ID/CF_API_TOKEN not set")
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    r = requests.post(
+        url,
+        headers=headers,
+        json={
+            "messages": [
+                {"role": "system", "content": "Respond ONLY with valid JSON."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": temperature,
+        },
+        timeout=45,
+    )
+    r.raise_for_status()
+    result_text = (r.json().get("result") or {}).get("response", "")
+    return _parse_json_strict(result_text), "cloudflare:llama-3.3-70b"
+
+
+def _available_providers() -> list[tuple[str, callable]]:
+    providers = []
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        providers.append(("gemini", _call_gemini))
+    if os.environ.get("GROQ_API_KEY", "").strip():
+        providers.append(("groq", _call_groq))
+    if os.environ.get("OPENROUTER_API_KEY", "").strip():
+        providers.append(("openrouter", _call_openrouter))
+    if os.environ.get("CF_ACCOUNT_ID", "").strip() and os.environ.get("CF_API_TOKEN", "").strip():
+        providers.append(("cloudflare", _call_cloudflare_llm))
+    return providers
+
+
+def call_smart_llm(prompt: str, temperature: float, prefer_order: list[str] | None = None) -> tuple[dict, str]:
+    """Routes to the best available free LLM API based on task preference order."""
+    available = dict(_available_providers())
+    if not available:
+        raise RuntimeError(
+            "No LLM API key found. Add GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY in GitHub Secrets."
+        )
+
+    order = [p for p in (prefer_order or []) if p in available]
+    for p in available:
+        if p not in order:
+            order.append(p)
+
+    errors = []
+    for name in order:
+        try:
+            data, used_tag = available[name](prompt, temperature)
+            print(f"[script_writer] LLM routed -> {used_tag}")
+            return data, used_tag
+        except Exception as exc:
+            print(f"[script_writer] Provider '{name}' failed: {str(exc)[:140]}")
+            errors.append(f"{name}: {str(exc)[:100]}")
+
+    raise RuntimeError("All configured LLM providers failed -> " + " | ".join(errors))
 
 
 def audit_script_facts(
-    client: genai.Client,
-    model_name: str,
     draft: dict,
     verified_context: str,
-) -> dict:
-    """Pass 2 (temperature=0.0): removes or rewrites any unsupported number, claim, or broken line."""
+    draft_provider: str,
+) -> tuple[dict, str]:
+    """Pass 2 (temperature=0.0): prefers a DIFFERENT provider for genuine cross-model fact-checking."""
+    draft_root = draft_provider.split(":")[0]
+    audit_order = [p for p in ["groq", "openrouter", "gemini", "cloudflare"] if p != draft_root] + [draft_root]
+
     audit_prompt = f"""You are a strict fact-checker. Audit the draft YouTube script JSON against VERIFIED SOURCES ONLY.
 
 VERIFIED SOURCES:
@@ -165,16 +324,16 @@ DRAFT SCRIPT JSON:
 STRICT AUDIT RULES:
 1. Check EVERY number, percentage, date, version number, price, and feature claim in every scene's `narration`, `title`, and `description`.
 2. If a specific claim or number is NOT directly supported by VERIFIED SOURCES (or indisputable common knowledge), REMOVE or rewrite it into a safe, accurate, general statement.
-3. NEVER allow first-person corporate voice like "our internal benchmarks" or "we launched." Always write as an independent commentator ("Google rolled out...", "According to reports...").
+3. NEVER allow first-person corporate voice like "our internal benchmarks" or "we launched." Always write as an independent commentator.
 4. Make sure every scene's `narration` is a complete, clean sentence ending cleanly — NEVER cut off mid-sentence or repeat the opening hook abruptly.
-5. ALWAYS keep exact product names, brand names, company names, and concrete features that appear in VERIFIED SOURCES — never water them down into vague words like "a device", "the system", or "this product."
-6. Keep the hook punchy, direct, and high-stakes (under 14 words). Keep the same scene count, `visual_query` values, and exact JSON schema. Return ONLY the audited valid JSON."""
+5. ALWAYS keep exact product names, brand names, company names, and concrete features that appear in VERIFIED SOURCES — never water them down into vague words like "a device" or "the product."
+6. Keep the same scene count, `visual_query`, `visual_type`, and exact JSON schema. Return ONLY the audited valid JSON."""
 
     try:
-        return _call_gemini_json(client, model_name, audit_prompt, temperature=0.0)
+        return call_smart_llm(audit_prompt, temperature=0.0, prefer_order=audit_order)
     except Exception as exc:
         print(f"[script_writer] Fact-audit pass skipped ({exc}); using guarded draft.")
-        return draft
+        return draft, f"skipped({draft_provider})"
 
 
 def generate_viral_script(
@@ -183,18 +342,10 @@ def generate_viral_script(
     video_format: str = "shorts_9_16",
     brain_rules: str | None = None,
 ) -> dict:
-    """Generates a double-checked, fact-grounded, high-retention script for a US audience."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError(
-            "GEMINI_API_KEY is missing. Get a free key at https://aistudio.google.com/apikey"
-        )
-
+    """Generates a cross-verified, high-retention script with smart per-scene visual routing."""
     verified_context, source_urls = fetch_verified_sources(topic)
     print(f"[script_writer] Loaded {verified_context.count(chr(10)) + 1} verified source lines for: {topic}")
 
-    client = genai.Client(api_key=api_key)
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     rules = brain_rules or DEFAULT_BRAIN_RULES.get(channel, DEFAULT_BRAIN_RULES["Tech Briefing"])
     is_short = video_format == "shorts_9_16"
 
@@ -221,17 +372,24 @@ VERIFIED LIVE SOURCES (YOUR ONLY SOURCE OF SPECIFIC FACTS & NUMBERS):
 
 HOOK RULES (TARGET 80%+ STAYED-TO-WATCH):
 - Scene 1 MUST be under 12 spoken words and create instant stakes, contrast, or an open curiosity gap.
-- BANNED openings: slow poetic intros ("He was known simply as..."), biography openings, "Hey guys", "Welcome back", "In today's video", or leading with an unfamiliar name before explaining why the viewer should care.
-- Lead with WHY a scrolling American should stop RIGHT NOW (conflict, shocking real number from sources, unexpected twist, or direct impact on them).
+- BANNED openings: slow poetic intros, biography openings, "Hey guys", "Welcome back", "In today's video".
+- Lead with WHY a scrolling American should stop RIGHT NOW (conflict, shocking real number from sources, unexpected twist, or direct impact).
 - Brainstorm 5 completely different hooks and pick the single sharpest one.
 
-STRICT ACCURACY & VISUAL RULES:
+SMART VISUAL ROUTING (`visual_type` + `visual_query` FOR EVERY SCENE):
+Pick the BEST `visual_type` for each individual shot so our renderer uses the strongest website:
+- `"space_nasa"`: rockets, planets, galaxies, Mars, Moon, satellites, astronauts, solar flares, weather from space (NASA public domain library).
+- `"real_photo"`: specific real brands, chips, phones, people, buildings, cities, historical events (e.g. "Qualcomm Snapdragon", "Traverse City blizzard", "iPhone 17").
+- `"stock_video"`: real-world action/motion shots that stock video libraries nail (e.g. "heavy snow storm", "highway traffic night", "person typing laptop", "ocean waves").
+- `"aesthetic_photo"`: clean editorial/mood/lifestyle/finance visuals (e.g. "wall street skyscrapers", "minimal desk setup").
+- `"ai_art"`: ONLY for abstract/imaginary/conceptual shots that cannot exist in real photos.
+
+STRICT ACCURACY RULES:
 1. Target a **United States audience** (punchy American English, USD $, relatable US context).
 2. 100% original commentary — never copy headlines verbatim.
-3. **FACT LOCK:** ONLY mention statistics, percentages, dates, version numbers, pricing, or feature details explicitly present in VERIFIED LIVE SOURCES above. Never invent or guess numbers. Always write as an independent commentator.
-4. Keep visual queries (`visual_query`) ultra-simple, bright, concrete 2-word phrases that stock video libraries actually have (e.g., "concert crowd", "person laptop", "stock chart", "city night", "recording studio"). Avoid niche names or abstract ideas.
-5. Every scene's `narration` MUST be a complete, crisp sentence ending cleanly with punctuation.
-6. Return ONLY valid JSON matching this exact schema:
+3. FACT LOCK: ONLY mention statistics, percentages, dates, version numbers, pricing, or feature details explicitly present in VERIFIED LIVE SOURCES above.
+4. Every scene's `narration` MUST be a complete, crisp sentence ending cleanly with punctuation.
+5. Return ONLY valid JSON matching this exact schema:
 {{
   "title": "string",
   "description": "string",
@@ -250,17 +408,27 @@ STRICT ACCURACY & VISUAL RULES:
       "scene_number": 1,
       "chapter": "Hook",
       "narration": "Spoken line for this scene.",
-      "visual_query": "2 word bright stock video query",
+      "visual_type": "real_photo | space_nasa | stock_video | aesthetic_photo | ai_art",
+      "visual_query": "short specific search query matching visual_type",
       "mood": "energetic | suspense | inspiring | analytical"
     }}
   ]
 }}"""
 
-    draft = _call_gemini_json(client, model_name, draft_prompt, temperature=0.35)
-    final_data = audit_script_facts(client, model_name, draft, verified_context)
+    # Primary draft order: Gemini (1M context) -> Groq (ultra-fast) -> OpenRouter -> Cloudflare
+    draft, draft_provider = call_smart_llm(
+        draft_prompt, temperature=0.35, prefer_order=["gemini", "groq", "openrouter", "cloudflare"]
+    )
+    final_data, audit_provider = audit_script_facts(draft, verified_context, draft_provider)
+
+    final_data["topic"] = topic
+    final_data["llm_router"] = {
+        "draft_provider": draft_provider,
+        "audit_provider": audit_provider,
+    }
 
     desc = (final_data.get("description") or "").strip()
-    footer_lines = ["", "Videos by Coverr (https://coverr.co)"]
+    footer_lines = ["", "Media attributions listed in metadata manifest (NASA, Wikimedia Commons, Coverr, Unsplash, Pixabay, Openverse)."]
     if source_urls:
         footer_lines.append("")
         footer_lines.append("Sources:")
@@ -268,8 +436,3 @@ STRICT ACCURACY & VISUAL RULES:
     final_data["description"] = (desc + "\n" + "\n".join(footer_lines)).strip()
 
     return final_data
-
-
-
-
-
