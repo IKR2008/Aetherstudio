@@ -1,5 +1,98 @@
 [
   {
+    "id": 1797860913398,
+    "title": "Why A Single Snowflake Used To Close Entire Cities",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 13:48 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "A single winter storm could completely freeze an entire American city.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Video Clip",
+        "query": "modern technology",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/3KxKeM5fKk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "blizzard street",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/2lP31rjsLG"
+      },
+      {
+        "type": "Video Clip",
+        "query": "laptop coding",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "business office",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZpohoVyWZD"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nrDmzq5bU4"
+      },
+      {
+        "type": "Video Clip",
+        "query": "winter city",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9szqWAF6bj"
+      },
+      {
+        "type": "Video Clip",
+        "query": "old paper",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/lPk7SvjFBp"
+      },
+      {
+        "type": "Video Clip",
+        "query": "snow plow",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/UGYtRyPa8i"
+      },
+      {
+        "type": "Video Clip",
+        "query": "business office",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/LzeclFTWXc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sunny snow",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pyguZYu5ZN"
+      }
+    ]
+  },
+  {
     "id": 1797860641230,
     "title": "Qualcomm\u2019s Big Flagship Snapdragon Miss",
     "channel": "Tech Briefing",
