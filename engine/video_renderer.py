@@ -165,7 +165,14 @@ def _clean_tts_text(text: str) -> str:
         "2026": "twenty twenty six", "2027": "twenty twenty seven", "2028": "twenty twenty eight",
         "2029": "twenty twenty nine",
     }
+    year_2010s = {
+        "2010": "twenty ten", "2011": "twenty eleven", "2012": "twenty twelve",
+        "2013": "twenty thirteen", "2014": "twenty fourteen", "2015": "twenty fifteen",
+        "2016": "twenty sixteen", "2017": "twenty seventeen", "2018": "twenty eighteen",
+        "2019": "twenty nineteen",
+    }
     out = re.sub(r"\b(202[0-9])\b", lambda m: year_words[m.group(1)], out)
+    out = re.sub(r"\b(201[0-9])\b", lambda m: year_2010s[m.group(1)], out)
 
     # Natural American spoken years (1900-1999): "1972" -> "nineteen seventy two"
     _ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
@@ -1208,6 +1215,35 @@ def _detect_best_visual_type(scene: dict, topic: str) -> str:
     return "stock_video"
 
 
+DOMAIN_VIDEO_CONCEPTS = [
+    ({"football", "quarterback", "nfl", "ncaa", "wolverines", "touchdown", "portal", "stadium", "coach"}, ["american football", "football stadium", "football game", "stadium crowd"]),
+    ({"basketball", "nba", "dunk", "court"}, ["basketball game", "basketball court", "arena crowd"]),
+    ({"baseball", "mlb", "soccer", "sports", "athlete"}, ["sports stadium", "stadium crowd", "athlete training"]),
+    ({"ai", "artificial", "nvidia", "chip", "semiconductor", "datacenter", "data center", "openai", "google", "apple", "iphone", "microsoft", "tech", "software", "robot"}, ["data center", "computer code", "server room", "microchip", "technology"]),
+    ({"fed", "federal reserve", "inflation", "debt", "credit", "bank", "stock", "wall street", "economy", "billion", "million", "money", "tax", "wallet", "finance", "tariff", "crypto"}, ["stock market", "wall street", "finance business", "city skyline", "money"]),
+    ({"white house", "congress", "senate", "president", "washington", "election", "law", "government", "policy"}, ["washington dc", "capitol building", "american flag", "city skyline"]),
+    ({"nasa", "artemis", "moon", "lunar", "rocket", "mars", "space", "astronaut", "orbit", "satellite", "spacex"}, ["rocket launch", "space station", "astronaut space", "moon surface"]),
+    ({"history", "war", "1960", "1970", "secret", "project", "greenland", "cold war", "military", "navy", "army"}, ["historical archive", "arctic ice", "military aircraft", "washington dc"]),
+    ({"gaming", "game", "xbox", "playstation", "nintendo", "esports"}, ["video gaming", "esports gaming", "neon computer", "gaming setup"]),
+    ({"nuclear", "energy", "solar", "power", "grid", "oil", "climate", "storm", "weather"}, ["power plant", "energy grid", "city skyline", "aerial landscape"]),
+]
+
+
+def _infer_video_concepts(topic: str, narration: str, visual_query: str) -> list[str]:
+    blob = f"{topic} {narration} {visual_query}".lower()
+    concepts = []
+    for triggers, vids in DOMAIN_VIDEO_CONCEPTS:
+        if any(t in blob for t in triggers):
+            for v in vids:
+                if v not in concepts:
+                    concepts.append(v)
+    # Also include clean 2-word visual_query if it doesn't look like a person's name
+    vq_clean = " ".join(w for w in _extract_keywords(visual_query, limit=3) if w not in GENERIC_MATCH_WORDS)
+    if vq_clean and vq_clean not in concepts:
+        concepts.insert(0, vq_clean)
+    return concepts[:5] or ["city skyline", "technology", "news"]
+
+
 def _build_scene_queries(visual_query: str, narration: str, topic: str) -> tuple[list[str], list[str]]:
     """Anchors every sub-cut query to the main topic so stray guitar/motherboard photos never appear."""
     anchor_words = _extract_keywords(topic, limit=2)
@@ -1246,6 +1282,7 @@ def _resolve_smart_cut(
     used_img_urls: set[str],
     cache: dict,
     label: str,
+    video_concepts: list[str] | None = None,
 ) -> tuple[dict | None, str]:
     q0 = queries[0] if queries else "news"
 
@@ -1271,6 +1308,27 @@ def _resolve_smart_cut(
     else:  # stock_video (Tech, Finance, History, Gaming, World News)
         order = ["coverr", "wikimedia_video", "archive_video", "unsplash", "wikimedia", "cf_ai"]
 
+    v_concepts = list(video_concepts or [])
+    # Pass 1: If this cut prefers real motion video, try clean visual concepts on video providers FIRST
+    if prefer_motion and v_concepts:
+        vid_providers = [p for p in order if p in ("nasa_video", "coverr", "wikimedia_video", "archive_video")]
+        for vq in v_concepts[:3]:
+            vq_words = _extract_keywords(vq, limit=3)
+            for vp in vid_providers:
+                if vp == "nasa_video":
+                    meta = fetch_nasa_video(vq, raw_vid, used_vid_ids, cache, label, topic_words=vq_words)
+                elif vp == "coverr":
+                    meta = fetch_coverr_video(vq, raw_vid, used_vid_ids, cache, label, topic_words=vq_words)
+                elif vp == "wikimedia_video":
+                    meta = fetch_wikimedia_video(vq, vq_words, raw_vid, used_vid_ids, cache, label)
+                elif vp == "archive_video":
+                    meta = fetch_internet_archive_video(vq, vq_words, raw_vid, used_vid_ids, cache, label)
+                else:
+                    meta = None
+                if meta:
+                    return meta, "video"
+
+    # Pass 2: Topic-specific queries (real people, entities, specific places, NASA photos)
     for q in queries:
         for provider in order:
             if provider == "nasa_video":
@@ -1309,6 +1367,16 @@ def _resolve_smart_cut(
                 meta = fetch_cloudflare_ai_image(q, raw_img, label)
                 if meta:
                     return meta, "photo"
+
+    # Pass 3 (Zero-Blank-Screen Safety Net): Broad on-topic visual concept on Coverr/Unsplash
+    for bq in v_concepts:
+        bq_words = _extract_keywords(bq, limit=3)
+        meta = fetch_coverr_video(bq, raw_vid, used_vid_ids, cache, label, topic_words=bq_words)
+        if meta:
+            return meta, "video"
+        meta = fetch_unsplash_photo(bq, raw_img, used_img_urls, cache, label)
+        if meta:
+            return meta, "photo"
     return None, ""
 
 
@@ -1578,8 +1646,11 @@ def render_video(
                 raw_img = tmp_dir / f"img_{global_cut_idx:03d}.jpg"
 
                 rotated = queries[sub_idx % len(queries) :] + queries[: sub_idx % len(queries)] if queries else ["news"]
+                v_concepts = _infer_video_concepts(topic, narration, scene.get("visual_query") or "")
+                rot_vc = v_concepts[global_cut_idx % len(v_concepts) :] + v_concepts[: global_cut_idx % len(v_concepts)] if v_concepts else []
                 meta, kind = _resolve_smart_cut(
-                    vtype, rotated, anchor_words, raw_img, raw_vid, used_vid_ids, used_img_urls, cache, label
+                    vtype, rotated, anchor_words, raw_img, raw_vid, used_vid_ids, used_img_urls, cache, label,
+                    video_concepts=rot_vc,
                 )
 
                 if meta and kind == "video" and raw_vid.exists():
