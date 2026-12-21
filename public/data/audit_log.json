@@ -7,6 +7,29 @@
     "auditor_ai": "none",
     "media_providers": [
       "AetherStudio Synth",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Andy Feliciotti)",
+      "Unsplash (NASA)",
+      "Unsplash (Pretty Pink)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T19:38:47.461494+00:00"
+  },
+  {
+    "title": "NASA's $2 Billion Moon Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
       "Coverr",
       "Kokoro-82M (ONNX)",
       "NASA",

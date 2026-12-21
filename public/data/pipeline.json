@@ -1,5 +1,211 @@
 [
   {
+    "id": 1797881927461,
+    "title": "NASA's $2 Billion Moon Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 19:38 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Humans are finally heading back to the Moon.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Andy Feliciotti)",
+      "Unsplash (NASA)",
+      "Unsplash (Pretty Pink)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apollo artemis",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/jsc2019m000912-Lunar_Geology_from_Apollo_to_Artemis"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis humans dramatic action",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nasa-astronaut-performs-extravehicular-activity-gYwfpVI2JzM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Earth and Moon from deep space NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/SLS-Built-to-Explore-020922_V5_0077"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis since",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_20260903_Artemis2_Crew_Event-02"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis since apollo",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20210329-PH-NAS01_0001"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Artemis rocket launch pad NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Our Artemis I Mega Moon Rocket is Rolled to the Launch Pad on This Week @NASA \u2013 June 10, 2022"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis now",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20261013-PH-CSH01-0077"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MSFC_SLS_ArtemisI_Progress-full"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis artemis",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_071424_Victor Glover at Core Stage II-5"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis artemis demonstrated",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/07 06 26 Artemis3_composite"
+      },
+      {
+        "type": "Video Clip",
+        "query": "astronaut inspecting Orion spacecraft NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2026m000044_10_Days_in_Orion"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Washington DC Capitol building sunset",
+        "provider": "Unsplash (Andy Feliciotti)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/united-states-capitol-in-washington-dc-6kA9FjqUxhM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Washington DC Capitol building sunset",
+        "provider": "Unsplash (Pretty Pink)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/us-capitol-hill-during-nighttime-L_U4jhwZ6hY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "global Earth night lights satellite NASA",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Global_Nighttime_Lights_Change_(2014%E2%80%932022)_(SVS5634_-_annual_change_vert_1920p60).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis nasa",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MSFC_09012026_Artemis II Crew Visit at MSFC-1"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Baikonur launch site Kazakhstan space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Baikonur launch site Kazakhstan space",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2016e076916"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "concept lunar base habitat Artemis NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis italy",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202612080047"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Space Launch System rocket booster NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/a250_train_video_v3 (2160p)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis northrop",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2025e041604"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon surface close up crater NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA12663"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis humanity",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/11 03 24 artemis 3 on surface"
+      }
+    ]
+  },
+  {
     "id": 1797880171834,
     "title": "NASA's $2 Billion Moon Push",
     "channel": "History, Unpacked",
