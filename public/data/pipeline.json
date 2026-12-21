@@ -1,5 +1,154 @@
 [
   {
+    "id": 1797867976060,
+    "title": "The Hidden Kick Behind NASA's Return to the Moon",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 15:46 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "We haven't walked on the Moon since 1972. That changes soon.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo astronaut on the Moon historical photo",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/200907200093HQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "haven walked",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/New_Haven%2C_Connecticut"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis rocket launch pad NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01172026-Artemis II_Rollout-24"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240223-PH-RNS01_0008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "already artemis flown",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_III"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth and Moon view from space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01282026-Artemis II_Moon Shots-10"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Northrop Grumman rocket components",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Antares_(rocket)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "here part nobody",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Syml"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "rocket stage separation in space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa northrop grumman",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2025e041604"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "human lunar lander concept art NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "hardware provides crucial",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Motherboard"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ESA astronaut portrait in space suit",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2024e062537"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "even international partners",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-2012-2860"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Saturn V launch historical NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-2014-1721"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "artemis planned mark",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202106020002"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "futuristic lunar base concept art",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Moonbase"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon rising over Earth horizon NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Moon"
+      }
+    ]
+  },
+  {
     "id": 1797866792612,
     "title": "NASA's Secret Extra Kick to the Moon",
     "channel": "History, Unpacked",
