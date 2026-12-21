@@ -336,6 +336,47 @@ STRICT AUDIT RULES:
         return draft, f"skipped({draft_provider})"
 
 
+
+def choose_best_brain(topic: str, verified_context: str, channel: str, is_short: bool) -> tuple[list[str], str]:
+    """Dynamically inspects EACH video's topic + source depth to pick the best primary AI & 2 backups."""
+    blob = f"{topic} {channel}".lower()
+
+    deep_research_kw = {
+        "history", "ancient", "century", "war", "apollo", "artemis", "nasa",
+        "mission", "mystery", "discovered", "origin", "timeline", "empire",
+        "biography", "science", "documentary", "space", "moon", "mars",
+    }
+    fast_viral_kw = {
+        "leak", "leaked", "launch", "launched", "update", "snapdragon", "qualcomm",
+        "iphone", "apple", "samsung", "galaxy", "android", "nvidia", "ai", "game",
+        "gaming", "gta", "trailer", "breaking", "announced", "vs", "ban", "viral",
+    }
+    analytical_kw = {
+        "money", "stock", "market", "billion", "million", "price", "cost", "tax",
+        "economy", "recession", "fed", "bank", "invest", "salary", "debt", "profit",
+        "law", "policy", "rule", "secret", "truth", "why", "crash", "inflation",
+    }
+
+    deep_score = sum(1 for k in deep_research_kw if k in blob) + (2 if not is_short else 0) + (1 if len(verified_context) > 2200 else 0)
+    fast_score = sum(1 for k in fast_viral_kw if k in blob) + (1 if is_short else 0)
+    anal_score = sum(1 for k in analytical_kw if k in blob)
+
+    if deep_score >= fast_score and deep_score >= anal_score and deep_score > 0:
+        return (
+            ["gemini", "groq", "openrouter", "cloudflare"],
+            f"Gemini primary (deep research/long-context score={deep_score}); Groq & OpenRouter backups",
+        )
+    if anal_score > fast_score and anal_score > 0:
+        return (
+            ["openrouter", "groq", "gemini", "cloudflare"],
+            f"OpenRouter primary (analytical/finance reasoning score={anal_score}); Groq & Gemini backups",
+        )
+    return (
+        ["groq", "openrouter", "gemini", "cloudflare"],
+        f"Groq primary (fast breaking/viral pacing score={fast_score}); OpenRouter & Gemini backups",
+    )
+
+
 def generate_viral_script(
     topic: str,
     channel: str = "Tech Briefing",
@@ -415,9 +456,10 @@ STRICT ACCURACY RULES:
   ]
 }}"""
 
-    # Primary draft order: Gemini (1M context) -> Groq (ultra-fast) -> OpenRouter -> Cloudflare
+    draft_order, route_reason = choose_best_brain(topic, verified_context, channel, is_short)
+    print(f"[script_writer] Dynamic Brain Choice: {route_reason}")
     draft, draft_provider = call_smart_llm(
-        draft_prompt, temperature=0.35, prefer_order=["gemini", "groq", "openrouter", "cloudflare"]
+        draft_prompt, temperature=0.35, prefer_order=draft_order
     )
     final_data, audit_provider = audit_script_facts(draft, verified_context, draft_provider)
 
@@ -425,6 +467,7 @@ STRICT ACCURACY RULES:
     final_data["llm_router"] = {
         "draft_provider": draft_provider,
         "audit_provider": audit_provider,
+        "route_reason": route_reason,
     }
 
     desc = (final_data.get("description") or "").strip()
