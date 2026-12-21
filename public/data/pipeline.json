@@ -1,5 +1,91 @@
 [
   {
+    "id": 1797857009524,
+    "title": "How One Voice Changed Egyptian Pop Forever",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 12:43 UTC",
+    "score": 85,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "He was known simply as El King, but his real crown was musical.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "christopher",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Video Clip",
+        "query": "modern technology",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/jCjPoHwGx4"
+      },
+      {
+        "type": "Video Clip",
+        "query": "concert crowd lights",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/QTeHbzXw4l"
+      },
+      {
+        "type": "Video Clip",
+        "query": "river desert sunset",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/cEfykJDsQj"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vinyl record player",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/5lNPxeOrz2"
+      },
+      {
+        "type": "Video Clip",
+        "query": "writing notebook pen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/7jt4bL2nHq"
+      },
+      {
+        "type": "Video Clip",
+        "query": "golden crown glow",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/DcWRVGcmNU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline reflection",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Qo1RYsyfuX"
+      },
+      {
+        "type": "Video Clip",
+        "query": "laptop coding",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "historic architecture sun",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/13SuVRtESA"
+      }
+    ]
+  },
+  {
     "id": 1797854921188,
     "title": "Google Antigravity Drops Custom UI & Free Remote Agents",
     "channel": "Tech Briefing",
