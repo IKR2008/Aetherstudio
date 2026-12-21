@@ -1,5 +1,154 @@
 [
   {
+    "id": 1797876144307,
+    "title": "The Wild Secret Behind NASA's Next Moon Trip",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 18:02 UTC",
+    "score": 85,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "Humans haven't walked on the Moon since 1972. That changes now.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo moon landing historical photo NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/200907200093HQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis humans",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/09 24 24 First steps Axiom suits"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis rocket launch pad NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01172026-Artemis II_Rollout-24"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis after",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/SLS_MSFC_ 10202026_4755_Spacer Window Cut Out RWT_2"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240223-PH-RNS01_0008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis artemis",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_071424_Victor Glover at Core Stage II-5"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth and Moon view from space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01282026-Artemis II_Moon Shots-10"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis now",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20261013-PH-CSH01-0077"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut looking out window space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss067e359856"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "rocket stage separation in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20200422-PH-JPL01_0003"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis nasa",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MSFC_09012026_Artemis II Crew Visit at MSFC-1"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lunar lander concept art NASA",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Altair-Lander_(latest).jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut in spacesuit helmet reflection NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss074e0336282"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis esa",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/List_of_Artemis_astronauts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis building",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202608310005"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis building",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202412110035"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "full moon glowing in dark space NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+      }
+    ]
+  },
+  {
     "id": 1797867976060,
     "title": "The Hidden Kick Behind NASA's Return to the Moon",
     "channel": "History, Unpacked",
