@@ -1,5 +1,133 @@
 [
   {
+    "id": 1797866792612,
+    "title": "NASA's Secret Extra Kick to the Moon",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 15:26 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "NASA is giving the Artemis moon rockets an extra kick.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Space Launch System rocket launch NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NASA Conducts Space Launch System Rocket Full-Scale Booster Test"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo astronaut on the Moon surface",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/as11-40-5874"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "humans haven set",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Brooke_Haven_on_set_Taboo_22_9.jpg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Orion spacecraft in deep space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Ultra-High-Definition Video Beamed From Deep Space on This Week @NASA \u2013 December 22, 2023"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "artemis already flown",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_III"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion capsule close up spaceflight NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Orion_(spacecraft)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Northrop Grumman rocket stage manufacturing",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20210609-PH-FMX01_0007"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket engine test firing NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/SSC_2023-06-08_RS-25_Engine_Test"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa northrop grumman",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Webb_Move_from_Houston_to_LA"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Moon surface from lunar orbit NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GSFC_20140717_LROC_m11612_Lunar_Pit"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut in spacesuit training ESA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2024e062547"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "esa astronaut luca",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ202612080045"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "human lunar lander concept art NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "futuristic permanent moonbase habitat concept art",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Moonbase"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Full Moon glowing in dark space NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Interplanetary_spaceflight"
+      }
+    ]
+  },
+  {
     "id": 1797866432991,
     "title": "Samsung's 3-Year Galaxy Strategy",
     "channel": "Tech Briefing",
