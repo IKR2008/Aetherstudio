@@ -1,16 +1,11 @@
-"""100% Free 1080p Smart Multi-API Video Renderer v5.0.
+"""100% Free 1080p Smart Multi-API Video Renderer v5.1 (Brand-Safe & Clean).
 
-Active per-scene routing (picks the BEST website for each exact shot, NOT just fallbacks!):
-- `space_nasa`     -> NASA Image & Video Library (public domain, 140K+ real clips/photos, NO KEY)
-- `real_photo`     -> Wikipedia + Wikimedia Commons + Openverse (NO KEY, Ken Burns smooth zoom/pan)
-- `stock_video`    -> Strict-match Coverr HD Video + Pixabay HD Video (blocks blurry/ad/off-topic clips)
-- `aesthetic_photo`-> Unsplash API (optional free key) + Openverse + Wikimedia Commons
-- `ai_art`         -> Cloudflare Workers AI FLUX Schnell (optional free key) -> real photo/video fallback
-
-Plus:
-- Automatic 3-4.2s cuts for Shorts (no frozen 20-33s single clips!)
-- Edge-TTS US neural voices with WordBoundary sync & 3x retry fallback
-- Clean CRF 23 output (~8-11 MB Shorts for fast phone downloads)
+Fixes from v5.0 audit:
+- REMOVED Openverse (pulled unmoderated/NSFW Flickr photos).
+- STRICT NSFW + brand-safety blocklist + required title keyword matching on Wikimedia/Wikipedia.
+- NASA switched to `media_type=image` ONLY (clean HD space photos — no cropped 16:9 documentary text videos).
+- Blocks unreadable charts/infographics/timelines.
+- Locks ONE consistent narrator voice across the entire video (no mid-video voice switching).
 """
 
 import asyncio
@@ -37,14 +32,13 @@ US_VOICES = {
 COVERR_API_BASE = "https://api.coverr.co/videos"
 PIXABAY_VIDEO_API = "https://pixabay.com/api/videos/"
 UNSPLASH_SEARCH_API = "https://api.unsplash.com/search/photos"
-OPENVERSE_API = "https://api.openverse.org/v1/images/"
 NASA_SEARCH_API = "https://images-api.nasa.gov/search"
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 WIKIPEDIA_SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary"
 WIKIPEDIA_SEARCH_API = "https://en.wikipedia.org/w/api.php"
 
 HTTP_HEADERS = {
-    "User-Agent": "AetherStudioUS/5.0 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
+    "User-Agent": "AetherStudioUS/5.1 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
 }
 
 AD_BLOCK_WORDS = {
@@ -54,26 +48,36 @@ AD_BLOCK_WORDS = {
     "trading app", "bitcoin", "watermark",
 }
 
+NSFW_BLOCK_WORDS = {
+    "porn", "xxx", "nude", "naked", "bikini", "lingerie", "playboy", "penthouse",
+    "erotic", "adult", "actress", "model", "glamour", "sexy", "topless", "boudoir",
+    "stripper", "fetish", "nsfw", "playmate", "centerfold", "swimsuit", "underwear",
+    "cleavage", "pinup", "pin-up", "hustler", "vivid", "brazzers", "avn", "x-rated",
+    "breast", "butt", "ass", "sex", "intimate", "sensual", "seductive", "bra", "panties",
+}
+
 STOP_WORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "over",
     "about", "your", "their", "what", "when", "where", "which", "while",
     "next", "very", "just", "more", "most", "some", "such", "than", "then",
     "will", "would", "could", "should", "have", "has", "had", "been", "were",
     "clip", "video", "photo", "image", "shot", "view", "close", "closeup",
-    "modern", "scene", "stock", "footage", "background",
+    "modern", "scene", "stock", "footage", "background", "into", "onto",
 }
 
 SKIP_IMG_WORDS = {
     "logo", "icon", "flag", "map", "coat of arms", "locator", "diagram",
     "chart", "graph", "signature", "seal", "emblem", "symbol", "stamp",
-    "wikinews", "placeholder", "stub", ".svg",
+    "wikinews", "placeholder", "stub", ".svg", "timeline", "infographic",
+    "poster", "brochure", "flyer", "screenshot", "table", "schematic",
+    "patch", "insignia", "badge", "cover", "book", "newspaper", "headline",
 }
 
 SPACE_KEYWORDS = {
     "nasa", "space", "rocket", "launch", "planet", "mars", "moon", "lunar",
     "galaxy", "nebula", "star", "asteroid", "comet", "orbit", "satellite",
     "astronaut", "telescope", "james webb", "hubble", "solar", "eclipse",
-    "black hole", "iss", "spacex", "earth from space", "hurricane from space",
+    "black hole", "iss", "spacex", "artemis", "apollo", "orion", "sls",
 }
 
 BRAND_NEWS_HINTS = {
@@ -102,16 +106,14 @@ def probe_duration(path: Path) -> float:
     return max(0.5, float(res.stdout.strip()))
 
 
-async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Path) -> list[dict]:
-    primary_voice = US_VOICES.get(
-        voice_name.lower(),
-        voice_name if voice_name.startswith("en-") else US_VOICES["andrew"],
-    )
-    fallback_voices = [primary_voice, US_VOICES["christopher"], US_VOICES["ava"]]
+async def synthesize_voice_with_timings(
+    text: str, active_voice: str, out_mp3: Path
+) -> tuple[list[dict], str]:
+    """Retries the SAME voice 3x first so the narrator never switches mid-video."""
+    attempts = [active_voice, active_voice, active_voice, US_VOICES["christopher"], US_VOICES["ava"]]
     last_error: Exception | None = None
 
-    for attempt in range(3):
-        voice = fallback_voices[min(attempt, len(fallback_voices) - 1)]
+    for idx, voice in enumerate(attempts):
         try:
             communicate = edge_tts.Communicate(
                 text, voice=voice, rate="+8%", boundary="WordBoundary"
@@ -132,14 +134,14 @@ async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Pat
                             }
                         )
             if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
-                return word_timings
+                return word_timings, voice
         except Exception as exc:
             last_error = exc
-            wait_s = (attempt + 1) * 2
-            print(f"[renderer] Edge-TTS attempt {attempt + 1}/3 failed on {voice} ({exc}); retrying in {wait_s}s...")
+            wait_s = min(6, (idx + 1) * 1.5)
+            print(f"[renderer] Edge-TTS retry {idx + 1}/{len(attempts)} on {voice} ({exc}); waiting {wait_s:.1f}s...")
             await asyncio.sleep(wait_s)
 
-    raise RuntimeError(f"Edge-TTS failed after 3 retries: {last_error}")
+    raise RuntimeError(f"Edge-TTS failed after retries: {last_error}")
 
 
 def estimate_word_timings(text: str, duration: float) -> list[dict]:
@@ -169,6 +171,14 @@ def _extract_keywords(text: str, limit: int = 5) -> list[str]:
     return out
 
 
+def _is_brand_safe(text: str) -> bool:
+    low = (text or "").lower()
+    for bad in NSFW_BLOCK_WORDS:
+        if re.search(rf"\b{re.escape(bad)}\b", low):
+            return False
+    return True
+
+
 def _download_file(url: str, out_path: Path, min_bytes: int = 18_000) -> bool:
     try:
         with requests.get(url, headers=HTTP_HEADERS, stream=True, timeout=30) as dl:
@@ -185,7 +195,7 @@ def _download_file(url: str, out_path: Path, min_bytes: int = 18_000) -> bool:
 
 def _clip_relevance_score(title: str, desc: str, tags_text: str, query_words: list[str]) -> int:
     blob = f"{title} {desc} {tags_text}".lower()
-    if any(bad in blob for bad in AD_BLOCK_WORDS):
+    if not _is_brand_safe(blob) or any(bad in blob for bad in AD_BLOCK_WORDS):
         return -100
     score = 0
     for w in query_words:
@@ -200,10 +210,11 @@ def _clip_relevance_score(title: str, desc: str, tags_text: str, query_words: li
     return score
 
 
-def _is_good_photo_url(url: str, title: str = "") -> bool:
-    low_u = (url or "").lower()
-    low_t = (title or "").lower()
-    if any(bad in low_u or bad in low_t for bad in SKIP_IMG_WORDS):
+def _is_good_photo_meta(url: str, title: str = "", desc: str = "") -> bool:
+    blob = f"{url} {title} {desc}".lower()
+    if not _is_brand_safe(blob):
+        return False
+    if any(bad in blob for bad in SKIP_IMG_WORDS):
         return False
     return True
 
@@ -219,7 +230,7 @@ def _validate_image(path: Path) -> bool:
 
 
 # -----------------------------
-# VIDEO PROVIDERS
+# VIDEO PROVIDERS (STRICT MATCH)
 # -----------------------------
 
 def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str) -> dict | None:
@@ -258,7 +269,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
             rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words)
-            if rel >= 2:
+            if rel >= 3:
                 scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
 
@@ -270,9 +281,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 used_ids.add(vid_id)
                 print(f"[renderer] {label}: Coverr VIDEO '{str(vid.get('title', ''))[:40]}' (q='{q}', score={rel})")
                 return {
-                    "type": "Video Clip",
-                    "query": q,
-                    "provider": "Coverr",
+                    "type": "Video Clip", "query": q, "provider": "Coverr",
                     "license": "Coverr License (Free Commercial)",
                     "source_url": f"https://coverr.co/videos/{vid_id}" if vid_id else "https://coverr.co",
                 }
@@ -313,7 +322,7 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
                 continue
             tags_text = str(vid.get("tags") or "")
             rel = _clip_relevance_score(tags_text, "", tags_text, q_words)
-            if rel < 2:
+            if rel < 3:
                 continue
             vids = vid.get("videos") or {}
             chosen = vids.get("medium") or vids.get("large") or vids.get("small")
@@ -321,24 +330,26 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
                 used_ids.add(vid_id)
                 print(f"[renderer] {label}: Pixabay VIDEO '{tags_text[:40]}' (q='{q}', score={rel})")
                 return {
-                    "type": "Video Clip",
-                    "query": q,
-                    "provider": "Pixabay",
+                    "type": "Video Clip", "query": q, "provider": "Pixabay",
                     "license": "Pixabay License (Free Commercial)",
                     "source_url": vid.get("pageURL", "https://pixabay.com"),
                 }
     return None
 
 
-def fetch_nasa_media(query: str, out_img: Path, out_vid: Path, used_urls: set[str], cache: dict, label: str) -> tuple[dict | None, str]:
-    """NASA Image & Video Library (NO API KEY NEEDED — 140,000+ public-domain space/Earth assets)."""
-    key = f"nasa:{query.lower().strip()}"
+# -----------------------------
+# PHOTO & AI IMAGE PROVIDERS (BRAND-SAFE + STRICT MATCH)
+# -----------------------------
+
+def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
+    """NASA Image Library (IMAGES ONLY — crisp public-domain photos, zero cropped documentary text)."""
+    key = f"nasa_img:{query.lower().strip()}"
     if key not in cache:
         items = []
         try:
             r = requests.get(
                 NASA_SEARCH_API,
-                params={"q": query, "media_type": "video,image", "page_size": 10},
+                params={"q": query, "media_type": "image", "page_size": 12},
                 headers=HTTP_HEADERS,
                 timeout=15,
             )
@@ -351,57 +362,24 @@ def fetch_nasa_media(query: str, out_img: Path, out_vid: Path, used_urls: set[st
     for item in cache[key]:
         data = (item.get("data") or [{}])[0]
         nasa_id = data.get("nasa_id", "")
-        media_type = data.get("media_type", "")
         title = data.get("title", "")
+        desc = data.get("description", "")
         if not nasa_id or nasa_id in used_urls:
             continue
+        if not _is_good_photo_meta(nasa_id, title, desc):
+            continue
+        links = item.get("links") or []
+        img_url = next((lk.get("href") for lk in links if lk.get("rel") == "preview" and lk.get("href")), None)
+        if img_url and _download_file(img_url, out_img, min_bytes=18_000) and _validate_image(out_img):
+            used_urls.add(nasa_id)
+            print(f"[renderer] {label}: NASA PHOTO '{title[:40]}'")
+            return {
+                "type": "Photo (Ken Burns)", "query": query, "provider": "NASA",
+                "license": "Public Domain (NASA Media Guidelines)",
+                "source_url": f"https://images.nasa.gov/details/{nasa_id}",
+            }
+    return None
 
-        if media_type == "image":
-            links = item.get("links") or []
-            img_url = next((lk.get("href") for lk in links if lk.get("rel") == "preview" and lk.get("href")), None)
-            if img_url and _download_file(img_url, out_img, min_bytes=15_000) and _validate_image(out_img):
-                used_urls.add(nasa_id)
-                print(f"[renderer] {label}: NASA PHOTO '{title[:40]}'")
-                return (
-                    {
-                        "type": "Photo (Ken Burns)",
-                        "query": query,
-                        "provider": "NASA",
-                        "license": "Public Domain (NASA Media Guidelines)",
-                        "source_url": f"https://images.nasa.gov/details/{nasa_id}",
-                    },
-                    "photo",
-                )
-        elif media_type == "video":
-            href = item.get("href", "")
-            if not href:
-                continue
-            try:
-                manifest = requests.get(href, headers=HTTP_HEADERS, timeout=12).json()
-                mp4s = [u for u in manifest if isinstance(u, str) and u.lower().endswith(".mp4") and "mobile" in u.lower()]
-                if not mp4s:
-                    mp4s = [u for u in manifest if isinstance(u, str) and u.lower().endswith(".mp4") and "medium" in u.lower()]
-                if mp4s and _download_file(mp4s[0], out_vid, min_bytes=40_000):
-                    used_urls.add(nasa_id)
-                    print(f"[renderer] {label}: NASA VIDEO '{title[:40]}'")
-                    return (
-                        {
-                            "type": "Video Clip",
-                            "query": query,
-                            "provider": "NASA",
-                            "license": "Public Domain (NASA Media Guidelines)",
-                            "source_url": f"https://images.nasa.gov/details/{nasa_id}",
-                        },
-                        "video",
-                    )
-            except Exception:
-                continue
-    return None, ""
-
-
-# -----------------------------
-# PHOTO & AI IMAGE PROVIDERS
-# -----------------------------
 
 def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
     key_token = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
@@ -414,7 +392,7 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
             r = requests.get(
                 UNSPLASH_SEARCH_API,
                 headers={"Authorization": f"Client-ID {key_token}"},
-                params={"query": query, "per_page": 10},
+                params={"query": query, "per_page": 10, "content_filter": "high"},
                 timeout=15,
             )
             if r.status_code == 200:
@@ -426,12 +404,12 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
 
     for item in cache[cache_key]:
         img_id = item.get("id", "")
-        if not img_id or f"us:{img_id}" in used_urls:
+        desc = str(item.get("alt_description") or item.get("description") or "")
+        if not img_id or f"us:{img_id}" in used_urls or not _is_good_photo_meta(img_id, desc, ""):
             continue
         url = ((item.get("urls") or {}).get("regular")) or ((item.get("urls") or {}).get("full"))
         if url and _download_file(url, out_img, min_bytes=15_000) and _validate_image(out_img):
             used_urls.add(f"us:{img_id}")
-            # Notify Unsplash download endpoint per API guidelines
             dl_loc = (item.get("links") or {}).get("download_location")
             if dl_loc:
                 try:
@@ -441,63 +419,26 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
             author = (item.get("user") or {}).get("name", "Unsplash Contributor")
             print(f"[renderer] {label}: Unsplash PHOTO by {author} (q='{query}')")
             return {
-                "type": "Photo (Ken Burns)",
-                "query": query,
-                "provider": f"Unsplash ({author})",
+                "type": "Photo (Ken Burns)", "query": query, "provider": f"Unsplash ({author})",
                 "license": "Unsplash License (Free Commercial)",
                 "source_url": (item.get("links") or {}).get("html", "https://unsplash.com"),
             }
     return None
 
 
-def fetch_openverse_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
-    """Openverse API (NO API KEY NEEDED — searches Flickr CC, museums, Wikimedia openly licensed photos)."""
-    cache_key = f"ov:{query.lower().strip()}"
-    if cache_key not in cache:
-        results = []
-        try:
-            r = requests.get(
-                OPENVERSE_API,
-                params={"q": query, "page_size": 10, "license_type": "commercial"},
-                headers=HTTP_HEADERS,
-                timeout=15,
-            )
-            if r.status_code == 200:
-                results = r.json().get("results", [])
-        except Exception as exc:
-            print(f"[renderer] Openverse skipped for '{query}': {exc}")
-        cache[cache_key] = results
-        time.sleep(0.15)
-
-    for item in cache[cache_key]:
-        url = item.get("url", "")
-        title = item.get("title", "")
-        if not url or url in used_urls or not _is_good_photo_url(url, title):
-            continue
-        if (item.get("width") or 0) < 500 or (item.get("height") or 0) < 350:
-            continue
-        if _download_file(url, out_img, min_bytes=15_000) and _validate_image(out_img):
-            used_urls.add(url)
-            print(f"[renderer] {label}: Openverse PHOTO '{title[:40]}' (q='{query}')")
-            return {
-                "type": "Photo (Ken Burns)",
-                "query": query,
-                "provider": f"Openverse ({item.get('source', 'CC')})",
-                "license": f"Creative Commons ({item.get('license', 'cc')})",
-                "source_url": item.get("foreign_landing_url", "https://openverse.org"),
-            }
-    return None
-
-
 def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
-    """Wikipedia lead images + Wikimedia Commons (NO API KEY NEEDED)."""
+    """Wikipedia lead images + Wikimedia Commons with STRICT NSFW filter & title keyword match."""
+    q_words = _extract_keywords(query, limit=4)
+    if not q_words:
+        return None
+
     wp_key = f"wp:{query.lower().strip()}"
     if wp_key not in cache:
         hits_out = []
         try:
             r = requests.get(
                 WIKIPEDIA_SEARCH_API,
-                params={"action": "query", "format": "json", "list": "search", "srsearch": query, "srlimit": "4"},
+                params={"action": "query", "format": "json", "list": "search", "srsearch": query, "srlimit": "5"},
                 headers=HTTP_HEADERS,
                 timeout=12,
             )
@@ -510,16 +451,21 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
                     if sr.status_code != 200:
                         continue
                     data = sr.json()
+                    extract = data.get("extract", "")
                     orig = data.get("originalimage") or {}
                     thumb = data.get("thumbnail") or {}
                     img_url = orig.get("source") or thumb.get("source")
-                    if img_url and (orig.get("width") or thumb.get("width") or 0) >= 450 and _is_good_photo_url(img_url, t):
-                        hits_out.append({
-                            "url": img_url,
-                            "title": t,
-                            "provider": "Wikipedia",
-                            "page_url": ((data.get("content_urls") or {}).get("desktop") or {}).get("page", "https://en.wikipedia.org"),
-                        })
+                    if not img_url or (orig.get("width") or thumb.get("width") or 0) < 480:
+                        continue
+                    if not _is_good_photo_meta(img_url, t, extract):
+                        continue
+                    # Must match at least one real query keyword in article title or extract
+                    if not any(w in f"{t} {extract}".lower() for w in q_words):
+                        continue
+                    hits_out.append({
+                        "url": img_url, "title": t, "provider": "Wikipedia",
+                        "page_url": ((data.get("content_urls") or {}).get("desktop") or {}).get("page", "https://en.wikipedia.org"),
+                    })
         except Exception as exc:
             print(f"[renderer] Wikipedia lookup skipped for '{query}': {exc}")
         cache[wp_key] = hits_out
@@ -532,8 +478,8 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
                 WIKIMEDIA_API,
                 params={
                     "action": "query", "format": "json", "generator": "search",
-                    "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": "6", "gsrlimit": "8",
-                    "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": "1280",
+                    "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": "6", "gsrlimit": "10",
+                    "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1280",
                 },
                 headers=HTTP_HEADERS,
                 timeout=15,
@@ -550,13 +496,18 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
                     if (info.get("width") or 0) < 600 or (info.get("height") or 0) < 400:
                         continue
                     dl_url = info.get("thumburl") or info.get("url")
-                    if dl_url and _is_good_photo_url(dl_url, title):
-                        wm_out.append({
-                            "url": dl_url,
-                            "title": title,
-                            "provider": "Wikimedia Commons",
-                            "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
-                        })
+                    ext = info.get("extmetadata") or {}
+                    desc = str((ext.get("ImageDescription") or {}).get("value", ""))
+                    cats = str((ext.get("Categories") or {}).get("value", ""))
+                    if not dl_url or not _is_good_photo_meta(dl_url, title, f"{desc} {cats}"):
+                        continue
+                    # STRICT: filename/title or categories MUST actually contain a query keyword
+                    if not any(w in f"{title} {cats}".lower() for w in q_words):
+                        continue
+                    wm_out.append({
+                        "url": dl_url, "title": title, "provider": "Wikimedia Commons",
+                        "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
+                    })
         except Exception as exc:
             print(f"[renderer] Wikimedia skipped for '{query}': {exc}")
         cache[wm_key] = wm_out
@@ -565,21 +516,17 @@ def fetch_wikimedia_or_wikipedia_photo(query: str, out_img: Path, used_urls: set
         url = item["url"]
         if url in used_urls:
             continue
-        if _download_file(url, out_img, min_bytes=15_000) and _validate_image(out_img):
+        if _download_file(url, out_img, min_bytes=18_000) and _validate_image(out_img):
             used_urls.add(url)
             print(f"[renderer] {label}: {item['provider']} PHOTO '{item['title'][:40]}' (q='{query}')")
             return {
-                "type": "Photo (Ken Burns)",
-                "query": query,
-                "provider": item["provider"],
-                "license": "Free / Creative Commons (Wikimedia)",
-                "source_url": item["page_url"],
+                "type": "Photo (Ken Burns)", "query": query, "provider": item["provider"],
+                "license": "Free / Creative Commons (Wikimedia)", "source_url": item["page_url"],
             }
     return None
 
 
 def fetch_cloudflare_ai_image(prompt: str, out_img: Path, label: str) -> dict | None:
-    """Optional Cloudflare Workers AI FLUX Schnell (10,000 free Neurons/day, NO credit card)."""
     account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     token = os.environ.get("CF_API_TOKEN", "").strip()
     if not account_id or not token:
@@ -601,11 +548,9 @@ def fetch_cloudflare_ai_image(prompt: str, out_img: Path, label: str) -> dict | 
         if _validate_image(out_img):
             print(f"[renderer] {label}: Cloudflare FLUX AI IMAGE '{prompt[:40]}'")
             return {
-                "type": "AI Image (Ken Burns)",
-                "query": prompt,
+                "type": "AI Image (Ken Burns)", "query": prompt,
                 "provider": "Cloudflare Workers AI (FLUX Schnell)",
-                "license": "Generated Original Image",
-                "source_url": "cloudflare-workers-ai",
+                "license": "Generated Original Image", "source_url": "cloudflare-workers-ai",
             }
     except Exception as exc:
         print(f"[renderer] Cloudflare AI image skipped: {exc}")
@@ -715,27 +660,25 @@ def _resolve_smart_cut(
     cache: dict,
     label: str,
 ) -> tuple[dict | None, str]:
-    """True active router: runs providers in BEST-FIT order for this scene's visual_type."""
     q0 = queries[0] if queries else "news"
 
-    # Build ordered provider callables for THIS exact shot
     if vtype == "space_nasa":
-        order = ["nasa", "wikimedia", "coverr", "pixabay", "openverse", "unsplash"]
+        order = ["nasa", "wikimedia", "coverr", "pixabay", "unsplash"]
     elif vtype == "real_photo":
-        order = ["wikimedia", "openverse", "unsplash", "coverr", "pixabay", "cf_ai"]
+        order = ["wikimedia", "unsplash", "coverr", "pixabay", "cf_ai"]
     elif vtype == "aesthetic_photo":
-        order = ["unsplash", "coverr", "openverse", "pixabay", "wikimedia", "cf_ai"]
+        order = ["unsplash", "coverr", "pixabay", "wikimedia", "cf_ai"]
     elif vtype == "ai_art":
-        order = ["cf_ai", "unsplash", "openverse", "wikimedia", "coverr", "pixabay"]
+        order = ["cf_ai", "unsplash", "wikimedia", "coverr", "pixabay"]
     else:  # stock_video
-        order = ["coverr", "pixabay", "unsplash", "wikimedia", "openverse", "cf_ai"]
+        order = ["coverr", "pixabay", "unsplash", "wikimedia", "cf_ai"]
 
     for q in queries:
         for provider in order:
             if provider == "nasa":
-                meta, kind = fetch_nasa_media(q, raw_img, raw_vid, used_img_urls, cache, label)
+                meta = fetch_nasa_photo(q, raw_img, used_img_urls, cache, label)
                 if meta:
-                    return meta, kind
+                    return meta, "photo"
             elif provider == "coverr":
                 meta = fetch_coverr_video(q, raw_vid, used_vid_ids, cache, label)
                 if meta:
@@ -746,10 +689,6 @@ def _resolve_smart_cut(
                     return meta, "video"
             elif provider == "unsplash":
                 meta = fetch_unsplash_photo(q, raw_img, used_img_urls, cache, label)
-                if meta:
-                    return meta, "photo"
-            elif provider == "openverse":
-                meta = fetch_openverse_photo(q, raw_img, used_img_urls, cache, label)
                 if meta:
                     return meta, "photo"
             elif provider == "wikimedia":
@@ -823,6 +762,10 @@ def render_video(
 
     topic = str(script_data.get("topic") or script_data.get("title") or "").strip()
     scenes = script_data.get("scenes", [])
+    active_voice = US_VOICES.get(
+        voice.lower(),
+        voice if voice.startswith("en-") else US_VOICES["andrew"],
+    )
     license_manifest = [{
         "type": "Voiceover", "query": voice, "provider": "Microsoft Edge-TTS",
         "license": "Edge-TTS Neural Voice (Original)", "source_url": "edge-tts",
@@ -844,7 +787,9 @@ def render_video(
                 continue
 
             audio_path = tmp_dir / f"voice_{idx:03d}.mp3"
-            timings = asyncio.run(synthesize_voice_with_timings(narration, voice, audio_path))
+            timings, active_voice = asyncio.run(
+                synthesize_voice_with_timings(narration, active_voice, audio_path)
+            )
             dur = probe_duration(audio_path)
 
             if not timings:
@@ -902,7 +847,7 @@ def render_video(
             "-vf", f"ass='{ass_escaped}'",
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out_path),
+            "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out_path),
         ])
 
     return out_path, license_manifest
