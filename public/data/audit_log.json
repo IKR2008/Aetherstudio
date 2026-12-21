@@ -1,5 +1,27 @@
 [
   {
+    "title": "NASA's $2 Billion Moon Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "Unsplash (NASA)",
+      "Unsplash (Simeon Frank)",
+      "Unsplash (SpaceX)",
+      "Unsplash (Tomasz Zielonka)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T18:46:16.446121+00:00"
+  },
+  {
     "title": "NASA's Artemis Push",
     "channel": "History, Unpacked",
     "format": "Shorts",
