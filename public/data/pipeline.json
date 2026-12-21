@@ -1,5 +1,84 @@
 [
   {
+    "id": 1797860641230,
+    "title": "Qualcomm\u2019s Big Flagship Snapdragon Miss",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 13:44 UTC",
+    "score": 85,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "Your next flagship phone is missing the fix you expected.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Visual Background",
+        "query": "procedural-gradient",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/11EOdx9qjO"
+      },
+      {
+        "type": "Video Clip",
+        "query": "computer processor",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/aXmzfWMUkQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "business office",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZpohoVyWZD"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nrDmzq5bU4"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data graph",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Be6oYB4jeR"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IZKB4qwfkp"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/j4QKugY5DI"
+      }
+    ]
+  },
+  {
     "id": 1797858442682,
     "title": "This Screen-Free Digital Camera Prints Photos Instantly",
     "channel": "Tech Briefing",
