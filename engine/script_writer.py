@@ -1,7 +1,7 @@
-"""Fact-grounded, US-audience viral script generator v3.2 (₹0, no billing required).
+"""Fact-grounded, US-audience viral script generator v3.3 (₹0, no billing required).
 
 Layer 1: Live Google News US RSS + full Wikipedia intro extracts (real source URLs).
-Layer 2: High-retention script draft (temperature=0.35) with strict scroll-stopper hook rules.
+Layer 2: High-retention script draft with strict scroll-stopper hook rules + multi-model fallback.
 Layer 3: Strict Fact Auditor pass (temperature=0.0) that strips/fixes unsupported claims while keeping real product/brand names.
 """
 
@@ -17,7 +17,7 @@ import requests
 from google import genai
 from google.genai import types
 
-USER_AGENT = "AetherStudio-US-FactChecker/3.2 (Educational/Creator Tool)"
+USER_AGENT = "AetherStudio-US-FactChecker/3.3 (Educational/Creator Tool)"
 
 DEFAULT_BRAIN_RULES = {
     "Tech Briefing": "Fast-paced US tech & AI explainer. Use concrete verified numbers, bold contrasts, no filler intros, American English.",
@@ -102,30 +102,49 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
     return "\n".join(chunks), source_urls
 
 
+FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+]
+
+
 def _call_gemini_json(client: genai.Client, model_name: str, prompt: str, temperature: float) -> dict:
+    """Calls Gemini with automatic model fallback so a 503 spike on one model never fails the run."""
+    models_to_try = [model_name] + [m for m in FALLBACK_MODELS if m != model_name]
     last_error: Exception | None = None
-    for attempt in range(1, 4):
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=temperature,
-                ),
-            )
-            raw_text = (response.text or "").strip()
-            raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.MULTILINE)
-            data = json.loads(raw_text)
-            if not data.get("scenes"):
-                raise ValueError("Gemini returned an empty scene list.")
-            return data
-        except Exception as exc:
-            last_error = exc
-            wait_s = attempt * 4
-            print(f"[script_writer] Attempt {attempt}/3 failed ({exc}); retrying in {wait_s}s...")
-            time.sleep(wait_s)
-    raise RuntimeError(f"Gemini call failed after 3 attempts: {last_error}")
+
+    for candidate in models_to_try:
+        for attempt in range(1, 3):
+            try:
+                cfg_kwargs = {"response_mime_type": "application/json"}
+                # 3.5 Flash-Lite ignores custom temperature; keep it only on other models
+                if "3.5-flash-lite" not in candidate:
+                    cfg_kwargs["temperature"] = temperature
+                response = client.models.generate_content(
+                    model=candidate,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(**cfg_kwargs),
+                )
+                raw_text = (response.text or "").strip()
+                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.MULTILINE)
+                data = json.loads(raw_text)
+                if not data.get("scenes"):
+                    raise ValueError("Gemini returned an empty scene list.")
+                if candidate != model_name:
+                    print(f"[script_writer] Succeeded using fallback model: {candidate}")
+                return data
+            except Exception as exc:
+                last_error = exc
+                err_str = str(exc)
+                if "404" in err_str or "NOT_FOUND" in err_str:
+                    print(f"[script_writer] Model {candidate} unavailable (404); switching...")
+                    break
+                wait_s = attempt * 3
+                print(f"[script_writer] {candidate} attempt {attempt}/2 failed ({err_str[:120]}); retrying in {wait_s}s...")
+                time.sleep(wait_s)
+
+    raise RuntimeError(f"All Gemini models failed: {last_error}")
 
 
 def audit_script_facts(
@@ -249,6 +268,7 @@ STRICT ACCURACY & VISUAL RULES:
     final_data["description"] = (desc + "\n" + "\n".join(footer_lines)).strip()
 
     return final_data
+
 
 
 
