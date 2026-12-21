@@ -1,5 +1,26 @@
 [
   {
+    "title": "The Secret Evolution of Country Music",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Elijah Ekdahl)",
+      "Unsplash (The New York Public Library)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 93,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T20:38:33.522332+00:00"
+  },
+  {
     "title": "Bryce Underwood's Shocking Michigan Exit",
     "channel": "History, Unpacked",
     "format": "Shorts",

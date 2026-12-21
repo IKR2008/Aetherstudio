@@ -1,6 +1,6 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-21T20:31:20.385976+00:00",
+  "updatedAt": "2026-12-21T20:34:56.174768+00:00",
   "count": 35,
   "items": [
     {
@@ -8,43 +8,53 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 96,
-      "format": "Long-Form 16:9",
+      "virality_score": 94,
+      "format": "Short 9:16",
       "region": "US",
       "published": "Mon, 21 Dec 2026 12:10:00 -0800"
-    },
-    {
-      "title": "2 Harris Teeter stores coming to Florida county. Is Trader Joe's next?",
-      "url": "https://www.nwfdailynews.com/story/grocery/stores/2026/12/21/harris-teeter-st-johns-county-florida-locations-trader-joes/93329975007/",
-      "source": "Currents API \u00b7 US",
-      "channel": "History, Unpacked",
-      "virality_score": 91,
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "2026-12-21 20:31:12"
     },
     {
       "title": "drew allar",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 90,
-      "format": "Long-Form 16:9",
+      "virality_score": 92,
+      "format": "Short 9:16",
       "region": "US",
       "published": "Mon, 21 Dec 2026 12:10:00 -0800"
     },
     {
-      "title": "The PCSA is here, and welcome to loophole hunting season | Goodbread",
-      "url": "https://www.nwfdailynews.com/story/sports/columns/2026/12/21/pcsa-protect-college-sports-act-loophole-hunting-season/93187487007/",
+      "title": "6 Winter Boots You Won\u2019t Have to Change Out of When You Get to Work",
+      "url": "https://www.glamour.com/gallery/best-winter-boots-for-work",
       "source": "Currents API \u00b7 US",
       "channel": "History, Unpacked",
-      "virality_score": 89,
-      "format": "Short 9:16",
+      "virality_score": 91,
+      "format": "Long-Form 16:9",
       "region": "US",
-      "published": "2026-12-21 20:31:12"
+      "published": "2026-12-21 20:32:14"
     },
     {
       "title": "bryce underwood",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 90,
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Mon, 21 Dec 2026 12:00:00 -0800"
+    },
+    {
+      "title": "Payton Gendron, Buffalo supermarket mass shooter, found guilty in federal court",
+      "url": "https://abcnews.com/US/payton-gendron-buffalo-supermarket-mass-shooter-found-guilty/story?id=139100749",
+      "source": "Currents API \u00b7 US",
+      "channel": "Money, Decoded",
+      "virality_score": 89,
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "2026-12-21 20:31:44"
+    },
+    {
+      "title": "famalic\u00e3o vs porto",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -64,14 +74,14 @@
       "published": "Mon, 21 Dec 2026 16:52:00 GMT"
     },
     {
-      "title": "OpenAI halts experiment after AI agents pursue own goals, including group wedding",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbTRPblhMaWFJRFdnQnFvNjdIeW9ncXBBVEtsU2hKME1kSy1RT05HdUZHa1hFT1Y0SExDSUpPMl9GTjRpZXhyU2pjMk1yWUJfanFYcW9SdS1DX3JmdkVPUVU2RWNfUFpld1FRN1dXd3JJZnZXR2pneUduTkpleUw2MVNCdjN6c09DTThnWlFlZW5GUFRnbERPdkhDMFVHNkJVcGtCM2p2UXJrWkN0dWxv?oc=5",
+      "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5",
       "source": "Google News US \u00b7 Business",
       "channel": "Money, Decoded",
       "virality_score": 88,
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 14:16:51 GMT"
+      "published": "Mon, 21 Dec 2026 13:58:45 GMT"
     },
     {
       "title": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
@@ -94,34 +104,24 @@
       "published": "Mon, 21 Dec 2026 19:01:08 GMT"
     },
     {
-      "title": "2 polar bears were shot and killed in Iceland, police say",
-      "url": "https://www.nwfdailynews.com/story/news/world/2026/12/21/polar-bears-iceland-shot-killed/93332910007/",
+      "title": "2 Harris Teeter stores coming to Florida county. Is Trader Joe's next?",
+      "url": "https://www.nwfdailynews.com/story/grocery/stores/2026/12/21/harris-teeter-st-johns-county-florida-locations-trader-joes/93329975007/",
       "source": "Currents API \u00b7 US",
       "channel": "History, Unpacked",
       "virality_score": 87,
       "format": "Short 9:16",
       "region": "US",
-      "published": "2026-12-21 20:31:11"
+      "published": "2026-12-21 20:31:12"
     },
     {
-      "title": "Alive and Shining",
-      "url": "https://www.newswise.com/articles/alive-and-shining/?sc=rssn",
+      "title": "Saved cash at home? New EU rules could change how you can pay in Hungary",
+      "url": "https://dailynewshungary.com/cash-new-eu-rules-pay-in-hungary/",
       "source": "NewsData.io \u00b7 US",
       "channel": "History, Unpacked",
       "virality_score": 87,
       "format": "Short 9:16",
       "region": "US",
-      "published": "2026-12-21 08:30:44"
-    },
-    {
-      "title": "famalic\u00e3o vs porto",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 86,
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Mon, 21 Dec 2026 12:00:00 -0800"
+      "published": "2026-12-21 08:34:00"
     },
     {
       "title": "Apple releases iOS 27.3.1 for iPhone, here\u2019s what\u2019s new",
@@ -134,14 +134,14 @@
       "published": "Mon, 21 Dec 2026 18:39:00 GMT"
     },
     {
-      "title": "Anthropic stock sinks 10% on its first day in the Nasdaq-100",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcnRZWFQ5OGRVOFZ3RXd3bzNSa3BQTUNQRHpyS1A4bFpjczRidEU2OElWT1BJbFlvMUNxelU0Zng0VV85bGZ3V2NVV2pwQVBqbkdsX0xLM0UtdUZHN3BOdXJRMU90cEJmcDItemNJZVFkQ0VQdVRLVDVIcTczQ2dkajhSbHZnNUlMZXF4YlU4SWNVNTFkR0VfbnJkektlVVFHWFFZUWRlNENOTDBqcG54aDZUc0s1QWFHODIw?oc=5",
+      "title": "Stock Market Today: Dow rises 200 points, S&P 500 set to climb for 4th day and Nasdaq wavers; Anthropic slumps after joining key tech index: live updates",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdU9oTXRRVXJ2ODlHRFAtVGJRSHJXZUpCV25lLXJtdHJmNW1OTDBpMEx4amM5Z19tbTVFRjJuM0hzZE1GaHNqdmN6MXNwU3czZ1Nlelp3WTkzUFVoZ19Wa2JVSmdoVUtnbnktQXk2ZXNvcU1QZV9YQzN0X2pScGY3OHZHX1c0czdDUWtQbEE0eU9vOUQyam5Sd3BWOS1HeEtEYzFpVHJ6bkRhNUFRZVlDcmMzb2hPZTVlT0IyV1l5dw?oc=5",
       "source": "Google News US \u00b7 Business",
       "channel": "Money, Decoded",
       "virality_score": 86,
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 15:53:54 GMT"
+      "published": "Mon, 21 Dec 2026 19:05:00 GMT"
     },
     {
       "title": "Winter arrives followed by closest, brightest full moon of the year",
@@ -164,24 +164,24 @@
       "published": "Mon, 21 Dec 2026 17:16:00 GMT"
     },
     {
-      "title": "I built an offline AI C++ IDE that never sends your code to the cloud",
-      "url": "https://dev.to/anil_das_88c34113dd920e69/i-built-an-offline-ai-c-ide-that-never-sends-your-code-to-the-cloud-29mo",
+      "title": "The PCSA is here, and welcome to loophole hunting season | Goodbread",
+      "url": "https://www.nwfdailynews.com/story/sports/columns/2026/12/21/pcsa-protect-college-sports-act-loophole-hunting-season/93187487007/",
       "source": "Currents API \u00b7 US",
-      "channel": "Tech Briefing",
+      "channel": "History, Unpacked",
       "virality_score": 85,
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "2026-12-21 20:28:24"
+      "published": "2026-12-21 20:31:12"
     },
     {
-      "title": "How Micron is changing CNY",
-      "url": "https://www.youtube.com/watch?v=CTLEbb85Ing",
+      "title": "Zephyr finally reveals Radeon RX 7900 XTX with Radeon VII-inspired design",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaTRSSVUxczBPSzFRTUlUZEF2WUFlTVZOdWxSdl84SlIwdlRKVG10X1kwUnJ3UVJHc2tFZTFoY2JtRFEzWWJmZ1pzM2JRQV9IcFNZZDF6b2tBMGJiQlJ1Mm9jOHhsUC1INzJjRWJPY29vUTdSV0luWUduV2cyZlktUGtGR3VtbGl3enlGVHBBbDhwVHdERG9OZ0FjazJ4aVRxckpN?oc=5",
       "source": "NewsData.io \u00b7 US",
       "channel": "History, Unpacked",
       "virality_score": 85,
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "2026-12-21 08:30:28"
+      "published": "2026-12-21 08:33:47"
     },
     {
       "title": "Happy Linux 7.4 release to all who celebrate: What\u2019s inside",
@@ -194,14 +194,14 @@
       "published": "Mon, 21 Dec 2026 13:35:56 GMT"
     },
     {
-      "title": "Capital One to buy Cars.com for about $993 million",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5xbjNoQXhSNF9TT3d6bUFxQlNuZ1hEN1ZFOUM0REE5M2tIQUt6Q1R3Z2FUVENQdDV0SFd1Q1NabTJrdnVnR0dJOEY1RUl5R2ZwNEN0SGxzaWNIc2hFRW5lSjJTZS01cXRaUC1uVE1GWHkySEd4eVZpMlpHUm1uQdIBgwFBVV95cUxOdjRvZzh1dlNBaFAxVkszSlBPdGVTSlVxYk9SRC02UTc1R3BUOFp2NS1rZktQcGYzTVFoVmtZWHU3XzQ3cnRzZFVyTWFxTjFjM0I2c3haZGRXcE85VWR1d3k2VGw1T1BWcl8wSTVMcGNrTHRlQnFqV3hmU0lQSUl1ZElMUQ?oc=5",
+      "title": "Capital One makes a $993 million bet it can change how Americans buy cars",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPVk5KWVFSd0lkZ0tmeW1scHpNUmhmbi1tXzdXZHFLNkllaE1XVmFKLXl3aFBQUVVuUEJUa09MUUo1NjhYR3hVaTlsRnlDNExjUVo1SDh6MUdDVGJTbFRoMGNZVXB2aWpGRmhaR0pXcmFkZXhZamJPeUpqem1XZktrWGxhQWI4ZGFHaV9wZS1GVGhRVmhGTktTQ0tKQTRteDIxWnR6QlRtWWo3STRDMWY1RFB5QUp0djg5aVBLNXhvRXRVdW92WjByYTc4YmtJNnpWWkE?oc=5",
       "source": "Google News US \u00b7 Business",
       "channel": "Money, Decoded",
       "virality_score": 84,
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 14:43:00 GMT"
+      "published": "Mon, 21 Dec 2026 15:03:58 GMT"
     },
     {
       "title": "Scientists Used UV Light to Completely And Efficiently Break Down Forever Chemicals",
@@ -224,30 +224,30 @@
       "published": "Mon, 21 Dec 2026 17:54:23 GMT"
     },
     {
-      "title": "Free Telegram Search & Channel Authenticity API (No Key Required) \u2014 Querying 3.18M+ Channels in Python, JS & curl",
-      "url": "https://dev.to/diansou/free-telegram-search-channel-authenticity-api-no-key-required-querying-318m-channels-in-423c",
+      "title": "2 polar bears were shot and killed in Iceland, police say",
+      "url": "https://www.nwfdailynews.com/story/news/world/2026/12/21/polar-bears-iceland-shot-killed/93332910007/",
       "source": "Currents API \u00b7 US",
       "channel": "History, Unpacked",
       "virality_score": 83,
       "format": "Short 9:16",
       "region": "US",
-      "published": "2026-12-21 20:27:19"
+      "published": "2026-12-21 20:31:11"
     },
     {
-      "title": "Twelve National Authors and Business Leaders Head to Fort Lauderdale Jan. 23",
-      "url": "https://www.einpresswire.com/article/963675301/twelve-national-authors-and-business-leaders-head-to-fort-lauderdale-jan-23",
+      "title": "Litecoin (LTC) Price Prediction: $41.93 holds above support as resistance sits at $43.60 and $45.28",
+      "url": "https://blockchain.news/news/20261221-price-prediction-ltc-4193-holds-above-support-as-resistance",
       "source": "NewsData.io \u00b7 US",
       "channel": "History, Unpacked",
       "virality_score": 83,
       "format": "Short 9:16",
       "region": "US",
-      "published": "2026-12-21 08:30:14"
+      "published": "2026-12-21 08:33:39"
     },
     {
-      "title": "spacex stock price",
+      "title": "trump accounts.gov",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
-      "channel": "Tech Briefing",
+      "channel": "History, Unpacked",
       "virality_score": 82,
       "format": "Short 9:16",
       "region": "US",
@@ -264,14 +264,14 @@
       "published": "Mon, 21 Dec 2026 12:21:00 GMT"
     },
     {
-      "title": "SpaceX Shares Donated by Elon Musk Land in Trump Accounts",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5ibWJWazhodHg4QWk3cWZiYUlicHp5eGhRblV0UEtHSk1ybXRnc09XeTRVY1BEX3ZManZ3VFk5TmlINTJHUU93VGw1SFJIMDJ5Mm1pMkt4OGRjZ2ZMMTluYmVaTW5tVWpGTDVXWW0yT25RTFYyaGpOZXQwYm8?oc=5",
+      "title": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WNmR6TmlXNDQ4d2lNVEYxazd6bnBOb0c1Y2hRempPWlVaejRmRTZNWjZPZndxSnRmTXdQcFl4cEVDeGtWTlRTcHA4Zlk0emt4ZlpiVWZhd0pmZlRPd2pWNnBGa1pfeGc5TkHSAW9BVV95cUxNbmZxM2pmV1RZVGtuc0YwWmwzT0djRllKTmpmbXVTMWl2eXFTUHJBTk53bUVxalRJUy1NMkIyTjJZRnRCTUV1dUxKVW9Yb1JoR2JPdW1XNHFKTktkQVUwZ0prUWY0dEZ2V0ViajVUWUk?oc=5",
       "source": "Google News US \u00b7 Business",
       "channel": "Money, Decoded",
       "virality_score": 82,
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 19:25:00 GMT"
+      "published": "Mon, 21 Dec 2026 16:34:10 GMT"
     },
     {
       "title": "You can add your name to NASA's Dragonfly mission to Saturn's moon, Titan \u2014 Here's how",
@@ -294,24 +294,24 @@
       "published": "Mon, 21 Dec 2026 13:54:42 GMT"
     },
     {
-      "title": "signal2slop: trending AI news",
-      "url": "https://signal2slop.com/",
+      "title": "18-Time Convict Freed Without Bail Just Before Allegedly Beating Woman to Death with Bat During Rampage",
+      "url": "https://www.westernjournal.com/man-18-convictions-freed-without-bail-dem-stronghold-just-fatal-baseball-bat-rampage/",
       "source": "Currents API \u00b7 US",
       "channel": "Tech Briefing",
       "virality_score": 81,
       "format": "Short 9:16",
       "region": "US",
-      "published": "2026-12-21 20:25:41"
+      "published": "2026-12-21 20:31:00"
     },
     {
-      "title": "Novartis Fails To Meet Primary Goal In Phase III VAYHIT1 Study Of Ianalumab In ITP",
-      "url": "https://www.rttnews.com/3724598/novartis-fails-to-meet-primary-goal-in-phase-iii-vayhit1-study-of-ianalumab-in-itp.aspx",
+      "title": "ASUS Adds 24GB RTX Spark Laptops in Japan: What Buyers Should Know",
+      "url": "https://www.techrepublic.com/article/news-asus-proart-24gb-rtx-spark-laptops-japan/",
       "source": "NewsData.io \u00b7 US",
-      "channel": "Tech Briefing",
+      "channel": "History, Unpacked",
       "virality_score": 81,
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "2026-12-21 08:30:12"
+      "published": "2026-12-21 08:33:06"
     },
     {
       "title": "YouTube TV says that Multiview support is ending on more devices",
@@ -324,14 +324,14 @@
       "published": "Mon, 21 Dec 2026 12:15:00 GMT"
     },
     {
-      "title": "Stock Market Today: Dow rises 200 points, S&P 500 set to climb for 4th day and Nasdaq wavers; Anthropic slumps after joining key tech index: live updates",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdU9oTXRRVXJ2ODlHRFAtVGJRSHJXZUpCV25lLXJtdHJmNW1OTDBpMEx4amM5Z19tbTVFRjJuM0hzZE1GaHNqdmN6MXNwU3czZ1Nlelp3WTkzUFVoZ19Wa2JVSmdoVUtnbnktQXk2ZXNvcU1QZV9YQzN0X2pScGY3OHZHX1c0czdDUWtQbEE0eU9vOUQyam5Sd3BWOS1HeEtEYzFpVHJ6bkRhNUFRZVlDcmMzb2hPZTVlT0IyV1l5dw?oc=5",
+      "title": "Nvidia\u2019s Huang Tells Employees \u2018I Let You Down\u2019",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQUZ5LXlNYVk3VlZYcTExbHg1WElPWG4xUmFLcTJMbmlROXhIWnJGWUFQelRqb2wxbkZFVzk2NGU1VlluVC1ZWlJ4Q3lvQ1ctc3dHZ0xHa2V4WVVRWDFNQTZ5M0ZHX2U5MzdCem5ybTdoRVVSdkxBcnpPS1d3NmJmbVN6WDN2WlctRjYwelRB?oc=5",
       "source": "Google News US \u00b7 Business",
       "channel": "Money, Decoded",
       "virality_score": 80,
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 19:05:00 GMT"
+      "published": "Mon, 21 Dec 2026 18:32:49 GMT"
     },
     {
       "title": "2026\u2019s Biggest Breakthroughs in Physics",
@@ -344,7 +344,7 @@
       "published": "Fri, 18 Dec 2026 03:04:48 GMT"
     },
     {
-      "title": "\u2018Dungeon Crawler Carl\u2019 Movie in the Works With Director Taika Waititi, Joining Peacock\u2019s TV Series as Franchise Expands (EXCLUSIVE)",
+      "title": "\u2018Dungeon Crawler Carl\u2019 Movie in the Works From Taika Waititi, Joining Peacock\u2019s TV Series as Franchise Expands (EXCLUSIVE)",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWmFseXBIQTV5OWp4ZVBXenlOUTFUSW95MEoycG9mZHYyTXRRTmFrd3R0eW9CMTQ2X3loOG5xaUFWZmhsaUZYWlpoRFdsZEpVY2xBeDBRamFDb0dDeEJ3MWdqellBQjNKdnhKc1p5T0dWS1BILVRuVGZ2VEItTzFCSi1tb2xBak4xZE5Rb3BFTlh6RHpmM2ZTQWROU3hBNlNXbW1oVnNR?oc=5",
       "source": "Google News US \u00b7 Entertainment",
       "channel": "Pixel Lore",
