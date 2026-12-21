@@ -1,10 +1,11 @@
-"""100% Free 1080p Video Renderer: Edge-TTS US Voice + Pexels/Pixabay Stock Video + Viral ASS Captions + FFmpeg."""
+
+"""100% Free Keyless 1080p Video Renderer: Edge-TTS US Voice + Keyless AI Cinema Visuals (Ken Burns) + Viral Captions."""
 
 import asyncio
-import json
 import os
 import subprocess
 import tempfile
+import urllib.parse
 from pathlib import Path
 import edge_tts
 import requests
@@ -74,15 +75,13 @@ def fetch_pexels_video(query: str, vertical: bool, out_path: Path) -> dict | Non
             timeout=15,
         )
         r.raise_for_status()
-        videos = r.json().get("videos", [])
-        for vid in videos:
+        for vid in r.json().get("videos", []):
             files = sorted(
                 [vf for vf in vid.get("video_files", []) if vf.get("file_type") == "video/mp4"],
                 key=lambda x: abs((x.get("width") or 1080) - (1080 if vertical else 1920)),
             )
             if files:
-                dl_url = files[0]["link"]
-                with requests.get(dl_url, stream=True, timeout=30) as dl:
+                with requests.get(files[0]["link"], stream=True, timeout=30) as dl:
                     dl.raise_for_status()
                     with open(out_path, "wb") as f:
                         for chunk in dl.iter_content(chunk_size=131072):
@@ -95,7 +94,7 @@ def fetch_pexels_video(query: str, vertical: bool, out_path: Path) -> dict | Non
                     "source_url": vid.get("url", "https://www.pexels.com"),
                 }
     except Exception as exc:
-        print(f"[renderer] Pexels lookup skipped for '{query}': {exc}")
+        print(f"[renderer] Pexels skipped: {exc}")
     return None
 
 
@@ -128,12 +127,59 @@ def fetch_pixabay_video(query: str, out_path: Path) -> dict | None:
                     "source_url": vid.get("pageURL", "https://pixabay.com"),
                 }
     except Exception as exc:
-        print(f"[renderer] Pixabay lookup skipped for '{query}': {exc}")
+        print(f"[renderer] Pixabay skipped: {exc}")
+    return None
+
+
+def animate_image_ken_burns(img_path: Path, out_mp4: Path, width: int, height: int, duration: float, zoom_in: bool) -> None:
+    """Turns a still HD image into a smooth 30fps Ken Burns cinema video clip."""
+    frames = max(30, int(duration * 30) + 2)
+    z_expr = "min(zoom+0.0014,1.16)" if zoom_in else "if(eq(on,1),1.16,max(zoom-0.0014,1.0))"
+    vf = (
+        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height},"
+        f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30,"
+        f"eq=brightness=-0.05:contrast=1.08,format=yuv420p"
+    )
+    run_ffmpeg([
+        "-i", str(img_path),
+        "-t", f"{duration:.3f}",
+        "-vf", vf,
+        "-an",
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-pix_fmt", "yuv420p",
+        str(out_mp4),
+    ])
+
+
+def fetch_keyless_ai_clip(query: str, out_mp4: Path, width: int, height: int, duration: float, index: int) -> dict | None:
+    """100% free keyless original AI cinema scene (Pollinations) animated with Ken Burns zoom."""
+    prompt = urllib.parse.quote(
+        f"cinematic ultra detailed photography of {query}, dramatic lighting, 8k, no text, no watermark, no logos"
+    )
+    gen_w, gen_h = (768, 1344) if height > width else (1344, 768)
+    url = f"https://image.pollinations.ai/prompt/{prompt}?width={gen_w}&height={gen_h}&seed={1000 + index * 37}&nologo=true"
+    img_path = out_mp4.with_suffix(".jpg")
+    try:
+        r = requests.get(url, headers={"User-Agent": "AetherStudio-US/2.0"}, timeout=35)
+        if r.status_code == 200 and len(r.content) > 15000 and r.headers.get("content-type", "").startswith("image"):
+            img_path.write_bytes(r.content)
+            animate_image_ken_burns(img_path, out_mp4, width, height, duration, zoom_in=(index % 2 == 0))
+            return {
+                "type": "Keyless AI Cinema Visual",
+                "query": query,
+                "provider": "Pollinations AI (Keyless)",
+                "license": "Original Procedural Visual",
+                "source_url": "pollinations.ai",
+            }
+    except Exception as exc:
+        print(f"[renderer] Keyless AI visual skipped for '{query}': {exc}")
     return None
 
 
 def make_procedural_clip(out_path: Path, width: int, height: int, duration: float, index: int) -> dict:
-    """Zero-dependency original gradient visual fallback with smooth zoom if no stock key is set."""
+    """Zero-dependency original gradient visual fallback."""
     palettes = [
         ((16, 14, 34), (92, 58, 185)),
         ((10, 26, 36), (34, 178, 196)),
@@ -152,7 +198,7 @@ def make_procedural_clip(out_path: Path, width: int, height: int, duration: floa
     run_ffmpeg([
         "-loop", "1",
         "-i", str(png_path),
-        "-t", f"{duration:.2f}",
+        "-t", f"{duration:.3f}",
         "-vf", f"scale={width}:{height},fps=30,format=yuv420p",
         "-c:v", "libx264",
         "-preset", "veryfast",
@@ -205,7 +251,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         end = format_ass_time(chunk[-1]["end"])
         words = [w["word"].upper() for w in chunk]
         if len(words) >= 2:
-            # Highlight the punch word in vibrant gold/yellow for high retention
             words[-1] = "{\\c&H0038D9FF&}" + words[-1] + "{\\c&H00FFFFFF&}"
         text = " ".join(words).replace("\n", " ")
         lines.append(f"Dialogue: 0,{start},{end},Viral,,0,0,0,,{text}")
@@ -219,7 +264,7 @@ def render_video(
     voice: str = "andrew",
     output_mp4: str | Path = "output/final_video.mp4",
 ) -> tuple[Path, list[dict]]:
-    """Renders a complete 1080p MP4 with US neural narration, copyright-free B-roll, and synced captions."""
+    """Renders a complete 1080p MP4 with US neural narration, keyless AI/stock visuals, and synced captions."""
     vertical = video_format == "shorts_9_16"
     width, height = (1080, 1920) if vertical else (1920, 1080)
     out_path = Path(output_mp4)
@@ -267,13 +312,12 @@ def render_video(
                 })
 
             raw_clip = tmp_dir / f"raw_{idx:03d}.mp4"
-            query = scene.get("visual_query") or "abstract technology"
-            meta = fetch_pexels_video(query, vertical, raw_clip) or fetch_pixabay_video(query, raw_clip)
-
             norm_clip = tmp_dir / f"scene_{idx:03d}.mp4"
+            query = scene.get("visual_query") or "futuristic technology"
+
+            meta = fetch_pexels_video(query, vertical, raw_clip) or fetch_pixabay_video(query, raw_clip)
             if meta and raw_clip.exists():
                 license_manifest.append(meta)
-                # Smart center-crop + scale to exact 1080p + loop if shorter than voiceover
                 vf = (
                     f"scale={width}:{height}:force_original_aspect_ratio=increase,"
                     f"crop={width}:{height},fps=30,eq=brightness=-0.04:contrast=1.06,format=yuv420p"
@@ -290,30 +334,28 @@ def render_video(
                     str(norm_clip),
                 ])
             else:
-                meta = make_procedural_clip(norm_clip, width, height, dur, idx)
+                meta = fetch_keyless_ai_clip(query, norm_clip, width, height, dur, idx) or make_procedural_clip(
+                    norm_clip, width, height, dur, idx
+                )
                 license_manifest.append(meta)
 
             scene_clips.append(norm_clip)
             audio_parts.append(audio_path)
             timeline_offset += dur
 
-        # Concat normalized video segments
         v_list = tmp_dir / "v_list.txt"
         v_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in scene_clips), encoding="utf-8")
         concat_video = tmp_dir / "concat_video.mp4"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(concat_video)])
 
-        # Concat voiceover audio segments
         a_list = tmp_dir / "a_list.txt"
         a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
         concat_audio = tmp_dir / "concat_audio.mp3"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)])
 
-        # Generate viral ASS captions
         ass_path = tmp_dir / "captions.ass"
         build_viral_ass_subtitles(all_timings, ass_path, vertical)
 
-        # Final burn-in + YouTube -14 LUFS loudness normalization
         ass_escaped = ass_path.as_posix().replace(":", "\\:")
         run_ffmpeg([
             "-i", str(concat_video),
