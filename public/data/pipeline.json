@@ -1,1 +1,95 @@
-[]
+[
+  {
+    "id": 1797854095301,
+    "title": "Why A Single Snowflake Used To Close Entire Cities",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 11:54 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Your school didn't close for snow; it closed because the government was hoarding coal.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "christopher",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "AI Cinema Visual",
+        "query": "snowy school exterior",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Public Photo",
+        "query": "vintage steam train",
+        "provider": "Wikimedia Commons",
+        "license": "Original Procedural Visual",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sabah_vintage_steam_train_at_kota_kinabalu_in_Borneo_Malaysia.JPG"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Public Photo",
+        "query": "empty school hallway",
+        "provider": "Wikimedia Commons",
+        "license": "Original Procedural Visual",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Conga_and_Bongos_in_the_Blair_School_of_Music_practice_room_hallway.jpg"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Styled Motion Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      }
+    ]
+  }
+]
