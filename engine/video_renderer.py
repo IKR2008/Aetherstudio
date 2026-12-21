@@ -871,10 +871,74 @@ def format_ass_time(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_viral_ass_subtitles(all_timings: list[dict], out_ass: Path, vertical: bool) -> None:
+def _format_banner_text(raw: str, max_words: int = 7) -> str:
+    words = [w for w in re.sub(r"[^A-Za-z0-9\s\$'%-]", "", raw or "").split() if w][:max_words]
+    if not words:
+        return ""
+    if len(words) <= 3:
+        return " ".join(words).upper()
+    mid = (len(words) + 1) // 2
+    return (" ".join(words[:mid]) + "\\N" + " ".join(words[mid:])).upper()
+
+
+def generate_retention_sfx_wav(out_wav: Path, duration: float, hit_times: list[float]) -> None:
+    """Synthesizes crisp original 48 kHz stereo hook pop + mid-video re-hook whoosh/impact SFX (₹0)."""
+    sr = 48000
+    total_samples = max(sr, int(math.ceil((duration + 0.4) * sr)))
+    buf = [0.0] * total_samples
+
+    for idx, t_hit in enumerate(hit_times):
+        if t_hit < 0 or t_hit >= duration:
+            continue
+        center = int(t_hit * sr)
+        # Subtle filtered riser (0.28s before re-hook hit)
+        if idx > 0:
+            riser_len = int(0.28 * sr)
+            for k in range(riser_len):
+                pos = center - riser_len + k
+                if 0 <= pos < total_samples:
+                    p = k / max(1, riser_len)
+                    freq = 220.0 + 950.0 * (p ** 2)
+                    env = (p ** 2) * 0.08
+                    buf[pos] += env * math.sin(2.0 * math.pi * freq * (k / sr))
+        # Punchy sub-bass drop + crisp click pop (0.26s)
+        pop_len = int(0.26 * sr)
+        for k in range(pop_len):
+            pos = center + k
+            if 0 <= pos < total_samples:
+                t = k / sr
+                env = math.exp(-t * 14.0)
+                sub = 0.22 * env * math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 5.0)) * t)
+                click = 0.09 * math.exp(-t * 55.0) * math.sin(2.0 * math.pi * 1200.0 * t)
+                buf[pos] += sub + click
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        frames = bytearray()
+        for sample in buf:
+            clamped = max(-0.85, min(0.85, sample))
+            val = int(clamped * 32767)
+            frames.extend(struct.pack("<hh", val, val))
+        wf.writeframes(bytes(frames))
+
+
+def build_viral_ass_subtitles(
+    all_timings: list[dict],
+    out_ass: Path,
+    vertical: bool,
+    hook_banner: str = "",
+    rehook_time: float | None = None,
+    rehook_banner: str = "THE REAL TWIST",
+) -> None:
     play_res_x, play_res_y = (1080, 1920) if vertical else (1920, 1080)
     font_size = 68 if vertical else 56
     margin_v = 430 if vertical else 115
+    hook_size = 54 if vertical else 44
+    hook_margin = 240 if vertical else 70
+    rehook_size = 46 if vertical else 38
+    rehook_margin = 265 if vertical else 75
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -886,11 +950,32 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,90,{margin_v},1
+Style: HookBanner,DejaVu Sans,{hook_size},&H0038D9FF,&H00FFFFFF,&H00141010,&HD0141010,-1,0,0,0,100,100,1,0,3,18,0,8,75,75,{hook_margin},1
+Style: RehookBadge,DejaVu Sans,{rehook_size},&H00FFFFFF,&H00FFFFFF,&H002424D9,&HE52424D9,-1,0,0,0,100,100,2,0,3,16,0,8,85,85,{rehook_margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
+
+    # 1. First-3-second visual Hook Headline Banner (stops scrollers immediately)
+    banner_txt = _format_banner_text(hook_banner, max_words=7)
+    if banner_txt:
+        lines.append(
+            f"Dialogue: 2,0:00:00.00,0:00:03.20,HookBanner,,0,0,0,,{{\\fad(120,220)}}{banner_txt}"
+        )
+
+    # 2. Mid-video Re-Hook Pattern-Interrupt Badge (snaps attention back halfway through)
+    if rehook_time is not None and rehook_time > 4.0:
+        rh_txt = _format_banner_text(rehook_banner or "THE REAL TWIST", max_words=4)
+        if rh_txt:
+            rh_start = format_ass_time(rehook_time)
+            rh_end = format_ass_time(rehook_time + 2.5)
+            lines.append(
+                f"Dialogue: 2,{rh_start},{rh_end},RehookBadge,,0,0,0,,{{\\fad(100,200)}}>> {rh_txt} <<"
+            )
+
+    # 3. Word-synced viral captions
     for i in range(0, len(all_timings), 2):
         chunk = all_timings[i : i + 2]
         if not chunk:
@@ -949,6 +1034,9 @@ def render_video(
         tmp_dir = Path(tmp)
         visual_clips, audio_parts, all_timings = [], [], []
         timeline_offset = 0.0
+        rehook_time: float | None = None
+        rehook_banner_text = str(script_data.get("rehook_banner") or "THE REAL TWIST").strip()
+        rehook_triggers = ("nobody", "here is", "here's", "secret", "catch", "twist", "wait", "actually", "problem", "but ")
 
         for idx, scene in enumerate(scenes):
             narration = (scene.get("narration") or "").strip()
@@ -970,9 +1058,24 @@ def render_video(
                     "end": timeline_offset + t["end"],
                 })
 
+            # Track exact mid-video re-hook timestamp for visual badge + audio pattern interrupt
+            if idx > 0 and rehook_time is None:
+                is_marked = bool(scene.get("is_rehook"))
+                has_trigger = idx >= max(2, len(scenes) // 3) and any(k in narration.lower() for k in rehook_triggers)
+                is_midpoint = idx == max(2, len(scenes) // 2)
+                if is_marked or has_trigger or is_midpoint:
+                    rehook_time = timeline_offset
+                    if scene.get("rehook_banner"):
+                        rehook_banner_text = str(scene.get("rehook_banner")).strip()
+
             vtype = _detect_best_visual_type(scene, topic)
             queries, anchor_words = _build_scene_queries(scene.get("visual_query") or "", narration, topic)
-            cut_durs = _split_scene_durations(dur, max_cut=4.0 if vertical else 6.0)
+            # On Scene 1 (opening hook), force faster 2.2s cuts and avoid quiet interview portraits
+            if idx == 0 and vertical:
+                queries = [f"{q} dramatic action" if "dramatic" not in q.lower() else q for q in queries[:2]] + queries
+                cut_durs = _split_scene_durations(dur, max_cut=2.2)
+            else:
+                cut_durs = _split_scene_durations(dur, max_cut=3.2 if vertical else 5.5)
 
             for sub_idx, sub_dur in enumerate(cut_durs):
                 label = f"Scene {idx + 1}.{sub_idx + 1} [{vtype}]"
@@ -1034,20 +1137,35 @@ def render_video(
         else:
             generate_ambient_bed_wav(bgm_wav, duration=timeline_offset)
 
+        hook_banner_text = str(script_data.get("hook_banner") or script_data.get("title") or topic).strip()
         ass_path = tmp_dir / "captions.ass"
-        build_viral_ass_subtitles(all_timings, ass_path, vertical)
+        build_viral_ass_subtitles(
+            all_timings,
+            ass_path,
+            vertical,
+            hook_banner=hook_banner_text,
+            rehook_time=rehook_time,
+            rehook_banner=rehook_banner_text,
+        )
         ass_escaped = ass_path.as_posix().replace(":", "\\:")
 
-        # Mix loudnorm'd voice + subtle ambient bed into universal 48 kHz stereo AAC
+        # Synthesize original hook pop (0.05s) + re-hook riser/impact SFX
+        sfx_wav = tmp_dir / "retention_sfx.wav"
+        hit_times = [0.05] + ([rehook_time] if rehook_time is not None else [])
+        generate_retention_sfx_wav(sfx_wav, duration=timeline_offset, hit_times=hit_times)
+
+        # Mix loudnorm'd voice + subtle ambient/music bed + retention SFX into universal 48 kHz stereo AAC
         run_ffmpeg([
             "-i", str(concat_video),
             "-i", str(concat_audio),
             "-i", str(bgm_wav),
+            "-i", str(sfx_wav),
             "-filter_complex",
             f"[0:v]ass='{ass_escaped}'[vout];"
             "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
-            "[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
+            "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
+            "[voice][bgm][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0[aout]",
             "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",

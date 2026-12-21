@@ -519,7 +519,9 @@ STRICT ACCURACY RULES:
   "description": "string",
   "tags": ["string"],
   "hook_candidates": ["string", "string", "string", "string", "string"],
-  "selected_hook": "string",
+  "selected_hook": "string (ultra-punchy <= 10-word curiosity-gap opening line)",
+  "hook_banner": "string (3-5 ALL-CAPS words for 0:00-0:03 top headline card, e.g. NASA'S SECRET MOON KICK)",
+  "rehook_banner": "string (2-4 ALL-CAPS words for mid-video twist badge, e.g. THE HIDDEN CATCH)",
   "self_audit": {{
     "hook_strength": 92,
     "originality_score": 96,
@@ -533,6 +535,7 @@ STRICT ACCURACY RULES:
       "chapter": "Hook",
       "narration": "Spoken line for this scene.",
       "visual_type": "real_photo | space_nasa | stock_video | aesthetic_photo | ai_art",
+      "is_rehook": false,
       "visual_query": "short specific search query matching visual_type",
       "mood": "energetic | suspense | inspiring | analytical"
     }}
