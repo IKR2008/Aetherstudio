@@ -1,5 +1,126 @@
 [
   {
+    "id": 1797872800019,
+    "title": "The Hidden Twist Behind NASA's Return to the Moon",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 17:06 UTC",
+    "score": 85,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "Humans haven't been past low Earth orbit since 1972. Until now.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Apollo 17 astronaut on the Moon",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20190716-PH_KLS01_0229"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo 17 astronaut on the Moon",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-2012-6162"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Space Launch System rocket launch NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_20190917_ES Join at area 47_Jnl-0514"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240223-PH-RNS01_0008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth and Moon view from spacecraft NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA00225"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut looking out spacecraft window NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss072e096839"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Northrop Grumman rocket booster test NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/205453_34"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "spacecraft propulsion system in orbit NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA21499"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "human landing system concept Moon NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MK2_EOR_ArtemisIII_Dock"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis European Space Agency astronaut in spacesuit",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_III"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "European Space Agency astronaut in spacesuit",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2025e073892_alt"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis artemis",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_071424_Victor Glover at Core Stage II-5"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "full Moon glowing in deep space NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+      }
+    ]
+  },
+  {
     "id": 1797867976060,
     "title": "The Hidden Kick Behind NASA's Return to the Moon",
     "channel": "History, Unpacked",
