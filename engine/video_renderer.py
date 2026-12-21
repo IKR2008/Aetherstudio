@@ -1,6 +1,4 @@
-
-
-"""100% Free 1080p Video Renderer v3.0: Edge-TTS US Voice + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
+"""100% Free 1080p Video Renderer v3.1: Edge-TTS US Voice (Exact Word Sync) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
 
 import asyncio
 import os
@@ -60,8 +58,8 @@ async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Pat
         voice_name.lower(),
         voice_name if voice_name.startswith("en-") else US_VOICES["andrew"],
     )
-        communicate = edge_tts.Communicate(text, voice=voice, rate="+8%", boundary="WordBoundary")
-   word_timings = []
+    communicate = edge_tts.Communicate(text, voice=voice, rate="+8%", boundary="WordBoundary")
+    word_timings = []
     with open(out_mp3, "wb") as f:
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
@@ -477,3 +475,4 @@ def render_video(
         )
 
     return out_path, license_manifest
+
