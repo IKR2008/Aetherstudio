@@ -1,4 +1,4 @@
-"""100% Free 1080p Video Renderer v3.2: Edge-TTS US Voice (Exact Word Sync + Retry) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
+"""100% Free 1080p Hybrid Video Renderer v4.0: Strict Coverr HD Video + Wikimedia/Wikipedia Real Photos (Ken Burns) + Edge-TTS US Voice + Viral ASS Captions + FFmpeg."""
 
 import asyncio
 import os
@@ -7,10 +7,11 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import edge_tts
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 US_VOICES = {
     "andrew": "en-US-AndrewMultilingualNeural",
@@ -21,18 +22,54 @@ US_VOICES = {
 }
 
 COVERR_API_BASE = "https://api.coverr.co/videos"
-DEFAULT_FALLBACK_QUERIES = [
-    "modern technology",
-    "city skyline",
-    "laptop coding",
-    "business office",
-    "digital screen",
-]
+WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
+WIKIPEDIA_SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary"
+WIKIPEDIA_SEARCH_API = "https://en.wikipedia.org/w/api.php"
+HTTP_HEADERS = {
+    "User-Agent": "AetherStudioUS/4.0 (https://github.com/IKR2008/Aetherstudio; educational video renderer)"
+}
+
+AD_BLOCK_WORDS = {
+    "black friday",
+    "cyber monday",
+    "discount",
+    "promo",
+    "coupon",
+    "sale",
+    "25% off",
+    "50% off",
+    "ugc",
+    "bokeh",
+    "defocused",
+    "out of focus",
+    "blurred background",
+    "empty office",
+    "billing",
+    "checkout",
+    "crypto",
+    "trading app",
+    "bitcoin",
+}
+
+STOP_WORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "over",
+    "about", "your", "their", "what", "when", "where", "which", "while",
+    "next", "very", "just", "more", "most", "some", "such", "than", "then",
+    "will", "would", "could", "should", "have", "has", "had", "been", "were",
+    "clip", "video", "photo", "image", "shot", "view", "close", "closeup",
+    "modern", "scene", "stock", "footage", "background",
+}
+
+SKIP_IMG_WORDS = {
+    "logo", "icon", "flag", "map", "coat of arms", "locator", "diagram",
+    "chart", "graph", "signature", "seal", "emblem", "symbol", "stamp",
+    "wikinews", "commons", "placeholder", "stub", "svg",
+}
 
 
 def run_ffmpeg(args: list[str]) -> None:
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = [invalid URL](cmd, capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"FFmpeg failed: {res.stderr.strip()}")
 
@@ -48,7 +85,7 @@ def probe_duration(path: Path) -> float:
         "default=noprint_wrappers=1:nokey=1",
         str(path),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    res = [invalid URL](cmd, capture_output=True, text=True, check=True)
     return max(0.5, float(res.stdout.strip()))
 
 
@@ -69,7 +106,7 @@ async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Pat
             )
             word_timings = []
             with open(out_mp3, "wb") as f:
-                async for chunk in communicate.stream():
+                async for chunk in [invalid URL]():
                     if chunk["type"] == "audio":
                         f.write(chunk["data"])
                     elif chunk["type"] == "WordBoundary":
@@ -94,7 +131,7 @@ async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Pat
 
 
 def estimate_word_timings(text: str, duration: float) -> list[dict]:
-    """Clean fallback word timings so captions never chop mid-word if edge-tts skips WordBoundary."""
+    """Fallback word timings so captions never chop mid-word if edge-tts skips WordBoundary."""
     words = [w.strip() for w in re.split(r"\s+", text.strip()) if w.strip()]
     if not words:
         return []
@@ -109,25 +146,35 @@ def estimate_word_timings(text: str, duration: float) -> list[dict]:
     return timings
 
 
-def _download_file(url: str, out_path: Path) -> bool:
+def _extract_keywords(text: str, limit: int = 5) -> list[str]:
+    tokens = re.findall(r"[A-Za-z0-9]+", (text or "").lower())
+    out = []
+    seen = set()
+    for t in tokens:
+        if len(t) > 2 and t not in STOP_WORDS and t not in seen:
+            seen.add(t)
+            out.append(t)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _download_file(url: str, out_path: Path, min_bytes: int = 20_000) -> bool:
     try:
-        with requests.get(url, stream=True, timeout=35) as dl:
+        with requests.get(url, headers=HTTP_HEADERS, stream=True, timeout=30) as dl:
             dl.raise_for_status()
             with open(out_path, "wb") as f:
                 for chunk in dl.iter_content(chunk_size=131072):
                     if chunk:
                         f.write(chunk)
-        return out_path.exists() and out_path.stat().st_size > 20_000
+        return out_path.exists() and out_path.stat().st_size >= min_bytes
     except Exception as exc:
-        print(f"[renderer] Download failed: {exc}")
+        print(f"[renderer] Download failed ({url[:60]}...): {exc}")
         return False
 
 
-AD_BLOCK_WORDS = {"black friday", "cyber monday", "discount", "promo", "coupon", "sale", "25% off", "50% off", "ugc"}
-
-
 def _clip_relevance_score(vid: dict, query_words: list[str]) -> int:
-    """Scores a Coverr clip by keyword match in title/description/tags and penalizes promo/ad clips."""
+    """Strict relevance scorer: penalizes promo/blurry/off-topic clips."""
     title = str(vid.get("title") or "").lower()
     desc = str(vid.get("description") or "").lower()
     raw_tags = vid.get("tags") or []
@@ -137,17 +184,18 @@ def _clip_relevance_score(vid: dict, query_words: list[str]) -> int:
         return -100
     score = 0
     for w in query_words:
-        if w in title:
-            score += 4
-        elif w in tags:
+        if [invalid URL](rf"\b{re.escape(w)}\b", title):
+            score += 5
+        elif w in title:
+            score += 3
+        elif [invalid URL](rf"\b{re.escape(w)}\b", tags):
             score += 2
         elif w in desc:
             score += 1
     return score
 
 
-def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> list[dict]:
-    """Cached Coverr search over full curated HD library (avoids tiny vertical pool & AI promo clips)."""
+def _search_coverr(query: str, api_key: str, cache: dict) -> list[dict]:
     cache_key = query.lower().strip()
     if cache_key in cache:
         return cache[cache_key]
@@ -166,8 +214,12 @@ def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> lis
             raw_hits = r.json().get("hits", [])
             hits = [h for h in raw_hits if not h.get("is_premium")]
         if not hits:
-            params_simple = {"query": query, "urls": "true", "page_size": 12}
-            r2 = requests.get(COVERR_API_BASE, headers=headers, params=params_simple, timeout=15)
+            r2 = requests.get(
+                COVERR_API_BASE,
+                headers=headers,
+                params={"query": query, "urls": "true", "page_size": 12},
+                timeout=15,
+            )
             if r2.status_code == 200:
                 raw_hits = r2.json().get("hits", [])
                 hits = [h for h in raw_hits if not h.get("is_premium") and not h.get("is_ai_generated")]
@@ -175,164 +227,316 @@ def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> lis
         print(f"[renderer] Coverr search skipped for '{query}': {exc}")
 
     cache[cache_key] = hits
-    time.sleep(0.25)
+    time.sleep(0.2)
     return hits
 
 
-def fetch_coverr_video(
+def fetch_strict_coverr_video(
     query: str,
-    vertical: bool,
     out_path: Path,
     used_ids: set[str],
     cache: dict,
-    scene_idx: int,
+    label: str,
 ) -> dict | None:
+    """Only returns a Coverr video when it genuinely matches the scene keywords."""
     api_key = os.environ.get("COVERR_API_KEY", "").strip()
     if not api_key:
         return None
 
-    words = [w.lower() for w in re.sub(r"[^A-Za-z0-9\s]", "", query).split() if len(w) > 2]
-    candidates = [query.strip()]
-    if len(words) >= 2:
-        candidates.append(" ".join(words[:2]))
-    elif len(words) == 1:
-        candidates.append(words[0])
-    candidates.append(DEFAULT_FALLBACK_QUERIES[scene_idx % len(DEFAULT_FALLBACK_QUERIES)])
+    keywords = _extract_keywords(query, limit=4)
+    if not keywords:
+        return None
 
-    for q in candidates:
-        q_words = [w.lower() for w in re.sub(r"[^A-Za-z0-9\s]", "", q).split() if len(w) > 2]
-        hits = _search_coverr(q, vertical, api_key, cache)
+    candidates = [query.strip()]
+    if len(keywords) >= 2:
+        candidates.append(" ".join(keywords[:2]))
+    candidates.append(keywords[0])
+
+    seen_q = set()
+    unique_candidates = []
+    for c in candidates:
+        lc = c.lower()
+        if lc and lc not in seen_q:
+            seen_q.add(lc)
+            unique_candidates.append(c)
+
+    for q in unique_candidates:
+        q_words = _extract_keywords(q, limit=4)
+        hits = _search_coverr(q, api_key, cache)
         scored = []
         for h in hits:
+            vid_id = str(h.get("id") or "")
+            if vid_id in used_ids:
+                continue
             rel = _clip_relevance_score(h, q_words)
-            if rel < 0:
+            if rel < 2:
                 continue
-            unused_bonus = 10 if str(h.get("id") or "") not in used_ids else 0
-            scored.append((rel + unused_bonus, rel, h))
-        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            scored.append((rel, h))
+        scored.sort(key=lambda x: x[0], reverse=True)
 
-        is_fallback = q == candidates[-1]
-        for _, rel, vid in scored:
-            if not is_fallback and rel == 0:
-                continue
+        for rel, vid in scored[:3]:
             urls = vid.get("urls") or {}
             dl_url = urls.get("mp4_download") or urls.get("mp4") or urls.get("mp4_preview")
             if not dl_url:
                 continue
-            if _download_file(dl_url, out_path):
+            if _download_file(dl_url, out_path, min_bytes=40_000):
                 vid_id = str(vid.get("id") or "")
                 if vid_id:
                     used_ids.add(vid_id)
-                print(f"[renderer] Scene {scene_idx + 1}: Coverr '{vid.get('title', '')[:45]}' (q='{q}', score={rel})")
+                print(f"[renderer] {label}: Coverr VIDEO '{vid.get('title', '')[:45]}' (q='{q}', score={rel})")
                 return {
                     "type": "Video Clip",
                     "query": q,
                     "provider": "Coverr",
                     "license": "Coverr License (Free Commercial)",
-                    "source_url": f"https://coverr.co/videos/{vid_id}" if vid_id else "https://coverr.co",
+                    "source_url": f"[invalid URL]" if vid_id else "https://coverr.co",
                 }
     return None
 
 
-def fetch_pexels_video(query: str, vertical: bool, out_path: Path) -> dict | None:
-    api_key = os.environ.get("PEXELS_API_KEY", "").strip()
-    if not api_key:
-        return None
-    orientation = "portrait" if vertical else "landscape"
+def _is_good_photo_url(url: str, title: str = "") -> bool:
+    low_u = (url or "").lower()
+    low_t = (title or "").lower()
+    if not any(ext in low_u for ext in (".jpg", ".jpeg", ".png", ".webp")):
+        return False
+    if any(bad in low_u or bad in low_t for bad in SKIP_IMG_WORDS):
+        return False
+    return True
+
+
+def _search_wikimedia_images(query: str, cache: dict) -> list[dict]:
+    cache_key = f"wm:{query.lower().strip()}"
+    if cache_key in cache:
+        return cache[cache_key]
+
+    results: list[dict] = []
+    try:
+        params = {
+            "action": "query",
+            "format": "json",
+            "generator": "search",
+            "gsrsearch": f"{query} filetype:bitmap",
+            "gsrnamespace": "6",
+            "gsrlimit": "10",
+            "prop": "imageinfo",
+            "iiprop": "url|size|mime|extmetadata",
+            "iiurlwidth": "1280",
+        }
+        r = requests.get(WIKIMEDIA_API, params=params, headers=HTTP_HEADERS, timeout=15)
+        if r.status_code == 200:
+            pages = (r.json().get("query") or {}).get("pages") or {}
+            for page in pages.values():
+                title = page.get("title", "")
+                infos = page.get("imageinfo") or []
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = info.get("mime", "")
+                if mime not in ("image/jpeg", "image/png", "image/webp"):
+                    continue
+                w = info.get("width") or 0
+                h = info.get("height") or 0
+                if w < 600 or h < 400:
+                    continue
+                dl_url = info.get("thumburl") or info.get("url")
+                if not dl_url or not _is_good_photo_url(dl_url, title):
+                    continue
+                desc = ((info.get("extmetadata") or {}).get("ImageDescription") or {}).get("value", "")
+                results.append(
+                    {
+                        "url": dl_url,
+                        "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
+                        "title": title,
+                        "desc": desc,
+                        "width": w,
+                        "height": h,
+                    }
+                )
+    except Exception as exc:
+        print(f"[renderer] Wikimedia search skipped for '{query}': {exc}")
+
+    cache[cache_key] = results
+    time.sleep(0.15)
+    return results
+
+
+def _search_wikipedia_lead_images(query: str, cache: dict) -> list[dict]:
+    cache_key = f"wp:{query.lower().strip()}"
+    if cache_key in cache:
+        return cache[cache_key]
+
+    results: list[dict] = []
     try:
         r = requests.get(
-            "https://api.pexels.com/videos/search",
-            headers={"Authorization": api_key},
-            params={"query": query, "orientation": orientation, "per_page": 5, "size": "medium"},
-            timeout=15,
+            WIKIPEDIA_SEARCH_API,
+            params={
+                "action": "query",
+                "format": "json",
+                "list": "search",
+                "srsearch": query,
+                "srlimit": "5",
+            },
+            headers=HTTP_HEADERS,
+            timeout=12,
         )
-        r.raise_for_status()
-        videos = r.json().get("videos", [])
-        for vid in videos:
-            files = sorted(
-                [vf for vf in vid.get("video_files", []) if vf.get("file_type") == "video/mp4"],
-                key=lambda x: abs((x.get("width") or 1080) - (1080 if vertical else 1920)),
-            )
-            if files and _download_file(files[0]["link"], out_path):
-                return {
-                    "type": "Video Clip",
-                    "query": query,
-                    "provider": "Pexels",
-                    "license": "Pexels License (Free)",
-                    "source_url": vid.get("url", "https://www.pexels.com"),
-                }
+        if r.status_code == 200:
+            hits = (r.json().get("query") or {}).get("search") or []
+            for h in hits[:4]:
+                title = h.get("title", "")
+                if not title:
+                    continue
+                sr = requests.get(
+                    f"{WIKIPEDIA_SUMMARY_API}/{quote(title.replace(' ', '_'))}",
+                    headers=HTTP_HEADERS,
+                    timeout=10,
+                )
+                if sr.status_code != 200:
+                    continue
+                data = sr.json()
+                orig = data.get("originalimage") or {}
+                thumb = data.get("thumbnail") or {}
+                img_url = orig.get("source") or thumb.get("source")
+                w = orig.get("width") or thumb.get("width") or 0
+                if not img_url or w < 450 or not _is_good_photo_url(img_url, title):
+                    continue
+                results.append(
+                    {
+                        "url": img_url,
+                        "page_url": ((data.get("content_urls") or {}).get("desktop") or {}).get("page", "https://en.wikipedia.org"),
+                        "title": title,
+                        "desc": data.get("extract", ""),
+                        "width": w,
+                        "height": orig.get("height") or thumb.get("height") or 0,
+                    }
+                )
     except Exception as exc:
-        print(f"[renderer] Pexels lookup skipped for '{query}': {exc}")
+        print(f"[renderer] Wikipedia image lookup skipped for '{query}': {exc}")
+
+    cache[cache_key] = results
+    return results
+
+
+def fetch_real_photo(
+    queries: list[str],
+    out_img: Path,
+    used_urls: set[str],
+    cache: dict,
+    label: str,
+) -> dict | None:
+    """Fetches a verified, copyright-safe real photograph from Wikimedia Commons or Wikipedia."""
+    for q in queries:
+        q = q.strip()
+        if not q:
+            continue
+        candidates = _search_wikipedia_lead_images(q, cache) + _search_wikimedia_images(q, cache)
+        for item in candidates:
+            url = item["url"]
+            if url in used_urls:
+                continue
+            if _download_file(url, out_img, min_bytes=15_000):
+                try:
+                    with [invalid URL](out_img) as im:
+                        im.verify()
+                    used_urls.add(url)
+                    provider = "Wikipedia" if "[invalid URL]" in item["page_url"] else "Wikimedia Commons"
+                    print(f"[renderer] {label}: {provider} PHOTO '{item['title'][:45]}' (q='{q}')")
+                    return {
+                        "type": "Photo (Ken Burns)",
+                        "query": q,
+                        "provider": provider,
+                        "license": "Free / Creative Commons (Wikimedia)",
+                        "source_url": item["page_url"],
+                    }
+                except Exception:
+                    out_img.unlink(missing_ok=True)
+                    continue
     return None
 
 
-def fetch_pixabay_video(query: str, out_path: Path) -> dict | None:
-    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
-    if not api_key:
-        return None
-    try:
-        r = requests.get(
-            "https://pixabay.com/api/videos/",
-            params={"key": api_key, "q": query, "per_page": 5, "safesearch": "true"},
-            timeout=15,
-        )
-        r.raise_for_status()
-        hits = r.json().get("hits", [])
-        if hits:
-            vid = hits[0]
-            medium = vid.get("videos", {}).get("medium") or vid.get("videos", {}).get("large")
-            if medium and medium.get("url") and _download_file(medium["url"], out_path):
-                return {
-                    "type": "Video Clip",
-                    "query": query,
-                    "provider": "Pixabay",
-                    "license": "Pixabay License (Free)",
-                    "source_url": vid.get("pageURL", "https://pixabay.com"),
-                }
-    except Exception as exc:
-        print(f"[renderer] Pixabay lookup skipped for '{query}': {exc}")
-    return None
+def make_ken_burns_clip(
+    img_path: Path,
+    out_path: Path,
+    width: int,
+    height: int,
+    duration: float,
+    cut_index: int,
+) -> None:
+    """Turns a real photo into a crisp 1080p clip with blurred backdrop + smooth zoom/pan."""
+    with [invalid URL](img_path) as raw:
+        im = ImageOps.exif_transpose(raw).convert("RGB")
+
+        bg = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS)
+        bg = bg.filter(ImageFilter.GaussianBlur(radius=34))
+        bg = Image.eval(bg, lambda px: int(px * 0.45))
+
+        fg_max_w = int(width * 0.96)
+        fg_max_h = int(height * 0.72)
+        fg = im.copy()
+        ratio = min(fg_max_w / fg.width, fg_max_h / fg.height)
+        new_w = max(1, int(fg.width * ratio))
+        new_h = max(1, int(fg.height * ratio))
+        fg = fg.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+        canvas = bg.copy()
+        px = (width - new_w) // 2
+        py = (height - new_h) // 2 - int(height * 0.04)
+        canvas.paste(fg, (px, max(40, py)))
+
+        overscan_w = int(width * 1.12)
+        overscan_h = int(height * 1.12)
+        canvas = canvas.resize((overscan_w, overscan_h), Image.Resampling.LANCZOS)
+
+        prepared_png = out_path.with_suffix(".png")
+        [invalid URL](prepared_png, optimize=False)
+
+    frames = max(15, int(round(duration * 30)))
+    if cut_index % 2 == 0:
+        z_expr = "min(zoom+0.0018,1.12)"
+    else:
+        z_expr = "if(eq(on,1),1.12,max(1.0,zoom-0.0018))"
+
+    vf = (
+        f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"d={frames}:s={width}x{height}:fps=30,format=yuv420p"
+    )
+    run_ffmpeg(
+        [
+            "-loop", "1", "-i", str(prepared_png),
+            "-t", f"{duration:.3f}", "-vf", vf, "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            str(out_path),
+        ]
+    )
 
 
-def make_procedural_clip(out_path: Path, width: int, height: int, duration: float, index: int) -> dict:
-    """Last-resort bright gradient fallback if every video API is unavailable."""
+def make_clean_dark_motion_fallback(out_path: Path, width: int, height: int, duration: float, index: int) -> dict:
+    """Subtle dark slate motion card — used ONLY if both Coverr and Wikimedia/Wikipedia return zero results."""
     palettes = [
-        ((28, 38, 92), (112, 74, 214)),
-        ((18, 66, 94), (40, 190, 210)),
-        ((64, 28, 72), (214, 88, 146)),
-        ((20, 62, 54), (52, 186, 134)),
+        ((15, 23, 42), (30, 58, 138)),
+        ((17, 24, 39), (15, 118, 110)),
+        ((24, 24, 27), (76, 29, 149)),
     ]
     c1, c2 = palettes[index % len(palettes)]
-    img = Image.new("RGB", (width, height))
+    img = [invalid URL]("RGB", (width, height))
     draw = ImageDraw.Draw(img)
     for y in range(height):
         t = y / max(1, height - 1)
         rgb = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
         draw.line([(0, y), (width, y)], fill=rgb)
     png_path = out_path.with_suffix(".png")
-    img.save(png_path)
+    [invalid URL](png_path)
     run_ffmpeg(
         [
-            "-loop",
-            "1",
-            "-i",
-            str(png_path),
-            "-t",
-            f"{duration:.2f}",
-            "-vf",
-            f"scale={width}:{height},fps=30,format=yuv420p",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-pix_fmt",
-            "yuv420p",
+            "-loop", "1", "-i", str(png_path),
+            "-t", f"{duration:.3f}",
+            "-vf", f"scale={width}:{height},fps=30,format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             str(out_path),
         ]
     )
     return {
         "type": "Visual Background",
-        "query": "procedural-gradient",
+        "query": "dark-motion-fallback",
         "provider": "AetherStudio",
         "license": "Original Procedural Visual",
         "source_url": "local",
@@ -347,7 +551,7 @@ def format_ass_time(seconds: float) -> str:
 
 
 def build_viral_ass_subtitles(all_timings: list[dict], out_ass: Path, vertical: bool) -> None:
-    """Clean 2-word viral captions with auto-wrap and safe margins (zero clipping)."""
+    """Clean 2-word viral captions with auto-wrap and safe margins."""
     play_res_x = 1080 if vertical else 1920
     play_res_y = 1920 if vertical else 1080
     font_size = 66 if vertical else 56
@@ -361,172 +565,7 @@ WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,90,{margin_v},1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    lines = [header]
-    group_size = 2
-    for i in range(0, len(all_timings), group_size):
-        chunk = all_timings[i : i + group_size]
-        if not chunk:
-            continue
-        start = format_ass_time(chunk[0]["start"])
-        end = format_ass_time(chunk[-1]["end"])
-        words = [w["word"].upper() for w in chunk]
-        if len(words) >= 2:
-            words[-1] = "{\\c&H0038D9FF&}" + words[-1] + "{\\c&H00FFFFFF&}"
-        text = " ".join(words).replace("\n", " ")
-        lines.append(f"Dialogue: 0,{start},{end},Viral,,0,0,0,,{text}")
-
-    out_ass.write_text("\n".join(lines), encoding="utf-8")
-
-
-def render_video(
-    script_data: dict,
-    video_format: str = "shorts_9_16",
-    voice: str = "andrew",
-    output_mp4: str | Path = "output/final_video.mp4",
-) -> tuple[Path, list[dict]]:
-    """Renders a 1080p MP4 with US neural narration, bright Coverr HD B-roll, and synced captions."""
-    vertical = video_format == "shorts_9_16"
-    width, height = (1080, 1920) if vertical else (1920, 1080)
-    out_path = Path(output_mp4)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-
-    scenes = script_data.get("scenes", [])
-    license_manifest = [
-        {
-            "type": "Voiceover",
-            "query": voice,
-            "provider": "Microsoft Edge-TTS",
-            "license": "Edge-TTS Neural Voice (Original)",
-            "source_url": "edge-tts",
-        }
-    ]
-
-    coverr_used_ids: set[str] = set()
-    coverr_cache: dict = {}
-
-    with tempfile.TemporaryDirectory(prefix="aether_render_") as tmp:
-        tmp_dir = Path(tmp)
-        scene_clips = []
-        audio_parts = []
-        all_timings = []
-        timeline_offset = 0.0
-
-        for idx, scene in enumerate(scenes):
-            narration = (scene.get("narration") or "").strip()
-            if not narration:
-                continue
-
-            audio_path = tmp_dir / f"voice_{idx:03d}.mp3"
-            timings = asyncio.run(synthesize_voice_with_timings(narration, voice, audio_path))
-            dur = probe_duration(audio_path)
-
-            if not timings:
-                timings = estimate_word_timings(narration, dur)
-            for t in timings:
-                all_timings.append(
-                    {
-                        "word": t["word"],
-                        "start": timeline_offset + t["start"],
-                        "end": timeline_offset + t["end"],
-                    }
-                )
-
-            raw_clip = tmp_dir / f"raw_{idx:03d}.mp4"
-            query = scene.get("visual_query") or "modern technology"
-            meta = (
-                fetch_coverr_video(query, vertical, raw_clip, coverr_used_ids, coverr_cache, idx)
-                or fetch_pexels_video(query, vertical, raw_clip)
-                or fetch_pixabay_video(query, raw_clip)
-            )
-
-            norm_clip = tmp_dir / f"scene_{idx:03d}.mp4"
-            if meta and raw_clip.exists():
-                license_manifest.append(meta)
-                vf = (
-                    f"scale={width}:{height}:force_original_aspect_ratio=increase,"
-                    f"crop={width}:{height},fps=30,"
-                    f"eq=brightness=0.02:contrast=1.08:saturation=1.12,format=yuv420p"
-                )
-                run_ffmpeg(
-                    [
-                        "-stream_loop",
-                        "-1",
-                        "-i",
-                        str(raw_clip),
-                        "-t",
-                        f"{dur:.3f}",
-                        "-vf",
-                        vf,
-                        "-an",
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "veryfast",
-                        "-pix_fmt",
-                        "yuv420p",
-                        str(norm_clip),
-                    ]
-                )
-            else:
-                meta = make_procedural_clip(norm_clip, width, height, dur, idx)
-                license_manifest.append(meta)
-
-            scene_clips.append(norm_clip)
-            audio_parts.append(audio_path)
-            timeline_offset += dur
-
-        v_list = tmp_dir / "v_list.txt"
-        v_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in scene_clips), encoding="utf-8")
-        concat_video = tmp_dir / "concat_video.mp4"
-        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(concat_video)])
-
-        a_list = tmp_dir / "a_list.txt"
-        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
-        concat_audio = tmp_dir / "concat_audio.mp3"
-        run_ffmpeg(
-            ["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)]
-        )
-
-        ass_path = tmp_dir / "captions.ass"
-        build_viral_ass_subtitles(all_timings, ass_path, vertical)
-
-        ass_escaped = ass_path.as_posix().replace(":", "\\:")
-        run_ffmpeg(
-            [
-                "-i",
-                str(concat_video),
-                "-i",
-                str(concat_audio),
-                "-vf",
-                f"ass='{ass_escaped}'",
-                "-af",
-                "loudnorm=I=-14:TP=-1.5:LRA=11",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "medium",
-                "-crf",
-                "20",
-                "-pix_fmt",
-                "yuv420p",
-                "-c:a",
-                "aac",
-                "-b:a",
-                "192k",
-                "-movflags",
-                "+faststart",
-                "-shortest",
-                str(out_path),
-            ]
-        )
-
-    return out_path, license_manifest
+Format: Name, Fontname, Fontsize, PrimaryC
 
 
 
