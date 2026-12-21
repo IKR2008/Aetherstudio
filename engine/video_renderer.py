@@ -77,6 +77,8 @@ SKIP_IMG_WORDS = {
     "poster", "brochure", "flyer", "screenshot", "table", "schematic",
     "patch", "insignia", "badge", "cover", "book", "newspaper", "headline",
     "motherboard", "pcb", "circuit board", "guitar", "concert", "singer",
+    "bill nelson", "nelson", "senator", "headshot", "official portrait", "administrator",
+    "diagram", "mmsev", "statue", "sculpture", "mural", "museum", "louvre", "glasses", "laptop",
 }
 
 SPACE_KEYWORDS = {
@@ -118,7 +120,7 @@ def probe_duration(path: Path) -> float:
 
 
 def _clean_tts_text(text: str) -> str:
-    """Normalizes Roman numerals after titles/missions so Edge-TTS never says 'Artemis eye'."""
+    """Normalizes Roman numerals & 2020s years so Kokoro/Edge-TTS never says 'Roman 2' or 'two thousand twenty-eight'."""
     def _repl(match: re.Match) -> str:
         prefix = match.group(1)
         roman = match.group(2)
@@ -127,7 +129,22 @@ def _clean_tts_text(text: str) -> str:
     pattern = re.compile(
         r"\b(Artemis|Apollo|Gemini|Voyager|Pioneer|World War|Phase|Part|Chapter|Mark|Gen|Tier|Stage|Version|Episode|Season)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X)\b"
     )
-    return pattern.sub(_repl, text)
+    out = pattern.sub(_repl, text)
+    # Catch compound forms like "Artemis 1 and II" -> "Artemis 1 and 2"
+    out = re.sub(
+        r"\b(and|to|through|vs\.?)\s+(II|III|IV|V|VI|VII|VIII|IX|X)\b",
+        lambda m: f"{m.group(1)} {ROMAN_MAP.get(m.group(2), m.group(2))}",
+        out,
+    )
+    # Natural American spoken years (2020-2029)
+    year_words = {
+        "2020": "twenty twenty", "2021": "twenty twenty one", "2022": "twenty twenty two",
+        "2023": "twenty twenty three", "2024": "twenty twenty four", "2025": "twenty twenty five",
+        "2026": "twenty twenty six", "2027": "twenty twenty seven", "2028": "twenty twenty eight",
+        "2029": "twenty twenty nine",
+    }
+    out = re.sub(r"\b(202[0-9])\b", lambda m: year_words[m.group(1)], out)
+    return out
 
 
 def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 48000) -> None:
@@ -884,16 +901,18 @@ def _resolve_smart_cut(
 ) -> tuple[dict | None, str]:
     q0 = queries[0] if queries else "news"
 
+    # Motion-Video-First mixing: alternate moving Coverr HD clips with crisp HD photos to avoid slideshow look
+    prefer_motion = (".1 " in label) or (".2 " in label and vtype != "space_nasa")
     if vtype == "space_nasa":
-        order = ["nasa", "wikimedia", "coverr", "pixabay", "unsplash"]
+        order = ["coverr", "nasa", "wikimedia", "unsplash"] if prefer_motion else ["nasa", "coverr", "wikimedia", "unsplash"]
     elif vtype == "real_photo":
-        order = ["wikimedia", "unsplash", "coverr", "pixabay", "cf_ai"]
+        order = ["coverr", "wikimedia", "unsplash", "cf_ai"] if prefer_motion else ["wikimedia", "coverr", "unsplash", "cf_ai"]
     elif vtype == "aesthetic_photo":
-        order = ["unsplash", "coverr", "pixabay", "wikimedia", "cf_ai"]
+        order = ["coverr", "unsplash", "wikimedia", "cf_ai"]
     elif vtype == "ai_art":
-        order = ["cf_ai", "unsplash", "wikimedia", "coverr", "pixabay"]
+        order = ["cf_ai", "coverr", "unsplash", "wikimedia"]
     else:  # stock_video
-        order = ["coverr", "pixabay", "unsplash", "wikimedia", "cf_ai"]
+        order = ["coverr", "unsplash", "wikimedia", "cf_ai"]
 
     for q in queries:
         for provider in order:
@@ -984,6 +1003,26 @@ def generate_retention_sfx_wav(out_wav: Path, duration: float, hit_times: list[f
         wf.writeframes(bytes(frames))
 
 
+CHANNEL_THEMES = {
+    "Tech Briefing": ("&H00EE D322".replace(" ", ""), "0x22D3EE"),      # Electric Cyan
+    "Money, Decoded": ("&H0099D334", "0x34D399"),                       # Emerald Green
+    "Pixel Lore": ("&H00FA8BA7", "0xA78BFA"),                           # Neon Violet
+    "History, Unpacked": ("&H0024BFFB", "0xFBBF24"),                    # Amber Gold
+}
+
+
+def _extract_stat_pop(narration: str) -> str:
+    """Extracts a punchy big-number stat ($2B, 90%, 2028, 1972) for kinetic pop-in overlay."""
+    m = re.search(r"(\$\s?\d+(?:\.\d+)?\s?(?:billion|million|trillion|B|M|K)\b|\d+(?:\.\d+)?%|\b(?:19[5-9]\d|20[2-3]\d)\b)", narration, re.I)
+    if not m:
+        return ""
+    val = m.group(1).strip()
+    val = re.sub(r"(?i)\s*billion\b", "B", val)
+    val = re.sub(r"(?i)\s*million\b", "M", val)
+    val = re.sub(r"(?i)\s*trillion\b", "T", val)
+    return val.replace(" ", "").upper()
+
+
 def build_viral_ass_subtitles(
     all_timings: list[dict],
     out_ass: Path,
@@ -991,6 +1030,8 @@ def build_viral_ass_subtitles(
     hook_banner: str = "",
     rehook_time: float | None = None,
     rehook_banner: str = "THE REAL TWIST",
+    stat_pops: list[tuple[float, str]] | None = None,
+    accent_ass: str = "&H0038D9FF",
 ) -> None:
     play_res_x, play_res_y = (1080, 1920) if vertical else (1920, 1080)
     font_size = 68 if vertical else 56
@@ -1010,8 +1051,9 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,90,{margin_v},1
-Style: HookBanner,DejaVu Sans,{hook_size},&H0038D9FF,&H00FFFFFF,&H00141010,&HD0141010,-1,0,0,0,100,100,1,0,3,18,0,8,75,75,{hook_margin},1
+Style: HookBanner,DejaVu Sans,{hook_size},{accent_ass},&H00FFFFFF,&H00141010,&HD0141010,-1,0,0,0,100,100,1,0,3,18,0,8,75,75,{hook_margin},1
 Style: RehookBadge,DejaVu Sans,{rehook_size},&H00FFFFFF,&H00FFFFFF,&H002424D9,&HE52424D9,-1,0,0,0,100,100,2,0,3,16,0,8,85,85,{rehook_margin},1
+Style: StatPop,DejaVu Sans,{86 if vertical else 68},{accent_ass},&H00FFFFFF,&H00000000,&HB0000000,-1,0,0,0,100,100,2,0,1,8,4,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1035,6 +1077,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f"Dialogue: 2,{rh_start},{rh_end},RehookBadge,,0,0,0,,{{\\fad(100,200)}}>> {rh_txt} <<"
             )
 
+    # 2b. Kinetic big-number StatPop callouts (breaks slideshow feel with motion graphics)
+    for st_t, st_label in (stat_pops or []):
+        if st_t >= 3.5 and st_label:
+            if rehook_time is not None and abs(st_t - rehook_time) < 2.8:
+                continue
+            s0 = format_ass_time(st_t)
+            s1 = format_ass_time(st_t + 1.65)
+            lines.append(
+                f"Dialogue: 1,{s0},{s1},StatPop,,0,0,0,,{{\\fad(120,220)}}{st_label}"
+            )
+
     # 3. Word-synced viral captions
     for i in range(0, len(all_timings), 2):
         chunk = all_timings[i : i + 2]
@@ -1044,7 +1097,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         end = format_ass_time(chunk[-1]["end"])
         words = [w["word"].upper() for w in chunk]
         if len(words) >= 2:
-            words[-1] = "{\\c&H0038D9FF&}" + words[-1] + "{\\c&H00FFFFFF&}"
+            words[-1] = "{\\c" + accent_ass + "&}" + words[-1] + "{\\c&H00FFFFFF&}"
         lines.append(f"Dialogue: 0,{start},{end},Viral,,0,0,0,,{' '.join(words).replace(chr(10), ' ')}")
     out_ass.write_text("\n".join(lines), encoding="utf-8")
 
@@ -1096,6 +1149,10 @@ def render_video(
         timeline_offset = 0.0
         rehook_time: float | None = None
         rehook_banner_text = str(script_data.get("rehook_banner") or "THE REAL TWIST").strip()
+        stat_pops: list[tuple[float, str]] = []
+        seen_stats: set[str] = set()
+        channel_name = str(script_data.get("channel") or "").strip()
+        accent_ass, bar_hex = CHANNEL_THEMES.get(channel_name, ("&H0038D9FF", "0xFBBF24"))
         rehook_triggers = ("nobody", "here is", "here's", "secret", "catch", "twist", "wait", "actually", "problem", "but ")
 
         for idx, scene in enumerate(scenes):
@@ -1117,6 +1174,13 @@ def render_video(
                     "start": timeline_offset + t["start"],
                     "end": timeline_offset + t["end"],
                 })
+
+            # Collect kinetic big-number stat callouts (max 3 per video so it feels clean & editorial)
+            if idx > 0 and len(stat_pops) < 3:
+                st = _extract_stat_pop(narration)
+                if st and st not in seen_stats:
+                    seen_stats.add(st)
+                    stat_pops.append((timeline_offset + 0.3, st))
 
             # Track exact mid-video re-hook timestamp for visual badge + audio pattern interrupt
             if idx > 0 and rehook_time is None:
@@ -1224,6 +1288,8 @@ def render_video(
             hook_banner=hook_banner_text,
             rehook_time=rehook_time,
             rehook_banner=rehook_banner_text,
+            stat_pops=stat_pops,
+            accent_ass=accent_ass,
         )
         ass_escaped = ass_path.as_posix().replace(":", "\\:")
 
@@ -1232,14 +1298,19 @@ def render_video(
         hit_times = [0.05] + ([rehook_time] if rehook_time is not None else [])
         generate_retention_sfx_wav(sfx_wav, duration=timeline_offset, hit_times=hit_times)
 
-        # Mix loudnorm'd voice + subtle ambient/music bed + retention SFX into universal 48 kHz stereo AAC
+        # Live animated retention progress bar + ASS captions/banners + universal 48 kHz stereo AAC mix
+        total_dur_safe = max(1.0, timeline_offset)
+        bar_h = 10 if vertical else 8
+        bar_y = height - bar_h - 6
         run_ffmpeg([
             "-i", str(concat_video),
             "-i", str(concat_audio),
             "-i", str(bgm_wav),
             "-i", str(sfx_wav),
             "-filter_complex",
-            f"[0:v]ass='{ass_escaped}'[vout];"
+            f"color=c={bar_hex}:s={width}x{bar_h}:d={total_dur_safe:.2f}[pbar];"
+            f"[0:v]ass='{ass_escaped}'[vcap];"
+            f"[vcap][pbar]overlay=x='-W+(W*t/{total_dur_safe:.2f})':y={bar_y}:shortest=1[vout];"
             "[1:a]adelay=120|120,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
             "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
