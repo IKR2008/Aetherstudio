@@ -69,7 +69,7 @@ SKIP_IMG_WORDS = {
 
 def run_ffmpeg(args: list[str]) -> None:
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args]
-    res = [invalid URL](cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"FFmpeg failed: {res.stderr.strip()}")
 
@@ -85,7 +85,7 @@ def probe_duration(path: Path) -> float:
         "default=noprint_wrappers=1:nokey=1",
         str(path),
     ]
-    res = [invalid URL](cmd, capture_output=True, text=True, check=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     return max(0.5, float(res.stdout.strip()))
 
 
@@ -106,7 +106,7 @@ async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Pat
             )
             word_timings = []
             with open(out_mp3, "wb") as f:
-                async for chunk in [invalid URL]():
+                async for chunk in communicate.stream():
                     if chunk["type"] == "audio":
                         f.write(chunk["data"])
                     elif chunk["type"] == "WordBoundary":
@@ -184,11 +184,11 @@ def _clip_relevance_score(vid: dict, query_words: list[str]) -> int:
         return -100
     score = 0
     for w in query_words:
-        if [invalid URL](rf"\b{re.escape(w)}\b", title):
+        if re.search(rf"\b{re.escape(w)}\b", title):
             score += 5
         elif w in title:
             score += 3
-        elif [invalid URL](rf"\b{re.escape(w)}\b", tags):
+        elif re.search(rf"\b{re.escape(w)}\b", tags):
             score += 2
         elif w in desc:
             score += 1
@@ -238,7 +238,7 @@ def fetch_strict_coverr_video(
     cache: dict,
     label: str,
 ) -> dict | None:
-    """Only returns a Coverr video when it genuinely matches the scene keywords."""
+    """Only returns a Coverr video when it genuinely matches the scene keywords (no blurry office fallbacks)."""
     api_key = os.environ.get("COVERR_API_KEY", "").strip()
     if not api_key:
         return None
@@ -252,6 +252,7 @@ def fetch_strict_coverr_video(
         candidates.append(" ".join(keywords[:2]))
     candidates.append(keywords[0])
 
+    # Deduplicate while preserving order
     seen_q = set()
     unique_candidates = []
     for c in candidates:
@@ -269,7 +270,7 @@ def fetch_strict_coverr_video(
             if vid_id in used_ids:
                 continue
             rel = _clip_relevance_score(h, q_words)
-            if rel < 2:
+            if rel < 2:  # Strict match required! No unrelated clips.
                 continue
             scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
@@ -289,7 +290,7 @@ def fetch_strict_coverr_video(
                     "query": q,
                     "provider": "Coverr",
                     "license": "Coverr License (Free Commercial)",
-                    "source_url": f"[invalid URL]" if vid_id else "https://coverr.co",
+                    "source_url": f"https://coverr.co/videos/{vid_id}" if vid_id else "https://coverr.co",
                 }
     return None
 
@@ -316,7 +317,7 @@ def _search_wikimedia_images(query: str, cache: dict) -> list[dict]:
             "format": "json",
             "generator": "search",
             "gsrsearch": f"{query} filetype:bitmap",
-            "gsrnamespace": "6",
+            "gsrnamespace": "6",  # File namespace
             "gsrlimit": "10",
             "prop": "imageinfo",
             "iiprop": "url|size|mime|extmetadata",
@@ -435,10 +436,10 @@ def fetch_real_photo(
                 continue
             if _download_file(url, out_img, min_bytes=15_000):
                 try:
-                    with [invalid URL](out_img) as im:
+                    with Image.open(out_img) as im:
                         im.verify()
                     used_urls.add(url)
-                    provider = "Wikipedia" if "[invalid URL]" in item["page_url"] else "Wikimedia Commons"
+                    provider = "Wikipedia" if "wikipedia.org" in item["page_url"] else "Wikimedia Commons"
                     print(f"[renderer] {label}: {provider} PHOTO '{item['title'][:45]}' (q='{q}')")
                     return {
                         "type": "Photo (Ken Burns)",
@@ -462,16 +463,19 @@ def make_ken_burns_clip(
     cut_index: int,
 ) -> None:
     """Turns a real photo into a crisp 1080p clip with blurred backdrop + smooth zoom/pan."""
-    with [invalid URL](img_path) as raw:
+    with Image.open(img_path) as raw:
         im = ImageOps.exif_transpose(raw).convert("RGB")
 
+        # Soft darkened blurred background fills the 9:16 or 16:9 frame cleanly
         bg = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS)
         bg = bg.filter(ImageFilter.GaussianBlur(radius=34))
         bg = Image.eval(bg, lambda px: int(px * 0.45))
 
+        # Fit sharp foreground photo cleanly without ugly awkward cropping
         fg_max_w = int(width * 0.96)
         fg_max_h = int(height * 0.72)
         fg = im.copy()
+        # Scale up small photos slightly so they look punchy on phone screens
         ratio = min(fg_max_w / fg.width, fg_max_h / fg.height)
         new_w = max(1, int(fg.width * ratio))
         new_h = max(1, int(fg.height * ratio))
@@ -479,20 +483,23 @@ def make_ken_burns_clip(
 
         canvas = bg.copy()
         px = (width - new_w) // 2
-        py = (height - new_h) // 2 - int(height * 0.04)
+        py = (height - new_h) // 2 - int(height * 0.04)  # Slight upward lift above captions
         canvas.paste(fg, (px, max(40, py)))
 
+        # Render slightly larger so slow Ken Burns zoom/pan stays razor sharp
         overscan_w = int(width * 1.12)
         overscan_h = int(height * 1.12)
         canvas = canvas.resize((overscan_w, overscan_h), Image.Resampling.LANCZOS)
 
         prepared_png = out_path.with_suffix(".png")
-        [invalid URL](prepared_png, optimize=False)
+        canvas.save(prepared_png, optimize=False)
 
     frames = max(15, int(round(duration * 30)))
     if cut_index % 2 == 0:
+        # Smooth zoom-in
         z_expr = "min(zoom+0.0018,1.12)"
     else:
+        # Smooth zoom-out
         z_expr = "if(eq(on,1),1.12,max(1.0,zoom-0.0018))"
 
     vf = (
@@ -501,9 +508,21 @@ def make_ken_burns_clip(
     )
     run_ffmpeg(
         [
-            "-loop", "1", "-i", str(prepared_png),
-            "-t", f"{duration:.3f}", "-vf", vf, "-an",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            "-loop",
+            "1",
+            "-i",
+            str(prepared_png),
+            "-t",
+            f"{duration:.3f}",
+            "-vf",
+            vf,
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-pix_fmt",
+            "yuv420p",
             str(out_path),
         ]
     )
@@ -517,14 +536,14 @@ def make_clean_dark_motion_fallback(out_path: Path, width: int, height: int, dur
         ((24, 24, 27), (76, 29, 149)),
     ]
     c1, c2 = palettes[index % len(palettes)]
-    img = [invalid URL]("RGB", (width, height))
+    img = Image.new("RGB", (width, height))
     draw = ImageDraw.Draw(img)
     for y in range(height):
         t = y / max(1, height - 1)
         rgb = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
         draw.line([(0, y), (width, y)], fill=rgb)
     png_path = out_path.with_suffix(".png")
-    [invalid URL](png_path)
+    img.save(png_path)
     run_ffmpeg(
         [
             "-loop", "1", "-i", str(png_path),
@@ -565,7 +584,220 @@ WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryC
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,90,{margin_v},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    group_size = 2
+    for i in range(0, len(all_timings), group_size):
+        chunk = all_timings[i : i + group_size]
+        if not chunk:
+            continue
+        start = format_ass_time(chunk[0]["start"])
+        end = format_ass_time(chunk[-1]["end"])
+        words = [w["word"].upper() for w in chunk]
+        if len(words) >= 2:
+            words[-1] = "{\\c&H0038D9FF&}" + words[-1] + "{\\c&H00FFFFFF&}"
+        text = " ".join(words).replace("\n", " ")
+        lines.append(f"Dialogue: 0,{start},{end},Viral,,0,0,0,,{text}")
+
+    out_ass.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _split_scene_durations(total_dur: float, max_cut: float = 4.2) -> list[float]:
+    """Splits long narration segments into fast 3–4.2s visual cuts so videos never freeze on one clip."""
+    if total_dur <= max_cut:
+        return [total_dur]
+    n_cuts = max(2, int((total_dur + max_cut - 0.01) // max_cut))
+    base = total_dur / n_cuts
+    return [base] * n_cuts
 
+
+def _build_scene_queries(visual_query: str, narration: str, topic: str) -> list[str]:
+    """Builds prioritized, specific search queries for real photos and strict-match video."""
+    queries = []
+    if visual_query.strip():
+        queries.append(visual_query.strip())
+    narr_kw = _extract_keywords(narration, limit=4)
+    if narr_kw:
+        queries.append(" ".join(narr_kw[:3]))
+        queries.append(" ".join(narr_kw[:2]))
+    if topic.strip():
+        queries.append(topic.strip())
+        topic_kw = _extract_keywords(topic, limit=3)
+        if topic_kw:
+            queries.append(" ".join(topic_kw[:2]))
+    # Deduplicate preserving order
+    seen = set()
+    out = []
+    for q in queries:
+        lq = q.lower()
+        if lq and lq not in seen:
+            seen.add(lq)
+            out.append(q)
+    return out
+
+
+def render_video(
+    script_data: dict,
+    video_format: str = "shorts_9_16",
+    voice: str = "andrew",
+    output_mp4: str | Path = "output/final_video.mp4",
+) -> tuple[Path, list[dict]]:
+    """Renders a fast-paced 1080p Hybrid MP4: real Wikimedia/Wikipedia photos + strict Coverr HD video."""
+    vertical = video_format == "shorts_9_16"
+    width, height = (1080, 1920) if vertical else (1920, 1080)
+    out_path = Path(output_mp4)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    topic = str(script_data.get("topic") or script_data.get("title") or "").strip()
+    scenes = script_data.get("scenes", [])
+    license_manifest = [
+        {
+            "type": "Voiceover",
+            "query": voice,
+            "provider": "Microsoft Edge-TTS",
+            "license": "Edge-TTS Neural Voice (Original)",
+            "source_url": "edge-tts",
+        }
+    ]
+
+    coverr_used_ids: set[str] = set()
+    coverr_cache: dict = {}
+    photo_used_urls: set[str] = set()
+    photo_cache: dict = {}
+    global_cut_idx = 0
+
+    with tempfile.TemporaryDirectory(prefix="aether_render_") as tmp:
+        tmp_dir = Path(tmp)
+        visual_clips = []
+        audio_parts = []
+        all_timings = []
+        timeline_offset = 0.0
+
+        for idx, scene in enumerate(scenes):
+            narration = (scene.get("narration") or "").strip()
+            if not narration:
+                continue
+
+            audio_path = tmp_dir / f"voice_{idx:03d}.mp3"
+            timings = asyncio.run(synthesize_voice_with_timings(narration, voice, audio_path))
+            dur = probe_duration(audio_path)
+
+            if not timings:
+                timings = estimate_word_timings(narration, dur)
+            for t in timings:
+                all_timings.append(
+                    {
+                        "word": t["word"],
+                        "start": timeline_offset + t["start"],
+                        "end": timeline_offset + t["end"],
+                    }
+                )
+
+            queries = _build_scene_queries(scene.get("visual_query") or "", narration, topic)
+            cut_durs = _split_scene_durations(dur, max_cut=4.2 if vertical else 6.0)
+
+            for sub_idx, sub_dur in enumerate(cut_durs):
+                label = f"Scene {idx + 1}.{sub_idx + 1}"
+                norm_clip = tmp_dir / f"cut_{global_cut_idx:03d}.mp4"
+                raw_clip = tmp_dir / f"raw_{global_cut_idx:03d}.mp4"
+                raw_img = tmp_dir / f"img_{global_cut_idx:03d}.jpg"
+
+                # Rotate primary query across sub-cuts so every cut shows fresh imagery
+                rotated_queries = queries[sub_idx % len(queries) :] + queries[: sub_idx % len(queries)] if queries else ["news"]
+
+                meta = None
+                # Alternate: Scene 1 prefers a REAL topic photo for instant hook relevance,
+                # subsequent cuts mix strict-match Coverr HD video + real Wikipedia/Wikimedia photos.
+                prefer_photo = (idx == 0 and sub_idx == 0) or (global_cut_idx % 2 == 1)
+
+                if prefer_photo:
+                    meta = fetch_real_photo(rotated_queries, raw_img, photo_used_urls, photo_cache, label)
+                    if meta and raw_img.exists():
+                        make_ken_burns_clip(raw_img, norm_clip, width, height, sub_dur, global_cut_idx)
+                    else:
+                        meta = fetch_strict_coverr_video(rotated_queries[0], raw_clip, coverr_used_ids, coverr_cache, label)
+                        if meta and raw_clip.exists():
+                            vf = (
+                                f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+                                f"crop={width}:{height},fps=30,"
+                                f"eq=brightness=0.02:contrast=1.08:saturation=1.12,format=yuv420p"
+                            )
+                            run_ffmpeg(
+                                [
+                                    "-stream_loop", "-1", "-i", str(raw_clip),
+                                    "-t", f"{sub_dur:.3f}", "-vf", vf, "-an",
+                                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                                    str(norm_clip),
+                                ]
+                            )
+                else:
+                    meta = fetch_strict_coverr_video(rotated_queries[0], raw_clip, coverr_used_ids, coverr_cache, label)
+                    if meta and raw_clip.exists():
+                        vf = (
+                            f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+                            f"crop={width}:{height},fps=30,"
+                            f"eq=brightness=0.02:contrast=1.08:saturation=1.12,format=yuv420p"
+                        )
+                        run_ffmpeg(
+                            [
+                                "-stream_loop", "-1", "-i", str(raw_clip),
+                                "-t", f"{sub_dur:.3f}", "-vf", vf, "-an",
+                                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                                str(norm_clip),
+                            ]
+                        )
+                    else:
+                        meta = fetch_real_photo(rotated_queries, raw_img, photo_used_urls, photo_cache, label)
+                        if meta and raw_img.exists():
+                            make_ken_burns_clip(raw_img, norm_clip, width, height, sub_dur, global_cut_idx)
+
+                if not meta or not norm_clip.exists():
+                    meta = make_clean_dark_motion_fallback(norm_clip, width, height, sub_dur, global_cut_idx)
+
+                license_manifest.append(meta)
+                visual_clips.append(norm_clip)
+                global_cut_idx += 1
+
+            audio_parts.append(audio_path)
+            timeline_offset += dur
+
+        v_list = tmp_dir / "v_list.txt"
+        v_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in visual_clips), encoding="utf-8")
+        concat_video = tmp_dir / "concat_video.mp4"
+        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(concat_video)])
+
+        a_list = tmp_dir / "a_list.txt"
+        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
+        concat_audio = tmp_dir / "concat_audio.mp3"
+        run_ffmpeg(
+            ["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)]
+        )
+
+        ass_path = tmp_dir / "captions.ass"
+        build_viral_ass_subtitles(all_timings, ass_path, vertical)
+
+        ass_escaped = ass_path.as_posix().replace(":", "\\:")
+        run_ffmpeg(
+            [
+                "-i", str(concat_video),
+                "-i", str(concat_audio),
+                "-vf", f"ass='{ass_escaped}'",
+                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                "-c:v", "libx264",
+                "-preset", "medium",
+                "-crf", "23",  # ~8-11 MB crisp mobile Shorts instead of ~24 MB
+                "-pix_fmt", "yuv420p",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-movflags", "+faststart",
+                "-shortest",
+                str(out_path),
+            ]
+        )
+
+    return out_path, license_manifest
