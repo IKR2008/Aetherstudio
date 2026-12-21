@@ -1,5 +1,28 @@
 [
   {
+    "title": "The Hidden History and Wild Realities of Country Music",
+    "channel": "History, Unpacked",
+    "format": "Long-Form",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Elijah Crouch)",
+      "Unsplash (Matthew Jungling)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-21T20:59:51.069365+00:00"
+  },
+  {
     "title": "The Secret Evolution of Country Music",
     "channel": "History, Unpacked",
     "format": "Shorts",

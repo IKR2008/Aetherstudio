@@ -1,5 +1,372 @@
 [
   {
+    "id": 1797886791069,
+    "title": "The Hidden History and Wild Realities of Country Music",
+    "channel": "History, Unpacked",
+    "format": "Long-Form",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 20:59 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "You won't believe who was country music's richest singer.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Elijah Crouch)",
+      "Unsplash (Matthew Jungling)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "wealthy country music",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dulari_1949.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "luxury Nashville recording studio",
+        "provider": "Unsplash (Elijah Crouch)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/recording-studio-mixing-console-with-people-in-background-bAu3atZmiIg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "luxury Nashville recording studio",
+        "provider": "Unsplash (Matthew Jungling)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/the-inside-of-a-restaurant-with-a-sign-that-says-i-love-nashville-cQgHwVDWVac"
+      },
+      {
+        "type": "Video Clip",
+        "query": "washington dc",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/u3FCCXV9gS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage acoustic guitar",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ce1g6CZTu9"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music originating",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Low_Country_%22Garayak%22_dance.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music originating",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Music_performed_on_the_Armenian_duduk.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/E2ydHRsA3U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PnZRdKCd7U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "musician playing banjo",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/DzEWxkGnjo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "musician playing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/XewtT0clF3"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music players",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Behind_The_Scenes-_In_Performance_at_The_White_House-_Country_Music.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music players",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Country_Lads_(1941).webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music formal",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:How_to_Create_Theatre_with_Nonprofessionals_of_Minority_Backgrounds_Using_Cooperative_Methods_in_Central_and_Eastern_Europe%3F_-_Marginalized_Voices_in_Central_and_Eastern_European_Theatre.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stadium crowd",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:American_GIs_at_Nuremberg_stadium.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "australian outback",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bushfires_and_Grassfires_dot_the_Australian_Outback_(CIRA_2024-10-22_-_labels).webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "market",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/TripDown1905"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Billboard music chart neon sign",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Neon_Indian"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Masal_Country_villages-Scenic_Relaxation_Film_With_Calming_Music-4k.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music luke",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20110419-RD-LSC-0910_-_REAP_Grant_-_Cow_Powered_Farm.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music luke",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/For_King_%26_Country_(band)"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music think",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Opening_Ceremony_featuring_Wikimedian_of_the_Year_%E2%80%93_Wikimania_2025_in_Nairobi,_Kenya.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music think",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yo_te_quiero!_(I_want_it!)_Stop_Motion_Short_Film_-_2014.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music 1970s cassette tape retro boombox",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/2000s_in_music"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music yet",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:I_ain%27t_got_weary_yet.._Words_by_Howard_Johnson._Music_by_Percy_Wenrich_-_bpt6k383451p_(1_of_4).jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music yet",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:I_ain%27t_got_weary_yet.._Words_by_Howard_Johnson._Music_by_Percy_Wenrich_-_bpt6k383451p_(2_of_4).jpg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music country music",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Folk_music_Bugac.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music country music",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Folk_music_from_Marrakech_-_Morocco.webm"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:What%27s_Inside_This_Decommissioned_Data_Center-.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "computer code",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Live_Coding_of_a_Simple_Amazon_Echo_(Alexa)_Node.js_Skill.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Charley Crockett vintage portrait",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Mexican%E2%80%93American_War"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "hospital corridor winter snow outside",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_North_American_winter"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music winter holiday lights snow falling town",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Christmas_music"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music one",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Red_Carpet_-_Episode_232_-_One_Music_Festival_Special.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "energy grid",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Governor_Pat_Quinn_discusses_clean_energy_and_the_grid.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music politics",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:VOA_Interview-_South_Sudan_State_Governor_Talks_Country%27s_Recent_Deal_to_Unify_Rival_Forces.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music dying",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amenduxen_epitafioa_-_Epitafio_de_Amendux.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "country music dying country",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Australia_Fair_and_Free.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "computer code",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Computer_simulation_of_star_formation_in_MACS1149-JD1_(eso1815c).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "country music hillbilly",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Bluegrass_music"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "historical archive",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Virgin_Island_Senator_Myron_D._Jackson_-_on_historical_archives_now_online.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "historical archive",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Song_of_the_Clouds_-_Air_Travel_in_1956_-_Shell_historical_film_documentary.webm"
+      }
+    ]
+  },
+  {
     "id": 1797885513540,
     "title": "The Secret Evolution of Country Music",
     "channel": "History, Unpacked",
