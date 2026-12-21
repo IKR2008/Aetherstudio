@@ -25,6 +25,7 @@ SAFE_LICENSES = {
     "Generated Original Image",
     "Original Procedural Visual",
     "Edge-TTS Neural Voice (Original)",
+    "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
     "Original Procedural Audio (100% Copyright-Free)",
     "User-Provided Royalty-Free Audio (assets/audio)",
 }

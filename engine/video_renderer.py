@@ -178,11 +178,71 @@ def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 
             wf.writeframes(bytes(frames))
 
 
+_KOKORO_ENGINE = None
+_KOKORO_TRIED = False
+_KOKORO_VOICES = {
+    "andrew": "am_michael",
+    "en-us-andrewnmultilingualneural": "am_michael",
+    "en-us-andrewmultilingualneural": "am_michael",
+    "christopher": "am_onyx",
+    "en-us-christopherneural": "am_onyx",
+    "brian": "am_adam",
+    "en-us-brianneural": "am_adam",
+    "ava": "af_heart",
+    "en-us-avaneural": "af_heart",
+    "jenny": "af_bella",
+    "en-us-jennyneural": "af_bella",
+}
+
+
+def _get_kokoro_engine():
+    global _KOKORO_ENGINE, _KOKORO_TRIED
+    if _KOKORO_TRIED:
+        return _KOKORO_ENGINE
+    _KOKORO_TRIED = True
+    try:
+        from kokoro_onnx import Kokoro
+        cache_dir = Path.home() / ".cache" / "kokoro"
+        model_p = cache_dir / "kokoro-v1.0.onnx"
+        voices_p = cache_dir / "voices-v1.0.bin"
+        if model_p.exists() and voices_p.exists():
+            _KOKORO_ENGINE = Kokoro(str(model_p), str(voices_p))
+            print("[renderer] Voice engine: Kokoro-82M (Apache 2.0 Commercial)")
+    except Exception as exc:
+        print(f"[renderer] Kokoro-82M unavailable ({exc}); falling back to Edge-TTS")
+    return _KOKORO_ENGINE
+
+
+def _map_kokoro_voice(voice_name: str) -> str:
+    low = (voice_name or "andrew").strip().lower()
+    if low.startswith(("am_", "af_", "bm_", "bf_")):
+        return low
+    for k, v in _KOKORO_VOICES.items():
+        if k in low:
+            return v
+    return "am_michael"
+
+
 async def synthesize_voice_with_timings(
     text: str, active_voice: str, out_mp3: Path
 ) -> tuple[list[dict], str]:
-    """Retries the SAME voice 3x first so the narrator never switches mid-video."""
+    """Primary: Kokoro-82M (Apache 2.0 commercial US neural voice). Fallback: Edge-TTS."""
     spoken_text = _clean_tts_text(text)
+
+    # 1. Try Kokoro-82M first (100% free & commercial Apache 2.0)
+    kokoro = _get_kokoro_engine()
+    if kokoro is not None:
+        k_voice = _map_kokoro_voice(active_voice)
+        try:
+            import soundfile as sf
+            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.06, lang="en-us")
+            tmp_wav = out_mp3.with_suffix(".kokoro.wav")
+            sf.write(str(tmp_wav), samples, sample_rate)
+            run_ffmpeg(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
+            if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
+                return [], f"kokoro:{k_voice}"
+        except Exception as exc:
+            print(f"[renderer] Kokoro line failed ({exc}); using Edge-TTS fallback")
     attempts = [active_voice, active_voice, active_voice, US_VOICES["christopher"], US_VOICES["ava"]]
     last_error: Exception | None = None
 
@@ -1107,6 +1167,11 @@ def render_video(
         concat_video = tmp_dir / "concat_video.mp4"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(concat_video)])
 
+        if str(active_voice).startswith("kokoro:"):
+            license_manifest[0] = {
+                "type": "Voiceover", "query": active_voice, "provider": "Kokoro-82M (ONNX)",
+                "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)", "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+            }
         a_list = tmp_dir / "a_list.txt"
         a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
         concat_audio = tmp_dir / "concat_audio.mp3"
