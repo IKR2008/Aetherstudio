@@ -1,5 +1,198 @@
 [
   {
+    "id": 1797880171834,
+    "title": "NASA's $2 Billion Moon Push",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 19:09 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Humans haven't been back to the Moon since 1972.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "Unsplash (Ana Garnica)",
+      "Unsplash (Emanuel Haas)",
+      "Unsplash (Jared Allen)",
+      "Unsplash (Michael)",
+      "Unsplash (NASA Hubble Space Telescope)",
+      "Unsplash (Nick Fewings)",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Apollo 17 astronaut on moon surface dramatic action",
+        "provider": "Unsplash (Emanuel Haas)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/astronaut-on-lunar-surface-with-module-50k61GiqnIo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo 17 astronaut on moon surface dramatic action",
+        "provider": "Unsplash (NASA Hubble Space Telescope)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-black-and-white-photo-of-the-inside-of-a-flower-Mej-arhUL6Q"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis space launch system rocket",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/DSC07878"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis fifty",
+        "provider": "Unsplash (Jared Allen)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-nasa-sign-is-shown-against-a-blue-sky-Y1WaBE_fuX0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Orion spacecraft in space",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20260902-PH-KLS01_0342"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GRC-2019-C-12662"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis astronauts inside vehicle assembly building",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20250227-PH-KLS01_0091"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis artemis",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_071424_Victor Glover at Core Stage II-5"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis modern mission control room screens",
+        "provider": "Unsplash (Ana Garnica)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-room-with-many-screens-and-monitors-wrx2tdzzgDw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis White House exterior building Washington DC",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Space_Shuttle"
+      },
+      {
+        "type": "Video Clip",
+        "query": "white house",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/6vgSuBxv9h"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis concept art lunar habitat moon base",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Video Clip",
+        "query": "concept art",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/CiyKFD1mWL"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis rocket booster testing facility",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/205453_34"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "rocket booster testing facility",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/20220721 FSB2 1"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis international flags signing ceremony",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "international flags signing ceremony",
+        "provider": "Unsplash (Nick Fewings)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/multi-colored-paper-on-brown-cardboard-box-BAZejJdZ57w"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Earth and Moon view from deep space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_Deep_Space_Network"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth and Moon view from deep space",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth_20129140980_o"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis full moon glowing in deep space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "full moon glowing in deep space",
+        "provider": "Unsplash (Michael)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/grayscale-photo-of-full-moon-G9bDsVeHM7I"
+      }
+    ]
+  },
+  {
     "id": 1797879203971,
     "title": "NASA's Artemis Upgrade",
     "channel": "History, Unpacked",
