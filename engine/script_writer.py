@@ -68,6 +68,75 @@ def _parse_json_strict(raw_text: str) -> dict:
     return data
 
 
+def _fetch_currents_news(topic: str, limit: int = 4) -> tuple[list[str], list[str]]:
+    """Optional real-time US/English news headlines via Currents API (250 req/day free)."""
+    api_key = os.environ.get("CURRENTS_API_KEY", "").strip()
+    if not api_key:
+        return [], []
+    lines: list[str] = []
+    urls: list[str] = []
+    try:
+        r = requests.get(
+            "https://api.currentsapi.services/v1/search",
+            headers={"Authorization": f"Bearer {api_key}", "User-Agent": USER_AGENT},
+            params={"keywords": topic, "language": "en", "page_size": limit},
+            timeout=10,
+        )
+        if r.status_code != 200:
+            return [], []
+        for item in (r.json().get("news") or [])[:limit]:
+            title = _strip_html(item.get("title", ""))
+            desc = _strip_html(item.get("description", ""))
+            pub = _strip_html(item.get("published", ""))[:16]
+            link = (item.get("url") or "").strip()
+            if not title:
+                continue
+            line = f"- [Currents News | {pub}] {title}"
+            if desc and desc.lower() != title.lower():
+                line += f" — {desc[:240]}"
+            lines.append(line)
+            if link:
+                urls.append(f"Currents source: {link}")
+    except Exception as exc:
+        print(f"[script_writer] Currents API skipped: {exc}")
+    return lines, urls
+
+
+def _fetch_newsdata_news(topic: str, limit: int = 4) -> tuple[list[str], list[str]]:
+    """Optional structured US news backup via NewsData.io (200 credits/day free)."""
+    api_key = os.environ.get("NEWSDATA_API_KEY", "").strip()
+    if not api_key:
+        return [], []
+    lines: list[str] = []
+    urls: list[str] = []
+    try:
+        r = requests.get(
+            "https://newsdata.io/api/1/latest",
+            headers={"X-ACCESS-KEY": api_key, "User-Agent": USER_AGENT},
+            params={"q": topic, "country": "us", "language": "en"},
+            timeout=10,
+        )
+        if r.status_code != 200:
+            return [], []
+        for item in (r.json().get("results") or [])[:limit]:
+            title = _strip_html(item.get("title", ""))
+            desc = _strip_html(item.get("description", ""))
+            src = _strip_html(item.get("source_name") or item.get("source_id") or "NewsData US")
+            pub = _strip_html(item.get("pubDate", ""))[:16]
+            link = (item.get("link") or "").strip()
+            if not title:
+                continue
+            line = f"- [{src} | {pub}] {title}"
+            if desc and desc.lower() != title.lower():
+                line += f" — {desc[:240]}"
+            lines.append(line)
+            if link:
+                urls.append(f"{src}: {link}")
+    except Exception as exc:
+        print(f"[script_writer] NewsData.io skipped: {exc}")
+    return lines, urls
+
+
 def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str]]:
     """Fetches real US news headlines/snippets + Wikipedia intro paragraphs (₹0, no API key)."""
     chunks: list[str] = []
@@ -127,6 +196,20 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
                             source_urls.append(f"Wikipedia ({page_title}): {page_url}")
     except Exception as exc:
         print(f"[script_writer] Wikipedia lookup failed: {exc}")
+
+    # Enrich/fallback with Currents API (real-time) and NewsData.io (US backup)
+    if len(chunks) < 6:
+        c_lines, c_urls = _fetch_currents_news(topic, limit=4)
+        chunks.extend(c_lines)
+        for u in c_urls:
+            if len(source_urls) < 8:
+                source_urls.append(u)
+    if len(chunks) < 6:
+        n_lines, n_urls = _fetch_newsdata_news(topic, limit=4)
+        chunks.extend(n_lines)
+        for u in n_urls:
+            if len(source_urls) < 8:
+                source_urls.append(u)
 
     if not chunks:
         return (
