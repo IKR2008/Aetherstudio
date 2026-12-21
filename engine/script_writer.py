@@ -1,8 +1,8 @@
-"""Fact-grounded, US-audience viral script generator v3.0 (₹0, no billing required).
+"""Fact-grounded, US-audience viral script generator v3.1 (₹0, no billing required).
 
 Layer 1: Live Google News US RSS + full Wikipedia intro extracts (real source URLs).
-Layer 2: Script draft at temperature=0.3 locked to verified sources only.
-Layer 3: Strict Fact Auditor pass at temperature=0.0 that strips/fixes unsupported claims.
+Layer 2: High-retention script draft (temperature=0.35) with strict scroll-stopper hook rules.
+Layer 3: Strict Fact Auditor pass (temperature=0.0) that strips/fixes unsupported claims.
 """
 
 import html
@@ -17,7 +17,7 @@ import requests
 from google import genai
 from google.genai import types
 
-USER_AGENT = "AetherStudio-US-FactChecker/3.0 (Educational/Creator Tool)"
+USER_AGENT = "AetherStudio-US-FactChecker/3.1 (Educational/Creator Tool)"
 
 DEFAULT_BRAIN_RULES = {
     "Tech Briefing": "Fast-paced US tech & AI explainer. Use concrete verified numbers, bold contrasts, no filler intros, American English.",
@@ -38,7 +38,6 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
     chunks: list[str] = []
     source_urls: list[str] = []
 
-    # 1. Google News US RSS search (live breaking US news)
     try:
         url = (
             f"https://news.google.com/rss/search?q={quote_plus(topic)}"
@@ -66,7 +65,6 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
     except Exception as exc:
         print(f"[script_writer] Google News lookup failed: {exc}")
 
-    # 2. Wikipedia search + full intro paragraph (great for history, science, & background context)
     try:
         search_url = (
             "https://en.wikipedia.org/w/api.php"
@@ -149,12 +147,11 @@ STRICT AUDIT RULES:
 1. Check EVERY number, percentage, date, version number, price, and feature claim in every scene's `narration`, `title`, and `description`.
 2. If a specific claim or number is NOT directly supported by VERIFIED SOURCES (or indisputable common knowledge), REMOVE or rewrite it into a safe, accurate, general statement.
 3. NEVER allow first-person corporate voice like "our internal benchmarks" or "we launched." Always write as an independent commentator ("Google rolled out...", "According to reports...").
-4. Make sure every scene's `narration` is a complete, clean sentence or phrase ending cleanly — NEVER cut off mid-sentence or repeat the opening hook abruptly.
-5. Keep the same engaging pace, scene count, `visual_query` values, and exact JSON schema. Return ONLY the audited valid JSON."""
+4. Make sure every scene's `narration` is a complete, clean sentence ending cleanly — NEVER cut off mid-sentence or repeat the opening hook abruptly.
+5. Keep the hook punchy, direct, and high-stakes (under 14 words). Keep the same scene count, `visual_query` values, and exact JSON schema. Return ONLY the audited valid JSON."""
 
     try:
-        audited = _call_gemini_json(client, model_name, audit_prompt, temperature=0.0)
-        return audited
+        return _call_gemini_json(client, model_name, audit_prompt, temperature=0.0)
     except Exception as exc:
         print(f"[script_writer] Fact-audit pass skipped ({exc}); using guarded draft.")
         return draft
@@ -182,16 +179,17 @@ def generate_viral_script(
     is_short = video_format == "shorts_9_16"
 
     format_spec = (
-        """FORMAT: YouTube Short (9:16 vertical), target duration 40-50 seconds (110-130 spoken words total).
-- Create 10-12 rapid scenes (each 3.5 to 4.5 seconds) so visuals switch constantly for high retention.
-- End with ONE complete, punchy closing sentence (a sharp takeaway or question). NEVER leave a sentence unfinished or loop back mid-sentence."""
+        """FORMAT: YouTube Short (9:16 vertical), target duration 38-48 seconds (105-125 spoken words total).
+- Create 10-12 rapid scenes (each 3 to 4 seconds) with punchy, short sentences (under 14 words each).
+- Build momentum with a re-hook around scene 5 (e.g., "Here's the part nobody noticed.").
+- End with ONE complete, sharp closing takeaway or question. NEVER leave a sentence unfinished."""
         if is_short
         else """FORMAT: YouTube Long-Form Video (16:9 horizontal), target duration 3 to 5 minutes (450-700 spoken words total).
 - Structure into a punchy Hook + 4 clear Chapters + Outro CTA.
 - Create 24-35 visual scenes (each 6 to 9 seconds) with clear chapter titles."""
     )
 
-    draft_prompt = f"""You are an accurate, high-retention US YouTube writer for the channel "{channel}".
+    draft_prompt = f"""You are a top US YouTube Shorts retention strategist for the channel "{channel}".
 Channel Brain Rules: {rules}
 
 TOPIC: "{topic}"
@@ -201,17 +199,19 @@ VERIFIED LIVE SOURCES (YOUR ONLY SOURCE OF SPECIFIC FACTS & NUMBERS):
 
 {format_spec}
 
-STRICT ACCURACY & QUALITY RULES:
-1. Target a **United States audience** (natural American English, USD $, US context).
-2. 100% original, transformative commentary — never copy headlines verbatim.
-3. **FACT LOCK:** ONLY mention statistics, percentages, dates, version numbers, pricing, or feature details explicitly present in VERIFIED LIVE SOURCES above (or indisputable general knowledge).
-   - If a number or benchmark is NOT in the sources, DO NOT invent or guess it.
-   - Always write as an independent commentator (e.g., "Google just rolled out..." or "Reports say..."). NEVER say "our internal benchmarks" or "we launched."
-4. Brainstorm 5 different 3-second scroll-stopping hooks and pick the strongest one. NEVER start with "Hey guys", "Welcome back", or "In today's video".
-5. Every scene MUST include a concrete, copyright-free stock video search query (`visual_query`) of 2-3 bright, visually clear words for Coverr (e.g., "developer laptop", "modern office", "city skyline", "smartphone screen"). Avoid dark or abstract terms.
-6. Every scene's `narration` MUST be a complete, grammatical sentence or phrase ending cleanly with punctuation.
-7. Provide accurate, non-clickbait YouTube metadata (Title under 68 chars, Description, 8-12 US tags).
-8. Return ONLY valid JSON matching this exact schema:
+HOOK RULES (TARGET 80%+ STAYED-TO-WATCH):
+- Scene 1 MUST be under 12 spoken words and create instant stakes, contrast, or an open curiosity gap.
+- BANNED openings: slow poetic intros ("He was known simply as..."), biography openings, "Hey guys", "Welcome back", "In today's video", or leading with an unfamiliar name before explaining why the viewer should care.
+- Lead with WHY a scrolling American should stop RIGHT NOW (conflict, shocking real number from sources, unexpected twist, or direct impact on them).
+- Brainstorm 5 completely different hooks and pick the single sharpest one.
+
+STRICT ACCURACY & VISUAL RULES:
+1. Target a **United States audience** (punchy American English, USD $, relatable US context).
+2. 100% original commentary — never copy headlines verbatim.
+3. **FACT LOCK:** ONLY mention statistics, percentages, dates, version numbers, pricing, or feature details explicitly present in VERIFIED LIVE SOURCES above. Never invent or guess numbers. Always write as an independent commentator.
+4. Keep visual queries (`visual_query`) ultra-simple, bright, concrete 2-word phrases that stock video libraries actually have (e.g., "concert crowd", "person laptop", "stock chart", "city night", "recording studio"). Avoid niche names or abstract ideas.
+5. Every scene's `narration` MUST be a complete, crisp sentence ending cleanly with punctuation.
+6. Return ONLY valid JSON matching this exact schema:
 {{
   "title": "string",
   "description": "string",
@@ -219,10 +219,10 @@ STRICT ACCURACY & QUALITY RULES:
   "hook_candidates": ["string", "string", "string", "string", "string"],
   "selected_hook": "string",
   "self_audit": {{
-    "hook_strength": 90,
+    "hook_strength": 92,
     "originality_score": 96,
     "fact_confidence": 94,
-    "retention_pacing": 92,
+    "retention_pacing": 94,
     "notes": "string"
   }},
   "scenes": [
@@ -230,16 +230,15 @@ STRICT ACCURACY & QUALITY RULES:
       "scene_number": 1,
       "chapter": "Hook",
       "narration": "Spoken line for this scene.",
-      "visual_query": "2-3 word bright stock video query",
+      "visual_query": "2 word bright stock video query",
       "mood": "energetic | suspense | inspiring | analytical"
     }}
   ]
 }}"""
 
-    draft = _call_gemini_json(client, model_name, draft_prompt, temperature=0.3)
+    draft = _call_gemini_json(client, model_name, draft_prompt, temperature=0.35)
     final_data = audit_script_facts(client, model_name, draft, verified_context)
 
-    # Append clickable real source URLs + Coverr free-tier attribution to description
     desc = (final_data.get("description") or "").strip()
     footer_lines = ["", "Videos by Coverr (https://coverr.co)"]
     if source_urls:
@@ -249,5 +248,6 @@ STRICT ACCURACY & QUALITY RULES:
     final_data["description"] = (desc + "\n" + "\n".join(footer_lines)).strip()
 
     return final_data
+
 
 
