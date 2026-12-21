@@ -1,4 +1,4 @@
-"""100% Free 1080p Video Renderer v3.2: Edge-TTS US Voice (Exact Word Sync) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
+"""100% Free 1080p Video Renderer v3.2: Edge-TTS US Voice (Exact Word Sync + Retry) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
 
 import asyncio
 import os
@@ -53,28 +53,44 @@ def probe_duration(path: Path) -> float:
 
 
 async def synthesize_voice_with_timings(text: str, voice_name: str, out_mp3: Path) -> list[dict]:
-    """Generates natural US English narration via free edge-tts and captures word-level timestamps."""
-    voice = US_VOICES.get(
+    """Generates natural US English narration via free edge-tts with exact word timings & 3x auto-retry."""
+    primary_voice = US_VOICES.get(
         voice_name.lower(),
         voice_name if voice_name.startswith("en-") else US_VOICES["andrew"],
     )
-    communicate = edge_tts.Communicate(text, voice=voice, rate="+8%", boundary="WordBoundary")
-    word_timings = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_s = chunk["offset"] / 10_000_000.0
-                dur_s = chunk["duration"] / 10_000_000.0
-                word_timings.append(
-                    {
-                        "word": chunk["text"],
-                        "start": start_s,
-                        "end": start_s + max(0.08, dur_s),
-                    }
-                )
-    return word_timings
+    fallback_voices = [primary_voice, US_VOICES["christopher"], US_VOICES["ava"]]
+    last_error: Exception | None = None
+
+    for attempt in range(3):
+        voice = fallback_voices[min(attempt, len(fallback_voices) - 1)]
+        try:
+            communicate = edge_tts.Communicate(
+                text, voice=voice, rate="+8%", boundary="WordBoundary"
+            )
+            word_timings = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_s = chunk["offset"] / 10_000_000.0
+                        dur_s = chunk["duration"] / 10_000_000.0
+                        word_timings.append(
+                            {
+                                "word": chunk["text"],
+                                "start": start_s,
+                                "end": start_s + max(0.08, dur_s),
+                            }
+                        )
+            if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
+                return word_timings
+        except Exception as exc:
+            last_error = exc
+            wait_s = (attempt + 1) * 2
+            print(f"[renderer] Edge-TTS attempt {attempt + 1}/3 failed on {voice} ({exc}); retrying in {wait_s}s...")
+            await asyncio.sleep(wait_s)
+
+    raise RuntimeError(f"Edge-TTS failed after 3 retries: {last_error}")
 
 
 def estimate_word_timings(text: str, duration: float) -> list[dict]:
@@ -511,5 +527,6 @@ def render_video(
         )
 
     return out_path, license_manifest
+
 
 
