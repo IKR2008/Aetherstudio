@@ -1,0 +1,27 @@
+name: Refresh Live US Trends (Every 6h)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser requests
+      - run: python engine/trends_us.py
+      - name: Commit Fresh US Trends
+        run: |
+          git config user.name "AetherStudio Crawler"
+          git config user.email "crawler@aetherstudio.local"
+          git add public/data/trends.json
+          git diff --staged --quiet || git commit -m "chore: refresh live US trends"
+          git push
