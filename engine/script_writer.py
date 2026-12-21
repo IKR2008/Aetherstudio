@@ -1,8 +1,8 @@
-"""Fact-grounded, US-audience viral script generator v3.1 (₹0, no billing required).
+"""Fact-grounded, US-audience viral script generator v3.2 (₹0, no billing required).
 
 Layer 1: Live Google News US RSS + full Wikipedia intro extracts (real source URLs).
 Layer 2: High-retention script draft (temperature=0.35) with strict scroll-stopper hook rules.
-Layer 3: Strict Fact Auditor pass (temperature=0.0) that strips/fixes unsupported claims.
+Layer 3: Strict Fact Auditor pass (temperature=0.0) that strips/fixes unsupported claims while keeping real product/brand names.
 """
 
 import html
@@ -17,7 +17,7 @@ import requests
 from google import genai
 from google.genai import types
 
-USER_AGENT = "AetherStudio-US-FactChecker/3.1 (Educational/Creator Tool)"
+USER_AGENT = "AetherStudio-US-FactChecker/3.2 (Educational/Creator Tool)"
 
 DEFAULT_BRAIN_RULES = {
     "Tech Briefing": "Fast-paced US tech & AI explainer. Use concrete verified numbers, bold contrasts, no filler intros, American English.",
@@ -148,7 +148,8 @@ STRICT AUDIT RULES:
 2. If a specific claim or number is NOT directly supported by VERIFIED SOURCES (or indisputable common knowledge), REMOVE or rewrite it into a safe, accurate, general statement.
 3. NEVER allow first-person corporate voice like "our internal benchmarks" or "we launched." Always write as an independent commentator ("Google rolled out...", "According to reports...").
 4. Make sure every scene's `narration` is a complete, clean sentence ending cleanly — NEVER cut off mid-sentence or repeat the opening hook abruptly.
-5. Keep the hook punchy, direct, and high-stakes (under 14 words). Keep the same scene count, `visual_query` values, and exact JSON schema. Return ONLY the audited valid JSON."""
+5. ALWAYS keep exact product names, brand names, company names, and concrete features that appear in VERIFIED SOURCES — never water them down into vague words like "a device", "the system", or "this product."
+6. Keep the hook punchy, direct, and high-stakes (under 14 words). Keep the same scene count, `visual_query` values, and exact JSON schema. Return ONLY the audited valid JSON."""
 
     try:
         return _call_gemini_json(client, model_name, audit_prompt, temperature=0.0)
@@ -248,6 +249,7 @@ STRICT ACCURACY & VISUAL RULES:
     final_data["description"] = (desc + "\n" + "\n".join(footer_lines)).strip()
 
     return final_data
+
 
 
 
