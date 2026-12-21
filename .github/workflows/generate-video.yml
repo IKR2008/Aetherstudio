@@ -54,6 +54,7 @@ on:
           - unlisted
           - public
   schedule:
+    # Runs automatically at 12:00 PM EST (17:00 UTC) and 6:00 PM EST (23:00 UTC) daily
     - cron: "0 17,23 * * *"
 
 permissions:
@@ -64,18 +65,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Install FFmpeg & Fonts
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install Python Engine Dependencies
         run: pip install -r engine/requirements.txt
+
       - name: Run US Viral Video Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -89,12 +96,14 @@ jobs:
             --voice "${{ github.event.inputs.voice || 'andrew' }}" \
             --upload "${{ github.event.inputs.upload || 'false' }}" \
             --privacy "${{ github.event.inputs.privacy || 'private' }}"
+
       - name: Upload Rendered 1080p MP4 as Downloadable Artifact
         uses: actions/upload-artifact@v4
         with:
           name: aetherstudio-video-${{ github.run_number }}
           path: output/
           retention-days: 14
+
       - name: Sync Pipeline & Trends back to Phone Dashboard
         run: |
           git config user.name "AetherStudio Bot"
@@ -103,5 +112,6 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: update pipeline & US trends [run #${{ github.run_number }}]"
           git pull --rebase --autostash origin main || true
           git push
+
 
 
