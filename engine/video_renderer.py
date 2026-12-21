@@ -794,7 +794,7 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     )
     run_ffmpeg([
         "-loop", "1", "-i", str(prepared_png), "-t", f"{duration:.3f}", "-vf", vf, "-an",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
 
 
@@ -806,7 +806,7 @@ def normalize_video_clip(raw_clip: Path, out_path: Path, width: int, height: int
     )
     run_ffmpeg([
         "-stream_loop", "-1", "-i", str(raw_clip), "-t", f"{duration:.3f}", "-vf", vf, "-an",
-        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
 
 
@@ -823,7 +823,7 @@ def make_clean_dark_motion_fallback(out_path: Path, width: int, height: int, dur
     run_ffmpeg([
         "-loop", "1", "-i", str(png_path), "-t", f"{duration:.3f}",
         "-vf", f"scale={width}:{height},fps=30,format=yuv420p",
-        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
     return {
         "type": "Visual Background", "query": "dark-motion-fallback",
@@ -1162,20 +1162,33 @@ def render_video(
             audio_parts.append(audio_path)
             timeline_offset += dur
 
+        # Bulletproof video concat (re-times PTS/DTS cleanly so video NEVER freezes mid-clip)
         v_list = tmp_dir / "v_list.txt"
         v_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in visual_clips), encoding="utf-8")
         concat_video = tmp_dir / "concat_video.mp4"
-        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(concat_video)])
+        run_ffmpeg([
+            "-f", "concat", "-safe", "0", "-i", str(v_list),
+            "-vf", "fps=30,format=yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            str(concat_video),
+        ])
 
         if str(active_voice).startswith("kokoro:"):
             license_manifest[0] = {
                 "type": "Voiceover", "query": active_voice, "provider": "Kokoro-82M (ONNX)",
                 "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)", "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
             }
+
+        # Bulletproof WAV audio concat (prevents mid-video MP3 sample-rate drops)
+        norm_wavs = []
+        for a_idx, ap in enumerate(audio_parts):
+            nw = tmp_dir / f"voice_norm_{a_idx:03d}.wav"
+            run_ffmpeg(["-i", str(ap), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(nw)])
+            norm_wavs.append(nw)
         a_list = tmp_dir / "a_list.txt"
-        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
-        concat_audio = tmp_dir / "concat_audio.mp3"
-        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)])
+        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in norm_wavs), encoding="utf-8")
+        concat_audio = tmp_dir / "concat_audio.wav"
+        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(concat_audio)])
 
         # Use user-uploaded royalty-free music in assets/audio/ if available, else original ambient synth pad
         bgm_wav = tmp_dir / "ambient_bed.wav"
@@ -1227,7 +1240,7 @@ def render_video(
             "-i", str(sfx_wav),
             "-filter_complex",
             f"[0:v]ass='{ass_escaped}'[vout];"
-            "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
+            "[1:a]adelay=120|120,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
             "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
             "[voice][bgm][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0[aout]",
