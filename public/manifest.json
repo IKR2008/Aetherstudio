@@ -1,0 +1,9 @@
+{
+  "name": "AetherStudio US Autopilot",
+  "short_name": "AetherStudio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "description": "Free US-Targeted AI YouTube Shorts & Long-Form Automation Studio"
+}
