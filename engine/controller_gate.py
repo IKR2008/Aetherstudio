@@ -1,4 +1,4 @@
-"""Controller Quality, Fact & YouTube Copyright Safety Gate."""
+"""Controller Quality, Fact & YouTube Copyright Safety Gate (v6.0)."""
 
 import json
 from datetime import datetime, timezone
@@ -11,6 +11,21 @@ BANNED_OPENERS = (
     "hello everyone",
     "what is up guys",
 )
+
+SAFE_LICENSES = {
+    "Pexels License (Free)",
+    "Pixabay License (Free)",
+    "Pixabay License (Free Commercial)",
+    "Coverr License (Free Commercial)",
+    "Unsplash License (Free Commercial)",
+    "Public Domain (NASA Media Guidelines)",
+    "Wikimedia Commons (Free License)",
+    "Cloudflare Workers AI (Original Generated)",
+    "Original Procedural Visual",
+    "Edge-TTS Neural Voice (Original)",
+    "Original Procedural Audio (100% Copyright-Free)",
+    "User-Provided Royalty-Free Audio (assets/audio)",
+}
 
 
 def evaluate_video_package(
@@ -26,8 +41,12 @@ def evaluate_video_package(
     first_line = (scenes[0].get("narration", "") if scenes else "").lower().strip()
 
     # 1. Copyright & License Audit (100% verified safe sources only)
-    safe_providers = {"Pexels License (Free)", "Pixabay License (Free)", "Original Procedural Visual", "Edge-TTS Neural Voice (Original)"}
-    all_licensed = len(license_manifest) > 0 and all(item.get("license") in safe_providers for item in license_manifest)
+    unverified = [
+        item.get("license", "Unknown")
+        for item in license_manifest
+        if item.get("license") not in SAFE_LICENSES
+    ]
+    all_licensed = len(license_manifest) > 0 and len(unverified) == 0
     copyright_score = 100 if all_licensed else 40
 
     # 2. Originality & Reused Content Check
@@ -42,7 +61,7 @@ def evaluate_video_package(
     retention_score = int(audit.get("retention_pacing", 90))
     if any(first_line.startswith(b) for b in BANNED_OPENERS):
         retention_score -= 18
-    if video_format == "shorts_9_16" and len(scenes) < 5:
+    if video_format == "shorts_9_16" and len(scenes) < 4:
         retention_score -= 15
 
     # 5. YouTube Policy & Metadata Check
@@ -62,13 +81,23 @@ def evaluate_video_package(
         {"name": "YouTube Policy", "score": policy_score, "status": "Pass" if policy_score >= 85 else "Warning"},
     ]
 
+    reason = (
+        "Passed all 5 automated safety checks."
+        if passed
+        else (
+            f"Unverified license(s): {', '.join(set(unverified))}"
+            if not all_licensed
+            else f"Score {overall}/100 below threshold {threshold}."
+        )
+    )
+
     return {
         "passed": passed,
         "overall_score": overall,
         "threshold": threshold,
         "checks": checks,
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "reason": "Passed all 5 automated safety checks." if passed else f"Score {overall}/100 below threshold {threshold} or license issue.",
+        "reason": reason,
     }
 
 

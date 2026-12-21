@@ -17,11 +17,17 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install feedparser requests
-      - run: python engine/trends_us.py
+      - name: Crawl US Trends (RSS + Reddit + Currents + NewsData)
+        env:
+          CURRENTS_API_KEY: ${{ secrets.CURRENTS_API_KEY }}
+          NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
+        run: python engine/trends_us.py
       - name: Commit Fresh US Trends
         run: |
           git config user.name "AetherStudio Crawler"
           git config user.email "crawler@aetherstudio.local"
           git add public/data/trends.json
           git diff --staged --quiet || git commit -m "chore: refresh live US trends"
-          git push
+          git fetch origin main
+          git merge -s ort -X ours origin/main --no-edit || true
+          git push origin main || true

@@ -28,8 +28,8 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 92,
-      "format": "Short 9:16",
+      "virality_score": 96,
+      "format": "Long-Form 16:9",
       "region": "US",
       "published": "Mon, 21 Dec 2026 09:20:00 -0800"
     },
@@ -104,14 +104,14 @@
       "published": "Mon, 21 Dec 2026 09:10:00 -0800"
     },
     {
-      "title": "Destiny: Rising Is Shutting Down Less Than Two Years After Launch",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeU5ud3lsdVNZdkJUbk5hSWFpNmgxakJpR0k0R1gzdEhGbGVtdVdaMk13WDFRWHVUUmxRUmY2Ukh0NWlpWDVtY29QdVhBNjUzOWk4dVVRN2tDLVZxVi1VRFAzM2RUaGtKc1RpZGFzZVVUODI4ZmRuNzZIb2ZRQ2hvSUxkZGRsS3c4UU43YlNOYkhvclRIWmI3R0k3SnhHeDJh?oc=5",
+      "title": "YouTube TV says that Multiview support is ending on more devices",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamcxNDdxV09tZ1IzNXctMlVtWExNMnN1cmtJRGhEX0M1R0loNGV4czhpVUZicWwwSGV6clplWGt1Z3JlaV9fWGhFdndFZ1pmN3ZaQmNNZW1rcy1KbHJITDE0ci12eElSYVlWSUJhUjl3QmFTN2FZaDF0LU5HbW9sZ3pZZXJSWTU1Uy1lMkxQSzF1Y28?oc=5",
       "source": "Google News US \u00b7 Tech",
       "channel": "Tech Briefing",
       "virality_score": 86,
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 21 Dec 2026 12:21:41 GMT"
+      "published": "Mon, 21 Dec 2026 12:15:00 GMT"
     },
     {
       "title": "Anthropic stock sinks 10% on its first day in the Nasdaq-100",
@@ -251,7 +251,7 @@
       "virality_score": 80,
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 19 Dec 2026 09:24:34 GMT"
+      "published": "Mon, 21 Dec 2026 03:00:17 GMT"
     },
     {
       "title": "China Warns of \u2018Silicon Curtain\u2019 as US Moves on Export Controls",

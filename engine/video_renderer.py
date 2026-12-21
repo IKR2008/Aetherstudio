@@ -448,6 +448,32 @@ def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict
                 "license": "Public Domain (NASA Media Guidelines)",
                 "source_url": f"https://images.nasa.gov/details/{nasa_id}",
             }
+    # Optional NASA APOD fallback if NASA_API_KEY is set and search returned no unused photo
+    nasa_key = os.environ.get("NASA_API_KEY", "").strip()
+    if nasa_key:
+        try:
+            r = requests.get(
+                "https://api.nasa.gov/planetary/apod",
+                params={"api_key": nasa_key, "count": 3},
+                headers=HTTP_HEADERS,
+                timeout=12,
+            )
+            if r.status_code == 200 and isinstance(r.json(), list):
+                for item in r.json():
+                    if item.get("media_type") != "image":
+                        continue
+                    img_url = item.get("hdurl") or item.get("url") or ""
+                    title = item.get("title", "NASA APOD")
+                    if img_url and img_url not in used_urls and _download_file(img_url, out_img, min_bytes=18_000) and _validate_image(out_img):
+                        used_urls.add(img_url)
+                        print(f"[renderer] {label}: NASA APOD '{title[:40]}'")
+                        return {
+                            "type": "Photo (Ken Burns)", "query": query, "provider": "NASA APOD",
+                            "license": "Public Domain (NASA Media Guidelines)",
+                            "source_url": img_url,
+                        }
+        except Exception as exc:
+            print(f"[renderer] NASA APOD fallback skipped: {exc}")
     return None
 
 
@@ -955,9 +981,30 @@ def render_video(
         concat_audio = tmp_dir / "concat_audio.mp3"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-c:a", "libmp3lame", "-b:a", "192k", str(concat_audio)])
 
-        # Generate original subtle cinematic background pad matching total voice duration
+        # Use user-uploaded royalty-free music in assets/audio/ if available, else original ambient synth pad
         bgm_wav = tmp_dir / "ambient_bed.wav"
-        generate_ambient_bed_wav(bgm_wav, duration=timeline_offset)
+        audio_dir = Path("assets/audio")
+        custom_tracks = sorted(
+            [p for p in audio_dir.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")]
+        ) if audio_dir.exists() else []
+        if custom_tracks:
+            picked = custom_tracks[abs(hash(topic)) % len(custom_tracks)]
+            fade_out = max(0.2, timeline_offset - 1.2)
+            run_ffmpeg([
+                "-stream_loop", "-1", "-i", str(picked),
+                "-t", f"{timeline_offset:.2f}",
+                "-af", f"volume=0.14,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out:.2f}:d=1.2,aformat=sample_rates=48000:channel_layouts=stereo",
+                str(bgm_wav),
+            ])
+            license_manifest[1] = {
+                "type": "Background Music", "query": picked.name,
+                "provider": "Custom Audio Library",
+                "license": "User-Provided Royalty-Free Audio (assets/audio)",
+                "source_url": f"assets/audio/{picked.name}",
+            }
+            print(f"[renderer] Background music: assets/audio/{picked.name}")
+        else:
+            generate_ambient_bed_wav(bgm_wav, duration=timeline_offset)
 
         ass_path = tmp_dir / "captions.ass"
         build_viral_ass_subtitles(all_timings, ass_path, vertical)
