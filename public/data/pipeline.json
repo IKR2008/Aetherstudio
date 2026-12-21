@@ -1,5 +1,161 @@
 [
   {
+    "id": 1797872824760,
+    "title": "Why Your Next Android Phone Will Cost Painfully More",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 17:07 UTC",
+    "score": 85,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "Your next Android phone is about to get painfully expensive.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dell_Streak_-_board_-_Qualcomm_QSD8250-0674.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon processor chip",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Evolution_Snapdragon_Qualcomm.png"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "qualcomm snapdragon 2027",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Snapdragon_Stadium"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "qualcomm snapdragon exclusive reports",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Z_Flip_8"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:HTC_Desire_-_main_board_-_Qualcomm_QSD8250-2.jpg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone internal",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/j4QKugY5DI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone internal",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/QOJF6k5Ba0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital futuristic",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/70N5BxZcLx"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nexus_7_(2013)_-_main_board_-_Qualcomm_APQ8064-9713.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Qualcomm_MSM8225.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Qualcomm_snapdragon_450_chipset.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Qualcomm Snapdragon",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wileyfox_Swift_-_main_board_-_Qualcomm_MSM8916-0184.jpg"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      }
+    ]
+  },
+  {
     "id": 1797867976060,
     "title": "The Hidden Kick Behind NASA's Return to the Moon",
     "channel": "History, Unpacked",
