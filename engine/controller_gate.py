@@ -22,6 +22,8 @@ SAFE_LICENSES = {
     "Wikimedia Commons (Free License)",
     "Cloudflare Workers AI (Original Generated)",
     "Original Procedural Visual",
+    "Generated Original Image",
+    "Free / Creative Commons (Wikimedia)",
     "Edge-TTS Neural Voice (Original)",
     "Original Procedural Audio (100% Copyright-Free)",
     "User-Provided Royalty-Free Audio (assets/audio)",

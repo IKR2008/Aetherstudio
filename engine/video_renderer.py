@@ -439,8 +439,32 @@ def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict
         if not nasa_id or nasa_id in used_urls or not _is_good_photo_meta(nasa_id, title, desc):
             continue
         links = item.get("links") or []
-        img_url = next((lk.get("href") for lk in links if lk.get("rel") == "preview" and lk.get("href")), None)
-        if img_url and _download_file(img_url, out_img, min_bytes=18_000) and _validate_image(out_img):
+        preview_url = next((lk.get("href") for lk in links if lk.get("rel") == "preview" and lk.get("href")), None)
+        if not preview_url:
+            continue
+        # Upgrade NASA ~thumb.jpg (tiny 640px) to ~large.jpg / ~medium.jpg for razor-sharp 1080p vertical Shorts
+        candidates = []
+        if "~thumb." in preview_url:
+            candidates.append(preview_url.replace("~thumb.", "~large."))
+            candidates.append(preview_url.replace("~thumb.", "~medium."))
+        # Also inspect collection.json if direct large/medium isn't present
+        coll_href = item.get("href", "")
+        if coll_href and coll_href.endswith("collection.json") and not candidates:
+            try:
+                cr = requests.get(coll_href, headers=HTTP_HEADERS, timeout=8)
+                if cr.status_code == 200 and isinstance(cr.json(), list):
+                    for u in cr.json():
+                        if isinstance(u, str) and ("~large.jpg" in u or "~medium.jpg" in u):
+                            candidates.append(u)
+            except Exception:
+                pass
+        candidates.append(preview_url)
+        img_url = None
+        for cand in candidates:
+            if _download_file(cand, out_img, min_bytes=25_000) and _validate_image(out_img):
+                img_url = cand
+                break
+        if img_url:
             used_urls.add(nasa_id)
             print(f"[renderer] {label}: NASA PHOTO '{title[:40]}'")
             return {
@@ -503,7 +527,11 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
         desc = str(item.get("alt_description") or item.get("description") or "")
         if not img_id or f"us:{img_id}" in used_urls or not _is_good_photo_meta(img_id, desc, ""):
             continue
-        url = ((item.get("urls") or {}).get("regular")) or ((item.get("urls") or {}).get("full"))
+        raw_u = (item.get("urls") or {}).get("raw")
+        url = (
+            f"{raw_u}&w=1800&q=85&auto=format&fit=max" if raw_u
+            else ((item.get("urls") or {}).get("full") or (item.get("urls") or {}).get("regular"))
+        )
         if url and _download_file(url, out_img, min_bytes=15_000) and _validate_image(out_img):
             used_urls.add(f"us:{img_id}")
             dl_loc = (item.get("links") or {}).get("download_location")
@@ -578,7 +606,7 @@ def fetch_wikimedia_or_wikipedia_photo(
                 params={
                     "action": "query", "format": "json", "generator": "search",
                     "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": "6", "gsrlimit": "10",
-                    "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1280",
+                    "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1920",
                 },
                 headers=HTTP_HEADERS,
                 timeout=15,
@@ -592,7 +620,7 @@ def fetch_wikimedia_or_wikipedia_photo(
                     info = infos[0]
                     if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
                         continue
-                    if (info.get("width") or 0) < 600 or (info.get("height") or 0) < 400:
+                    if (info.get("width") or 0) < 800 or (info.get("height") or 0) < 650:
                         continue
                     dl_url = info.get("thumburl") or info.get("url")
                     ext = info.get("extmetadata") or {}
@@ -702,11 +730,11 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     vf = (
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
         f"d={frames}:s={width}x{height}:fps=30,"
-        f"eq=contrast=1.06:saturation=1.10,format=yuv420p"
+        f"unsharp=5:5:0.75:5:5:0.0,eq=contrast=1.06:saturation=1.10,format=yuv420p"
     )
     run_ffmpeg([
         "-loop", "1", "-i", str(prepared_png), "-t", f"{duration:.3f}", "-vf", vf, "-an",
-        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", str(out_path),
     ])
 
 
@@ -1021,7 +1049,7 @@ def render_video(
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
             "[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
             "-map", "[vout]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
             "-movflags", "+faststart", "-shortest", str(out_path),
         ])
