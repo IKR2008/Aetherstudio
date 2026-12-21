@@ -1,5 +1,119 @@
 [
   {
+    "id": 1797877493430,
+    "title": "NASA's Extra Kick for the Moon",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 18:24 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "NASA is adding an extra kick to the Moon.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis rocket launch pad NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01172026-Artemis II_Rollout-24"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Northrop Grumman spacecraft engineering",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20260714-PH-JBS01_0026"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Northrop Grumman spacecraft engineering",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss075e0085138"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft in space NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240223-PH-RNS01_0008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Orion spacecraft capsule Earth background",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_I"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronauts preparing for mission NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2024e055706"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis ESA astronaut Luca Parmitano portrait",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_III"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ESA astronaut Luca Parmitano portrait",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss061e028299"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon surface lunar lander NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/IM_00309"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Apollo moon landing historical photo",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_11"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth rising over Moon horizon NASA",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/earth-above-the-lunar-surface-xFO2Xt33xgI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis full Moon glowing in deep space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+      }
+    ]
+  },
+  {
     "id": 1797867976060,
     "title": "The Hidden Kick Behind NASA's Return to the Moon",
     "channel": "History, Unpacked",
