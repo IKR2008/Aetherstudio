@@ -1,5 +1,112 @@
 [
   {
+    "id": 1797854921188,
+    "title": "Google Antigravity Drops Custom UI & Free Remote Agents",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 12:08 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Stop what you are doing because Google just flipped the script on coding.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Clean Dark Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Clean Dark Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Clean Dark Backdrop",
+        "query": "fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "AI Cinema Visual",
+        "query": "futuristic software interface",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "server room lights",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "artificial intelligence data",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "stock market chart",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "modern office tech",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "fast typing hands",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "cyberpunk city lights",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "futuristic glowing tunnel",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      },
+      {
+        "type": "AI Cinema Visual (Pan)",
+        "query": "digital matrix code",
+        "provider": "Pollinations AI",
+        "license": "Original Procedural Visual",
+        "source_url": "pollinations.ai"
+      }
+    ]
+  },
+  {
     "id": 1797854095301,
     "title": "Why A Single Snowflake Used To Close Entire Cities",
     "channel": "History, Unpacked",
