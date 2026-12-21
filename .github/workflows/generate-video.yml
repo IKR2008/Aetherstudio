@@ -1,0 +1,104 @@
+name: Generate & Upload US Video (Free Cloud Engine)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic (leave blank to auto-pick #1 live US trend)"
+        required: false
+        default: ""
+      channel:
+        description: "Channel Brain"
+        required: true
+        default: "Tech Briefing"
+        type: choice
+        options:
+          - Tech Briefing
+          - Money, Decoded
+          - Pixel Lore
+          - History, Unpacked
+      format:
+        description: "Video Format"
+        required: true
+        default: "shorts_9_16"
+        type: choice
+        options:
+          - shorts_9_16
+          - longform_16_9
+      voice:
+        description: "US Neural Voice (Free Edge-TTS)"
+        required: true
+        default: "andrew"
+        type: choice
+        options:
+          - andrew
+          - christopher
+          - ava
+          - brian
+          - jenny
+      upload:
+        description: "Auto-upload to YouTube?"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      privacy:
+        description: "YouTube Privacy Status"
+        required: true
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+  schedule:
+    - cron: "0 17,23 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python Engine Dependencies
+        run: pip install -r engine/requirements.txt
+      - name: Run US Viral Video Engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python engine/main.py \
+            --topic "${{ github.event.inputs.topic || '' }}" \
+            --channel "${{ github.event.inputs.channel || 'Tech Briefing' }}" \
+            --format "${{ github.event.inputs.format || 'shorts_9_16' }}" \
+            --voice "${{ github.event.inputs.voice || 'andrew' }}" \
+            --upload "${{ github.event.inputs.upload || 'false' }}" \
+            --privacy "${{ github.event.inputs.privacy || 'private' }}"
+      - name: Upload Rendered 1080p MP4 as Downloadable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aetherstudio-video-${{ github.run_number }}
+          path: output/
+          retention-days: 14
+      - name: Sync Pipeline & Trends back to Phone Dashboard
+        run: |
+          git config user.name "AetherStudio Bot"
+          git config user.email "bot@aetherstudio.local"
+          git add public/data/
+          git diff --staged --quiet || git commit -m "chore: update pipeline & US trends [run #${{ github.run_number }}]"
+          git push
