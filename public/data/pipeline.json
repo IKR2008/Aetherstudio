@@ -1,5 +1,182 @@
 [
   {
+    "id": 1797883017922,
+    "title": "NASA Just Opened the Door to the Moon",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 19:56 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Humans haven't been past low Earth orbit since 1972.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Andrew Wilson)",
+      "Unsplash (NASA)",
+      "Unsplash (The Cleveland Museum of Art)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Apollo 17 Earth view space dramatic action",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/space-shuttle-view-outside-the-earth-CpHNKNRwXps"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apollo 17 Earth view space dramatic action",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/satellite-flying-on-space-8Hjx3GNZYeA"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa artemis Space Launch System rocket launch",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-01172026-Artemis II_Rollout_B Roll_Package"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Space Launch System rocket launch",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_20190917_ES Join at area 47_Jnl-0514"
+      },
+      {
+        "type": "Video Clip",
+        "query": "NASA headquarters building Washington DC",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Washington_D_C_Map_Highlighting_NASA_Headquarters_(SVS5106).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis formally",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Space_Launch_System"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa artemis Orion spacecraft lunar flyby Earth in view",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/art002m1501061829_Artemis_II_Crew_Discusses_Historic_Moon_Mission_at_Post-Flight_News_Conference_250416"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Orion spacecraft lunar flyby Earth in view",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/art002e024081"
+      },
+      {
+        "type": "Video Clip",
+        "query": "four astronauts space training NASA",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2025m000010_NASA's_SpaceX_Crew-10_Training_Resource_Reel_250304"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis historic",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/jsc2026e396772"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa artemis Orion spacecraft in space close up",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20250512-VP-MWC01-Artemis_II_Core_Stage_Lift_To_LVS-AICPS_SOCIAL-HORIZONTAL-M12617-"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon surface close up NASA photography",
+        "provider": "Unsplash (The Cleveland Museum of Art)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-view-of-the-surface-of-the-moon-from-space-zb0RzH2Wtd8"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis 2026",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ20260805AERO-OSH3"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "concept art lunar base moon habitat NASA",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_lunar_outpost_concepts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis now",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/SLS - MSFC_07222026_4755 SPACER Lift off VWT-11_CLEARED"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Artemis rocket launchpad dramatic lighting",
+        "provider": "Unsplash (Andrew Wilson)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/rocket-launching-into-a-clear-blue-sky-usmMdpXd66k"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis three",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/MAF_20231116_CS2_AstronautVisit03"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa artemis Moon rising over Earth horizon",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_11"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Moon rising over Earth horizon",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/as11-44-6552"
+      }
+    ]
+  },
+  {
     "id": 1797881927461,
     "title": "NASA's $2 Billion Moon Push",
     "channel": "History, Unpacked",
