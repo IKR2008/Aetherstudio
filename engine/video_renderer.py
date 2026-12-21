@@ -1,11 +1,11 @@
-"""Upgraded Free Keyless 1080p Video Renderer: Edge-TTS US Voice + Real Visuals + Clean 3-Word Viral Captions."""
+"""Upgraded Free Keyless 1080p Video Renderer: Clean 2-Word Wrapped Captions + Consistent AI Visuals."""
 
 import asyncio
-import math
 import os
 import re
 import subprocess
 import tempfile
+import time
 import urllib.parse
 from pathlib import Path
 import edge_tts
@@ -40,7 +40,6 @@ def probe_duration(path: Path) -> float:
 
 
 async def synthesize_voice(text: str, voice_name: str, out_mp3: Path) -> list[dict]:
-    """Generates natural US neural voiceover and returns word timings (with clean fallback)."""
     voice = US_VOICES.get(voice_name.lower(), voice_name if voice_name.startswith("en-") else US_VOICES["andrew"])
     communicate = edge_tts.Communicate(text, voice=voice, rate="+7%")
     word_timings = []
@@ -60,7 +59,6 @@ async def synthesize_voice(text: str, voice_name: str, out_mp3: Path) -> list[di
 
 
 def build_clean_word_timings(text: str, offset: float, duration: float, raw_timings: list[dict]) -> list[dict]:
-    """Never truncates mid-word. Uses real timings if present, else distributes full words evenly by length."""
     if raw_timings and len(raw_timings) >= 2:
         return [
             {"word": t["word"], "start": offset + t["start"], "end": offset + t["end"]}
@@ -82,15 +80,14 @@ def build_clean_word_timings(text: str, offset: float, duration: float, raw_timi
 
 
 def animate_image_ken_burns(img_path: Path, out_mp4: Path, width: int, height: int, duration: float, zoom_in: bool) -> None:
-    """Smooth 30fps Ken Burns cinema motion + trims bottom 8% to remove any AI corner watermark."""
     frames = max(30, int(duration * 30) + 2)
-    z_expr = "min(zoom+0.0016,1.18)" if zoom_in else "if(eq(on,1),1.18,max(zoom-0.0016,1.0))"
+    z_expr = "min(zoom+0.0018,1.20)" if zoom_in else "if(eq(on,1),1.20,max(zoom-0.0018,1.0))"
     vf = (
         "crop=iw*0.92:ih*0.90:iw*0.04:0,"
         f"scale={width}:{height}:force_original_aspect_ratio=increase,"
         f"crop={width}:{height},"
         f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30,"
-        "eq=brightness=-0.05:contrast=1.10:saturation=1.08,format=yuv420p"
+        "eq=brightness=-0.06:contrast=1.10:saturation=1.08,format=yuv420p"
     )
     run_ffmpeg([
         "-i", str(img_path),
@@ -161,97 +158,36 @@ def fetch_pixabay_video(query: str, out_path: Path) -> dict | None:
     return None
 
 
-def fetch_wikimedia_photo(query: str, out_mp4: Path, width: int, height: int, duration: float, index: int) -> dict | None:
-    """100% keyless real HD public-domain / CC photos from Wikimedia Commons."""
-    try:
-        r = requests.get(
-            "https://commons.wikimedia.org/w/api.php",
-            params={
-                "action": "query",
-                "generator": "search",
-                "gsrsearch": f"{query} filetype:bitmap",
-                "gsrnamespace": 6,
-                "gsrlimit": 6,
-                "prop": "imageinfo",
-                "iiprop": "url|size|mime",
-                "iiurlwidth": 1280,
-                "format": "json",
-            },
-            headers={"User-Agent": "AetherStudio-US/2.1 (creator-tool)"},
-            timeout=12,
-        )
-        if r.status_code != 200:
-            return None
-        pages = list(r.json().get("query", {}).get("pages", {}).values())
-        for page in pages:
-            info = (page.get("imageinfo") or [{}])[0]
-            mime = info.get("mime", "")
-            if mime not in ("image/jpeg", "image/png"):
-                continue
-            img_url = info.get("thumburl") or info.get("url")
-            if not img_url or (info.get("width", 0) < 600):
-                continue
-            dl = requests.get(img_url, headers={"User-Agent": "AetherStudio-US/2.1"}, timeout=15)
-            if dl.status_code == 200 and len(dl.content) > 20000:
-                img_path = out_mp4.with_suffix(".jpg")
-                img_path.write_bytes(dl.content)
-                animate_image_ken_burns(img_path, out_mp4, width, height, duration, zoom_in=(index % 2 == 0))
-                return {
-                    "type": "Public Photo",
-                    "query": query,
-                    "provider": "Wikimedia Commons",
-                    "license": "Original Procedural Visual",
-                    "source_url": info.get("descriptionurl", "commons.wikimedia.org"),
-                }
-    except Exception as exc:
-        print(f"[renderer] Wikimedia skipped for '{query}': {exc}")
-    return None
-
-
-def fetch_keyless_ai_clip(query: str, out_mp4: Path, width: int, height: int, duration: float, index: int) -> dict | None:
-    """Pollinations AI cinema image with retry + watermark crop + Ken Burns zoom."""
+def fetch_keyless_ai_image(query: str, img_path: Path, width: int, height: int, index: int) -> bool:
+    """Fast keyless Pollinations AI image (turbo default) with polite pacing & retry."""
     prompt = urllib.parse.quote(
-        f"cinematic ultra detailed editorial photo of {query}, moody neon lighting, sharp focus, 8k, no text, no logos"
+        f"cinematic realistic photo of {query}, moody lighting, high detail, 4k, no text, no watermark"
     )
-    gen_w, gen_h = (720, 1280) if height > width else (1280, 720)
-    for attempt in range(2):
-        url = f"https://image.pollinations.ai/prompt/{prompt}?width={gen_w}&height={gen_h}&seed={2100 + index * 41 + attempt * 7}&nologo=true&model=flux"
+    gen_w, gen_h = (576, 1024) if height > width else (1024, 576)
+    for attempt in range(3):
+        if attempt > 0:
+            time.sleep(2.5 * attempt)
+        url = f"https://image.pollinations.ai/prompt/{prompt}?width={gen_w}&height={gen_h}&seed={3100 + index * 29 + attempt}&nologo=true"
         try:
-            r = requests.get(url, headers={"User-Agent": "AetherStudio-US/2.1"}, timeout=28)
-            if r.status_code == 200 and len(r.content) > 18000 and r.headers.get("content-type", "").startswith("image"):
-                img_path = out_mp4.with_suffix(".jpg")
+            r = requests.get(url, headers={"User-Agent": "AetherStudio-US/2.2"}, timeout=35)
+            if r.status_code == 200 and len(r.content) > 15000 and r.headers.get("content-type", "").startswith("image"):
                 img_path.write_bytes(r.content)
-                animate_image_ken_burns(img_path, out_mp4, width, height, duration, zoom_in=(index % 2 == 0))
-                return {
-                    "type": "AI Cinema Visual",
-                    "query": query,
-                    "provider": "Pollinations AI",
-                    "license": "Original Procedural Visual",
-                    "source_url": "pollinations.ai",
-                }
+                return True
         except Exception as exc:
-            print(f"[renderer] Pollinations attempt {attempt + 1} skipped for '{query}': {exc}")
-    return None
+            print(f"[renderer] AI image retry {attempt + 1} for '{query}': {exc}")
+    return False
 
 
-def make_styled_backdrop(out_path: Path, width: int, height: int, duration: float, index: int) -> dict:
-    """Rich dark motion backdrop with geometric glow rings (fallback only)."""
-    palettes = [((18, 12, 38), (118, 62, 235)), ((8, 28, 42), (24, 194, 214)), ((32, 12, 28), (218, 64, 126)), ((10, 30, 24), (36, 194, 134))]
+def make_clean_dark_backdrop(img_path: Path, width: int, height: int, index: int) -> None:
+    palettes = [((14, 10, 28), (58, 34, 128)), ((8, 22, 34), (18, 86, 112)), ((24, 12, 24), (96, 32, 68))]
     c1, c2 = palettes[index % len(palettes)]
     img = Image.new("RGB", (width, height))
     draw = ImageDraw.Draw(img)
     for y in range(height):
         t = y / max(1, height - 1)
-        rgb = tuple(int(c1[i] * (1 - t) + c2[i] * t * 0.65) for i in range(3))
+        rgb = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
         draw.line([(0, y), (width, y)], fill=rgb)
-    # Draw subtle concentric tech rings
-    cx, cy = width // 2, int(height * 0.36)
-    for rad in range(120, 680, 90):
-        draw.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=c2, width=3)
-    png_path = out_path.with_suffix(".png")
-    img.save(png_path)
-    animate_image_ken_burns(png_path, out_path, width, height, duration, zoom_in=(index % 2 == 0))
-    return {"type": "Styled Motion Backdrop", "query": "fallback", "provider": "AetherStudio", "license": "Original Procedural Visual", "source_url": "local"}
+    img.save(img_path)
 
 
 def format_ass_time(seconds: float) -> str:
@@ -262,36 +198,35 @@ def format_ass_time(seconds: float) -> str:
 
 
 def build_viral_ass_subtitles(all_timings: list[dict], out_ass: Path, vertical: bool) -> None:
-    """Clean, punchy 3-word viral captions centered in the safe zone — never chopped or overlapping."""
+    """Clean 2-word viral captions with automatic wrapping (WrapStyle: 0) — NEVER clips off-screen."""
     play_res_x = 1080 if vertical else 1920
     play_res_y = 1920 if vertical else 1080
-    font_size = 86 if vertical else 68
-    margin_v = 560 if vertical else 140
+    font_size = 66 if vertical else 58
+    margin_v = 560 if vertical else 130
 
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {play_res_x}
 PlayResY: {play_res_y}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H99000000,-1,0,0,0,100,100,1,0,1,8,3,2,70,70,{margin_v},1
+Style: Viral,DejaVu Sans,{font_size},&H00FFFFFF,&H0000FFFF,&H00000000,&H99000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
-    group_size = 3
+    group_size = 2
     for i in range(0, len(all_timings), group_size):
         chunk = all_timings[i : i + group_size]
         if not chunk:
             continue
         start_s = chunk[0]["start"]
-        end_s = max(start_s + 0.18, chunk[-1]["end"])
+        end_s = max(start_s + 0.16, chunk[-1]["end"])
         words = [re.sub(r"[{}]", "", w["word"]).upper() for w in chunk]
-        # Highlight the final punch word in vibrant gold
         words[-1] = "{\\c&H0026D7FF&}" + words[-1] + "{\\c&H00FFFFFF&}"
         lines.append(f"Dialogue: 0,{format_ass_time(start_s)},{format_ass_time(end_s)},Viral,,0,0,0,,{' '.join(words)}")
 
@@ -320,6 +255,7 @@ def render_video(
         audio_parts = []
         all_timings = []
         timeline_offset = 0.0
+        last_good_img = None
 
         for idx, scene in enumerate(scenes):
             narration = (scene.get("narration") or "").strip()
@@ -342,12 +278,20 @@ def render_video(
                 vf = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},fps=30,eq=brightness=-0.04:contrast=1.08,format=yuv420p"
                 run_ffmpeg(["-stream_loop", "-1", "-i", str(raw_clip), "-t", f"{dur:.3f}", "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(norm_clip)])
             else:
-                meta = (
-                    fetch_keyless_ai_clip(query, norm_clip, width, height, dur, idx)
-                    or fetch_wikimedia_photo(query, norm_clip, width, height, dur, idx)
-                    or make_styled_backdrop(norm_clip, width, height, dur, idx)
-                )
-                license_manifest.append(meta)
+                img_path = tmp_dir / f"img_{idx:03d}.jpg"
+                if fetch_keyless_ai_image(query, img_path, width, height, idx):
+                    last_good_img = img_path
+                    animate_image_ken_burns(img_path, norm_clip, width, height, dur, zoom_in=(idx % 2 == 0))
+                    license_manifest.append({"type": "AI Cinema Visual", "query": query, "provider": "Pollinations AI", "license": "Original Procedural Visual", "source_url": "pollinations.ai"})
+                    time.sleep(1.5)  # polite pacing to prevent throttling
+                elif last_good_img and last_good_img.exists():
+                    # Reuse previous scene image with opposite zoom direction (never flat circles!)
+                    animate_image_ken_burns(last_good_img, norm_clip, width, height, dur, zoom_in=(idx % 2 == 0))
+                    license_manifest.append({"type": "AI Cinema Visual (Pan)", "query": query, "provider": "Pollinations AI", "license": "Original Procedural Visual", "source_url": "pollinations.ai"})
+                else:
+                    make_clean_dark_backdrop(img_path, width, height, idx)
+                    animate_image_ken_burns(img_path, norm_clip, width, height, dur, zoom_in=True)
+                    license_manifest.append({"type": "Clean Dark Backdrop", "query": "fallback", "provider": "AetherStudio", "license": "Original Procedural Visual", "source_url": "local"})
 
             scene_clips.append(norm_clip)
             audio_parts.append(audio_path)
@@ -384,3 +328,4 @@ def render_video(
         ])
 
     return out_path, license_manifest
+
