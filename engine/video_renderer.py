@@ -1,4 +1,4 @@
-"""100% Free 1080p Video Renderer v3.1: Edge-TTS US Voice (Exact Word Sync) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
+"""100% Free 1080p Video Renderer v3.2: Edge-TTS US Voice (Exact Word Sync) + Coverr HD Stock Video + Viral ASS Captions + FFmpeg."""
 
 import asyncio
 import os
@@ -107,9 +107,32 @@ def _download_file(url: str, out_path: Path) -> bool:
         return False
 
 
+AD_BLOCK_WORDS = {"black friday", "cyber monday", "discount", "promo", "coupon", "sale", "25% off", "50% off", "ugc"}
+
+
+def _clip_relevance_score(vid: dict, query_words: list[str]) -> int:
+    """Scores a Coverr clip by keyword match in title/description/tags and penalizes promo/ad clips."""
+    title = str(vid.get("title") or "").lower()
+    desc = str(vid.get("description") or "").lower()
+    raw_tags = vid.get("tags") or []
+    tags = " ".join(str(t) for t in raw_tags).lower() if isinstance(raw_tags, list) else str(raw_tags).lower()
+    blob = f"{title} {desc} {tags}"
+    if any(bad in blob for bad in AD_BLOCK_WORDS):
+        return -100
+    score = 0
+    for w in query_words:
+        if w in title:
+            score += 4
+        elif w in tags:
+            score += 2
+        elif w in desc:
+            score += 1
+    return score
+
+
 def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> list[dict]:
-    """Cached Coverr video search (free tier: 50 req/hr, excludes premium to avoid watermarks)."""
-    cache_key = (query.lower().strip(), vertical)
+    """Cached Coverr search over full curated HD library (avoids tiny vertical pool & AI promo clips)."""
+    cache_key = query.lower().strip()
     if cache_key in cache:
         return cache[cache_key]
 
@@ -117,8 +140,8 @@ def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> lis
     params = {
         "query": query,
         "urls": "true",
-        "page_size": 8,
-        "filter": "is_vertical:true" if vertical else "is_vertical:false",
+        "page_size": 12,
+        "filter": "-is_ai_generated:true",
     }
     hits: list[dict] = []
     try:
@@ -126,12 +149,12 @@ def _search_coverr(query: str, vertical: bool, api_key: str, cache: dict) -> lis
         if r.status_code == 200:
             raw_hits = r.json().get("hits", [])
             hits = [h for h in raw_hits if not h.get("is_premium")]
-        if not hits and vertical:
-            params_any = {"query": query, "urls": "true", "page_size": 8}
-            r2 = requests.get(COVERR_API_BASE, headers=headers, params=params_any, timeout=15)
+        if not hits:
+            params_simple = {"query": query, "urls": "true", "page_size": 12}
+            r2 = requests.get(COVERR_API_BASE, headers=headers, params=params_simple, timeout=15)
             if r2.status_code == 200:
                 raw_hits = r2.json().get("hits", [])
-                hits = [h for h in raw_hits if not h.get("is_premium")]
+                hits = [h for h in raw_hits if not h.get("is_premium") and not h.get("is_ai_generated")]
     except Exception as exc:
         print(f"[renderer] Coverr search skipped for '{query}': {exc}")
 
@@ -152,18 +175,30 @@ def fetch_coverr_video(
     if not api_key:
         return None
 
-    words = [w for w in re.sub(r"[^A-Za-z0-9\s]", "", query).split() if len(w) > 2]
+    words = [w.lower() for w in re.sub(r"[^A-Za-z0-9\s]", "", query).split() if len(w) > 2]
     candidates = [query.strip()]
     if len(words) >= 2:
         candidates.append(" ".join(words[:2]))
+    elif len(words) == 1:
+        candidates.append(words[0])
     candidates.append(DEFAULT_FALLBACK_QUERIES[scene_idx % len(DEFAULT_FALLBACK_QUERIES)])
 
     for q in candidates:
+        q_words = [w.lower() for w in re.sub(r"[^A-Za-z0-9\s]", "", q).split() if len(w) > 2]
         hits = _search_coverr(q, vertical, api_key, cache)
-        ordered = [h for h in hits if h.get("id") not in used_ids] + [
-            h for h in hits if h.get("id") in used_ids
-        ]
-        for vid in ordered:
+        scored = []
+        for h in hits:
+            rel = _clip_relevance_score(h, q_words)
+            if rel < 0:
+                continue
+            unused_bonus = 10 if str(h.get("id") or "") not in used_ids else 0
+            scored.append((rel + unused_bonus, rel, h))
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+
+        is_fallback = q == candidates[-1]
+        for _, rel, vid in scored:
+            if not is_fallback and rel == 0:
+                continue
             urls = vid.get("urls") or {}
             dl_url = urls.get("mp4_download") or urls.get("mp4") or urls.get("mp4_preview")
             if not dl_url:
@@ -172,6 +207,7 @@ def fetch_coverr_video(
                 vid_id = str(vid.get("id") or "")
                 if vid_id:
                     used_ids.add(vid_id)
+                print(f"[renderer] Scene {scene_idx + 1}: Coverr '{vid.get('title', '')[:45]}' (q='{q}', score={rel})")
                 return {
                     "type": "Video Clip",
                     "query": q,
@@ -475,4 +511,5 @@ def render_video(
         )
 
     return out_path, license_manifest
+
 
