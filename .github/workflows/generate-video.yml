@@ -102,5 +102,6 @@ jobs:
           git add public/data/
           git diff --staged --quiet || git commit -m "chore: update pipeline & US trends [run #${{ github.run_number }}]"
           git pull --rebase --autostash origin main || true
-git push
+          git push
+
 
