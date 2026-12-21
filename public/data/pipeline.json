@@ -1,5 +1,126 @@
 [
   {
+    "id": 1797866432991,
+    "title": "Samsung's 3-Year Galaxy Strategy",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "Ideation & Scripting",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 21 15:20 UTC",
+    "score": 84,
+    "tag": "REJECTED",
+    "color": "#f87171",
+    "youtube_url": "",
+    "hook": "Most people keep their Galaxy phone for over three years.",
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "andrew",
+        "provider": "Microsoft Edge-TTS",
+        "license": "Edge-TTS Neural Voice (Original)",
+        "source_url": "edge-tts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Samsung Galaxy smartphone on desk",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Galaxy_Nexus"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "samsung wants galaxy",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Z_Flip_7"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "pile of old smartphones",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "upgrading used feel",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/PalmPilot"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person holding",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/vuvTKhvob9"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Samsung flagship store display",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "samsung wants those",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Electronics"
+      },
+      {
+        "type": "Video Clip",
+        "query": "futuristic",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/70N5BxZcLx"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Samsung Galaxy device close up",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_7"
+      },
+      {
+        "type": "Video Clip",
+        "query": "fast city traffic timelapse at night",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/HroOw0gySy"
+      },
+      {
+        "type": "Video Clip",
+        "query": "three",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/q59CQJeqJW"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Android smartphone screen interface",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Android_Nougat"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "bridging massive gap",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Loughborough_Gap"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "latest Samsung Galaxy smartphone",
+        "provider": "Openverse (flickr)",
+        "license": "Creative Commons (by)",
+        "source_url": "https://www.flickr.com/photos/186115482@N03/49248437858"
+      }
+    ]
+  },
+  {
     "id": 1797860913398,
     "title": "Why A Single Snowflake Used To Close Entire Cities",
     "channel": "History, Unpacked",
