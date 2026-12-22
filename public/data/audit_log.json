@@ -1,5 +1,34 @@
 [
   {
+    "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alireza Khoddam)",
+      "Unsplash (Amit Lahav)",
+      "Unsplash (Brett Jordan)",
+      "Unsplash (Filip Baoti\u0107)",
+      "Unsplash (Francisco Gonzalez)",
+      "Unsplash (Fumiaki Hayashi)",
+      "Unsplash (Jake Walker)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Kunal Patil)",
+      "Unsplash (Laurenz Heymann)",
+      "Unsplash (Nikolai Chernichenko)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 96,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-22T08:57:18.137672+00:00"
+  },
+  {
     "title": "Linux 7.4 Just Dropped: What's Inside",
     "channel": "Tech Briefing",
     "format": "Shorts",

@@ -1,5 +1,210 @@
 [
   {
+    "id": 1797929838138,
+    "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 22 08:57 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Apple's patch isn't the bottleneck. Exploit chains are.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alireza Khoddam)",
+      "Unsplash (Amit Lahav)",
+      "Unsplash (Brett Jordan)",
+      "Unsplash (Filip Baoti\u0107)",
+      "Unsplash (Francisco Gonzalez)",
+      "Unsplash (Fumiaki Hayashi)",
+      "Unsplash (Jake Walker)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Kunal Patil)",
+      "Unsplash (Laurenz Heymann)",
+      "Unsplash (Nikolai Chernichenko)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:af_heart",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/AqIYfhv6gY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/H7LX3oH25N"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Meets_with_the_Prime_Minister_of_the_United_Kingdom.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone zero",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund,_Lujiazui_Skyline_Timelapse.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches apple patched",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apple"
+      },
+      {
+        "type": "Video Clip",
+        "query": "meta logo",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Barack_Obama_article_on_enwiki_before_and_after_logo_loading_priority_change.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_and_Prime_Minister_of_Italy_Hold_a_Joint_Press_Conference.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hacker typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/WY1Qd1RW2K"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches iOS exploit chains code matrix",
+        "provider": "Unsplash (Laurenz Heymann)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/apple-store-shop-front-VkfhJLz5SMQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iOS exploit chains code matrix",
+        "provider": "Unsplash (Jake Walker)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/green-computer-code-on-screen-MPKQiDpMyqU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone ios",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/qv7CKhlZkp"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iPhone iOS settings screen",
+        "provider": "Unsplash (Brett Jordan)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-and-red-computer-screen-3CoUl06O4VI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "cyber criminals dark room",
+        "provider": "Unsplash (Francisco Gonzalez)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-couple-of-people-standing-in-a-room-Rkl8qRP_8oE"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cyber criminals",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:DarkNexal_-_Welcome_To_The_Cyberspace_(Midtempo-Cybertrap)_(Official_Visualizer).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches DarkSword exploit chain threat actors",
+        "provider": "Unsplash (Alireza Khoddam)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-inside-apple-bulding-z4O2cuwP8Qg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches",
+        "provider": "Unsplash (Nikolai Chernichenko)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-sliced-hFBsF-CX5eQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/h29jXcP3tZ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches apple",
+        "provider": "Unsplash (Amit Lahav)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-on-white-background-rxN2MRdFJVg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches smartphone surveillance spyware",
+        "provider": "Unsplash (Filip Baoti\u0107)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/grey-smartphone-with-triple-camera-DV0mB2uJM34"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "smartphone surveillance spyware",
+        "provider": "Unsplash (Jonas Leupe)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-wearing-black-sweater-using-smartphone-WargGLQW_Yk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches real",
+        "provider": "Unsplash (Kunal Patil)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-rainbow-apple-sitting-on-top-of-a-white-cake-QTu3aKQ8ZlI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple patches real",
+        "provider": "Unsplash (Fumiaki Hayashi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-v7oWAumWyiA"
+      }
+    ]
+  },
+  {
     "id": 1797895992351,
     "title": "Linux 7.4 Just Dropped: What's Inside",
     "channel": "Tech Briefing",
