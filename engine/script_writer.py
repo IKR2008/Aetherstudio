@@ -7,6 +7,7 @@ Active multi-provider routing:
   so video_renderer.py picks the BEST media website for each individual shot (not just fallbacks).
 """
 
+import hashlib
 import html
 import json
 import os
@@ -460,6 +461,209 @@ def choose_best_brain(topic: str, verified_context: str, channel: str, is_short:
     )
 
 
+# -----------------------------
+# DYNAMIC NICHE-ADAPTIVE HOOK ENGINE (v7.1)
+# -----------------------------
+BANNED_HOOK_CLICHES = [
+    "Hey guys", "Welcome back", "In today's video", "Did you know",
+    "Nobody is talking about", "Here's the part nobody noticed",
+    "Here's what nobody noticed", "What if I told you", "Stop scrolling",
+    "Wait until the end", "You won't believe", "This will blow your mind",
+]
+
+NICHE_HOOK_PLAYBOOK: dict[str, list[dict[str, str]]] = {
+    "space_science": [
+        {
+            "name": "Impossible Scale / Extreme Stat",
+            "pattern": "Open with one jaw-dropping verified number or physical extreme, followed by a crisp 3-word punch.",
+            "example": "2,000 mph winds and 1,800-degree glass rain — this planet is real.",
+        },
+        {
+            "name": "Mission Stakes / Timeline Shift",
+            "pattern": "Open on the exact high-stakes change happening right now in a real mission or timeline.",
+            "example": "NASA just rewrote how astronauts will run a permanent Moon base.",
+        },
+        {
+            "name": "Reality-Breaker",
+            "pattern": "State a counterintuitive scientific fact that contradicts everyday intuition.",
+            "example": "Your atoms have never actually touched another object in your life.",
+        },
+    ],
+    "sports": [
+        {
+            "name": "Shockwave / Fallout Drop",
+            "pattern": "Lead immediately with the roster/game shockwave and why the timing hurts or changes everything.",
+            "example": "Michigan just lost its five-star QB — and the timing couldn't be worse.",
+        },
+        {
+            "name": "Brutal Stat Contrast",
+            "pattern": "Pit two sharp, verified numbers against each other in one breath to spark instant debate.",
+            "example": "A 6-and-6 finish just triggered college football's biggest portal shakeup.",
+        },
+        {
+            "name": "Direct Rivalry / Stakes Question",
+            "pattern": "Frame the move as a direct challenge or turning point for fans and rivals.",
+            "example": "One transfer portal decision just shifted the balance of the entire Big Ten.",
+        },
+    ],
+    "music_culture": [
+        {
+            "name": "Cultural Paradox",
+            "pattern": "Contrast what mainstream media expects against the real cultural trend winning right now.",
+            "example": "Pop rules TikTok — yet classic country is quietly selling out stadiums.",
+        },
+        {
+            "name": "Industry Backlash Flip",
+            "pattern": "Open with what labels, critics, or trends tried to bury — and how audiences flipped it.",
+            "example": "Nashville wrote off traditional country, until a new wave forced them to listen.",
+        },
+        {
+            "name": "Era Clash",
+            "pattern": "Bridge an iconic past decade directly into a surprising modern shift in one punchy line.",
+            "example": "A sound born in the 1940s is out-streaming modern hits across America.",
+        },
+    ],
+    "finance_economy": [
+        {
+            "name": "Direct Wallet Impact",
+            "pattern": "Connect the macro headline straight to an American viewer's paycheck, bill, or mortgage.",
+            "example": "One quiet Fed shift is about to add hundreds to your monthly payment.",
+        },
+        {
+            "name": "Hidden Mechanism",
+            "pattern": "Expose the real cause behind a price, market move, or corporate decision people misblame.",
+            "example": "Grocery prices didn't stay high by accident — look at the supply math.",
+        },
+        {
+            "name": "Dollar Shock Contrast",
+            "pattern": "Lead with a concrete USD figure that exposes a massive gap or corporate gamble.",
+            "example": "Americans just crossed a record debt line — and banks are quietly tightening.",
+        },
+    ],
+    "history_mystery": [
+        {
+            "name": "In-Medias-Res Year Drop",
+            "pattern": "Drop the viewer straight into a specific year and an unbelievable real action.",
+            "example": "In 1959, the US Army secretly carved a nuclear city beneath Greenland's ice.",
+        },
+        {
+            "name": "Declassified Twist",
+            "pattern": "Open with a real documented cover-up, failed plan, or hidden mission that actually happened.",
+            "example": "For decades, Washington called it a weather station — the truth was nuclear.",
+        },
+        {
+            "name": "Forgotten Consequence",
+            "pattern": "Link a strange historical decision directly to something Americans still live with today.",
+            "example": "One reckless 1960s experiment still shapes how US defense works today.",
+        },
+    ],
+    "tech_ai": [
+        {
+            "name": "Hidden Bottleneck",
+            "pattern": "Flip the obvious tech narrative by naming the real bottleneck or hidden constraint.",
+            "example": "AI isn't running out of microchips — it's running out of electricity.",
+        },
+        {
+            "name": "Disruption Contrast",
+            "pattern": "Show the brutal speed or scale of a hardware/software shift in one concrete line.",
+            "example": "A single AI data center now pulls as much power as an entire American city.",
+        },
+        {
+            "name": "Silent Industry Shift",
+            "pattern": "Spot a quiet move by Apple, Nvidia, Google, or OpenAI before consumers feel it.",
+            "example": "Nvidia's newest chip move just locked out half its competitors for years.",
+        },
+    ],
+    "us_news_policy": [
+        {
+            "name": "Direct Consequence",
+            "pattern": "Open immediately with who is affected and what changes right now — zero news-anchor throat clearing.",
+            "example": "Millions of US drivers face a new rule change starting next month.",
+        },
+        {
+            "name": "Unseen Ripple Effect",
+            "pattern": "Lead with the unexpected second-order effect of a major US headline.",
+            "example": "Everyone watched the headline — almost nobody saw what it does to small towns.",
+        },
+        {
+            "name": "Timeline / Deadline Pressure",
+            "pattern": "Anchor on a real upcoming date or deadline that forces immediate attention.",
+            "example": "Before the end of this year, one federal ruling will reshape US air travel.",
+        },
+    ],
+    "general": [
+        {
+            "name": "Contrarian Reality Check",
+            "pattern": "Challenge a widely assumed belief with one sharp, verified fact.",
+            "example": "The biggest reason this trend exploded has nothing to do with social media.",
+        },
+        {
+            "name": "Specific Number Lead",
+            "pattern": "Open with the single sharpest verified number from the sources and its human meaning.",
+            "example": "Seventy percent of Americans miss this detail until it costs them.",
+        },
+        {
+            "name": "Action-First Drop",
+            "pattern": "Start right in the middle of the turning point — no setup, no greeting, instant stakes.",
+            "example": "One unexpected move just flipped the entire story upside down.",
+        },
+    ],
+}
+
+_HOOK_NICHE_TRIGGERS: list[tuple[str, set[str]]] = [
+    ("space_science", {"nasa", "artemis", "moon", "lunar", "rocket", "mars", "astronaut", "spacex", "planet", "galaxy", "black hole", "telescope", "orbit", "satellite", "quantum", "physics", "science", "voyager", "interstellar", "exoplanet", "apollo", "cosmos", "spacecraft", "outer space", "solar system"}),
+    ("sports", {"football", "quarterback", "nfl", "ncaa", "basketball", "nba", "baseball", "mlb", "soccer", "fifa", "transfer portal", "heisman", "super bowl", "ufc", "olympics", "coach", "wolverines"}),
+    ("music_culture", {"music", "country music", "nashville", "americana", "singer", "songwriter", "concert", "album", "grammy", "band", "guitar", "billboard", "spotify", "movie", "hollywood", "netflix", "gaming", "esports"}),
+    ("finance_economy", {"fed", "federal reserve", "inflation", "debt", "credit", "bank", "stock market", "wall street", "economy", "recession", "tax", "tariff", "crypto", "bitcoin", "mortgage", "interest rate", "money", "finance"}),
+    ("history_mystery", {"history", "historical", "cold war", "world war", "1940", "1950", "1960", "1970", "1980", "declassified", "secret", "ancient", "empire", "greenland", "archive"}),
+    ("tech_ai", {"ai", "artificial intelligence", "nvidia", "chip", "semiconductor", "data center", "datacenter", "openai", "google", "apple", "iphone", "microsoft", "robot", "software", "cybersecurity"}),
+    ("us_news_policy", {"white house", "congress", "senate", "president", "washington", "election", "supreme court", "federal", "law", "policy", "weather", "blizzard", "hurricane", "storm"}),
+]
+
+
+def _word_match(text: str, words: set[str]) -> bool:
+    low = (text or "").lower()
+    for w in words:
+        if " " in w:
+            if w in low:
+                return True
+        elif re.search(rf"\b{re.escape(w)}\b", low):
+            return True
+    return False
+
+
+def select_hook_strategy(topic: str, channel: str = "") -> dict[str, str]:
+    """Selects a niche-matched, non-repetitive hook archetype tailored to the exact topic."""
+    niche = "general"
+    for candidate_niche, triggers in _HOOK_NICHE_TRIGGERS:
+        if _word_match(topic, triggers):
+            niche = candidate_niche
+            break
+    if niche == "general" and channel:
+        ch_low = channel.lower()
+        if "money" in ch_low:
+            niche = "finance_economy"
+        elif "history" in ch_low:
+            niche = "history_mystery"
+        elif "tech" in ch_low:
+            niche = "tech_ai"
+        elif "pixel" in ch_low:
+            niche = "music_culture"
+
+    styles = NICHE_HOOK_PLAYBOOK[niche]
+    # Deterministic topic hash ensures different topics in the same niche rotate cleanly across all 3 styles
+    idx = int(hashlib.sha256((topic or "default").strip().lower().encode("utf-8")).hexdigest()[:8], 16) % len(styles)
+    chosen = styles[idx]
+    alt_names = [s["name"] for i, s in enumerate(styles) if i != idx]
+    return {
+        "niche": niche,
+        "style_name": chosen["name"],
+        "pattern": chosen["pattern"],
+        "example": chosen["example"],
+        "alt_styles": ", ".join(alt_names),
+    }
+
+
 def generate_viral_script(
     topic: str,
     channel: str = "Tech Briefing",
@@ -472,11 +676,14 @@ def generate_viral_script(
 
     rules = brain_rules or DEFAULT_BRAIN_RULES.get(channel, DEFAULT_BRAIN_RULES["Tech Briefing"])
     is_short = video_format == "shorts_9_16"
+    hook_strat = select_hook_strategy(topic, channel)
+    banned_str = ", ".join(f'"{b}"' for b in BANNED_HOOK_CLICHES)
+    print(f"[script_writer] Hook Strategy: niche={hook_strat['niche']} | style={hook_strat['style_name']}")
 
     format_spec = (
         """FORMAT: YouTube Short (9:16 vertical), target duration 38-48 seconds (105-125 spoken words total).
 - Create 10-12 rapid scenes (each 3 to 4 seconds) with punchy, short sentences (under 14 words each).
-- Build momentum with a re-hook around scene 5 (e.g., "Here's the part nobody noticed.").
+- Build momentum with a fresh mid-video re-hook around scene 5 using a varied documentary pivot (such as a contrast twist, hidden number reveal, timeline flip, industry backlash, or unexpected consequence). NEVER repeat the cliché phrase "Here's the part nobody noticed" or "Here's what nobody noticed".
 - End with ONE complete, sharp closing takeaway or question. NEVER leave a sentence unfinished."""
         if is_short
         else """FORMAT: YouTube Long-Form Video (16:9 horizontal), target duration 3 to 5 minutes (450-700 spoken words total).
@@ -494,11 +701,13 @@ VERIFIED LIVE SOURCES (YOUR ONLY SOURCE OF SPECIFIC FACTS & NUMBERS):
 
 {format_spec}
 
-HOOK RULES (TARGET 80%+ STAYED-TO-WATCH):
-- Scene 1 MUST be under 12 spoken words and create instant stakes, contrast, or an open curiosity gap.
-- BANNED openings: slow poetic intros, biography openings, "Hey guys", "Welcome back", "In today's video".
-- Lead with WHY a scrolling American should stop RIGHT NOW (conflict, shocking real number from sources, unexpected twist, or direct impact).
-- Brainstorm 5 completely different hooks and pick the single sharpest one.
+HOOK RULES (TARGET 80%+ STAYED-TO-WATCH — ZERO REPETITIVE TEMPLATES):
+- Detected Niche: {hook_strat["niche"]} | Primary Hook Archetype for THIS video: "{hook_strat["style_name"]}"
+- How to execute "{hook_strat["style_name"]}": {hook_strat["pattern"]}
+- Tone/structure inspiration ONLY (never copy wording): "{hook_strat["example"]}"
+- Scene 1 MUST be under 12 spoken words (spoken in <= 2.1 seconds) and tailored specifically to THIS topic's real facts.
+- STRICTLY BANNED clichés (never use or paraphrase): {banned_str}, slow poetic intros, or biography openings.
+- In `hook_candidates`, brainstorm 5 genuinely DIFFERENT hook structures (mixing "{hook_strat["style_name"]}", "{hook_strat["alt_styles"]}", a specific-stat hook, and a contrarian angle) — then pick the single sharpest, most topic-native line as `selected_hook` and Scene 1.
 
 SMART VISUAL ROUTING (`visual_type` + `visual_query` FOR EVERY SCENE):
 Pick the BEST `visual_type` for each individual shot so our renderer uses the strongest website:
@@ -550,6 +759,10 @@ STRICT ACCURACY RULES:
     final_data, audit_provider = audit_script_facts(draft, verified_context, draft_provider)
 
     final_data["topic"] = topic
+    final_data["hook_strategy"] = {
+        "niche": hook_strat["niche"],
+        "style_name": hook_strat["style_name"],
+    }
     final_data["llm_router"] = {
         "draft_provider": draft_provider,
         "audit_provider": audit_provider,
@@ -557,7 +770,7 @@ STRICT ACCURACY RULES:
     }
 
     desc = (final_data.get("description") or "").strip()
-    footer_lines = ["", "Media attributions listed in metadata manifest (NASA, Wikimedia Commons, Coverr, Unsplash, Pixabay, Openverse)."]
+    footer_lines = ["", "Footage: Verified Public Domain & Creative Commons sources."]
     if source_urls:
         footer_lines.append("")
         footer_lines.append("Sources:")

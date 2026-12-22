@@ -51,12 +51,19 @@ GENERIC_MATCH_WORDS = {
     "life", "power", "open", "real", "free", "best", "top", "first",
     "last", "more", "next", "great", "good", "bad", "long", "short",
     "action", "dramatic", "massive", "huge", "secret", "hidden", "future",
+    "american", "america", "usa", "united", "states", "country", "record",
+    "records", "star", "stars", "classic", "modern", "official", "global",
+    "national", "tradition", "traditional", "lifestyle", "journey", "sound",
+    "sounds", "era", "name", "stage", "story", "culture",
 }
 
 OFF_TOPIC_VIDEO_WORDS = {
     "porsche", "ferrari", "lamborghini", "sports car", "luxury car", "car door",
     "makeup", "lipstick", "wedding", "bride", "groom", "graffiti", "street mural",
     "latte", "espresso", "yoga", "massage", "manicure", "haircut", "selfie",
+    "usda", "department of", "parking meter", "git push", "github",
+    "code terminal", "maze", "labyrinth", "first lady", "michelle obama",
+    "white house press", "soccer goal", "soccer net",
 }
 
 HTTP_HEADERS = {
@@ -95,20 +102,51 @@ SKIP_IMG_WORDS = {
     "wikinews", "placeholder", "stub", ".svg", "timeline", "infographic",
     "poster", "brochure", "flyer", "screenshot", "table", "schematic",
     "patch", "insignia", "badge", "cover", "book", "newspaper", "headline",
-    "motherboard", "pcb", "circuit board", "guitar", "concert", "singer",
+    "motherboard", "pcb", "circuit board",
     "bill nelson", "nelson", "senator", "headshot", "official portrait", "administrator",
-    "diagram", "mmsev", "statue", "sculpture", "mural", "museum", "louvre", "glasses", "laptop",
+    "mmsev", "statue", "sculpture", "mural", "museum", "louvre", "glasses", "laptop",
     "dsn", "50 years", "anniversary", "deep space network", "graffiti", "street art", "porsche", "sports car",
-    "collage", "women of", "microphone", "podium", "speech", "ceremony", "press", "conference",
-    "speaking", "lectern", "audience", "diplomat", "ambassador", "handshake", "tribute", "portrait", "interview",
+    "collage", "women of", "podium", "speech", "ceremony", "press", "conference",
+    "speaking", "lectern", "diplomat", "ambassador", "handshake", "tribute", "portrait", "interview",
+    "usda", "department of agriculture", "parking meter", "first lady", "michelle obama",
+    "git push", "github", "terminal", "maze",
+}
+
+MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
+
+MUSIC_CONTEXT_WORDS = {
+    "music", "country music", "nashville", "americana", "bluegrass", "honky tonk",
+    "singer", "songwriter", "concert", "album", "grammy", "band", "guitar",
+    "vinyl", "billboard", "spotify", "hip hop", "rap", "rock", "pop", "opry",
 }
 
 SPACE_KEYWORDS = {
-    "nasa", "space", "rocket", "launch", "planet", "mars", "moon", "lunar",
-    "galaxy", "nebula", "star", "asteroid", "comet", "orbit", "satellite",
-    "astronaut", "telescope", "james webb", "hubble", "solar", "eclipse",
-    "black hole", "iss", "spacex", "artemis", "apollo", "orion", "sls",
+    "nasa", "spacex", "artemis", "apollo", "orion", "sls", "astronaut",
+    "spacecraft", "spaceship", "rocket", "lunar", "moon", "mars", "planet",
+    "galaxy", "nebula", "asteroid", "comet", "orbit", "satellite",
+    "telescope", "james webb", "hubble", "solar flare", "eclipse",
+    "black hole", "iss", "space station", "outer space", "cosmos",
+    "milky way", "exoplanet", "launch pad",
 }
+
+
+def _has_word(blob: str, words: set[str] | tuple[str, ...]) -> bool:
+    low = (blob or "").lower()
+    for w in words:
+        if " " in w:
+            if w in low:
+                return True
+        elif re.search(rf"\b{re.escape(w)}\b", low):
+            return True
+    return False
+
+
+def _is_space_context(text: str) -> bool:
+    return _has_word(text, SPACE_KEYWORDS)
+
+
+def _is_music_context(text: str) -> bool:
+    return _has_word(text, MUSIC_CONTEXT_WORDS)
 
 BRAND_NEWS_HINTS = {
     "apple", "iphone", "google", "android", "qualcomm", "snapdragon", "nvidia",
@@ -158,6 +196,20 @@ def _clean_tts_text(text: str) -> str:
         lambda m: f"{m.group(1)} {ROMAN_MAP.get(m.group(2), m.group(2))}",
         out,
     )
+    # Natural American spoken decades (1920s-2020s, with optional apostrophe)
+    decade_words = {
+        "1920": "nineteen twenties", "1930": "nineteen thirties", "1940": "nineteen forties",
+        "1950": "nineteen fifties", "1960": "nineteen sixties", "1970": "nineteen seventies",
+        "1980": "nineteen eighties", "1990": "nineteen nineties",
+        "2000": "two thousands", "2010": "twenty tens", "2020": "twenty twenties",
+    }
+    out = re.sub(
+        r"\b(19[2-9]0|20[0-2]0)'?s\b",
+        lambda m: decade_words[m.group(1)],
+        out,
+        flags=re.IGNORECASE,
+    )
+
     # Natural American spoken years (2020-2029)
     year_words = {
         "2020": "twenty twenty", "2021": "twenty twenty one", "2022": "twenty twenty two",
@@ -280,6 +332,8 @@ def _get_kokoro_engine():
 
 def _map_kokoro_voice(voice_name: str) -> str:
     low = (voice_name or "andrew").strip().lower()
+    if low.startswith("kokoro:"):
+        low = low[len("kokoro:"):].strip()
     if low.startswith(("am_", "af_", "bm_", "bf_")):
         return low
     for k, v in _KOKORO_VOICES.items():
@@ -493,11 +547,13 @@ def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 12.0, max
     return False
 
 
-def _is_good_photo_meta(url: str, title: str = "", desc: str = "") -> bool:
+def _is_good_photo_meta(url: str, title: str = "", desc: str = "", topic_hint: str = "") -> bool:
     blob = f"{url} {title} {desc}".lower()
     if not _is_brand_safe(blob):
         return False
     if any(bad in blob for bad in SKIP_IMG_WORDS):
+        return False
+    if not _is_music_context(topic_hint) and any(bad in blob for bad in MUSIC_ONLY_IMG_WORDS):
         return False
     return True
 
@@ -924,7 +980,7 @@ def fetch_nasa_photo(query: str, out_img: Path, used_urls: set[str], cache: dict
     return None
 
 
-def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str) -> dict | None:
+def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: dict, label: str, topic_hint: str = "") -> dict | None:
     key_token = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     if not key_token:
         return None
@@ -949,7 +1005,7 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
     for item in cache[cache_key]:
         img_id = item.get("id", "")
         desc = str(item.get("alt_description") or item.get("description") or "")
-        if not img_id or f"us:{img_id}" in used_urls or not _is_good_photo_meta(img_id, desc, ""):
+        if not img_id or f"us:{img_id}" in used_urls or not _is_good_photo_meta(img_id, desc, "", topic_hint=f"{topic_hint} {query}"):
             continue
         if q_words and _clip_relevance_score(desc, "", "", q_words) < 3:
             continue
@@ -977,13 +1033,16 @@ def fetch_unsplash_photo(query: str, out_img: Path, used_urls: set[str], cache: 
 
 
 def fetch_wikimedia_or_wikipedia_photo(
-    query: str, topic_anchor_words: list[str], out_img: Path, used_urls: set[str], cache: dict, label: str
+    query: str, topic_anchor_words: list[str], out_img: Path, used_urls: set[str], cache: dict, label: str, topic_hint: str = ""
 ) -> dict | None:
     """Wikipedia + Wikimedia Commons with STRICT NSFW filter AND topic-anchor check."""
     q_words = _extract_keywords(query, limit=4)
     if not q_words:
         return None
-    must_match = topic_anchor_words or q_words
+    raw_must = topic_anchor_words or q_words
+    non_generic_must = [w for w in raw_must if w not in GENERIC_MATCH_WORDS]
+    must_match = non_generic_must or raw_must
+    hint_ctx = f"{topic_hint} {query} {' '.join(topic_anchor_words or [])}"
 
     wp_key = f"wp:{query.lower().strip()}"
     if wp_key not in cache:
@@ -1010,10 +1069,10 @@ def fetch_wikimedia_or_wikipedia_photo(
                     img_url = orig.get("source") or thumb.get("source")
                     if not img_url or (orig.get("width") or thumb.get("width") or 0) < 480:
                         continue
-                    if not _is_good_photo_meta(img_url, t, extract):
+                    if not _is_good_photo_meta(img_url, t, extract, topic_hint=hint_ctx):
                         continue
                     hay = f"{t} {extract}".lower()
-                    if not any(w in hay for w in must_match):
+                    if not any(re.search(rf"\b{re.escape(w)}\b", hay) for w in must_match):
                         continue
                     hits_out.append({
                         "url": img_url, "title": t, "provider": "Wikipedia",
@@ -1052,10 +1111,10 @@ def fetch_wikimedia_or_wikipedia_photo(
                     ext = info.get("extmetadata") or {}
                     desc = str((ext.get("ImageDescription") or {}).get("value", ""))
                     cats = str((ext.get("Categories") or {}).get("value", ""))
-                    if not dl_url or not _is_good_photo_meta(dl_url, title, f"{desc} {cats}"):
+                    if not dl_url or not _is_good_photo_meta(dl_url, title, f"{desc} {cats}", topic_hint=hint_ctx):
                         continue
                     hay = f"{title} {cats}".lower()
-                    if not any(w in hay for w in must_match):
+                    if not any(re.search(rf"\b{re.escape(w)}\b", hay) for w in must_match):
                         continue
                     wm_out.append({
                         "url": dl_url, "title": title, "provider": "Wikimedia Commons",
@@ -1205,48 +1264,72 @@ def make_clean_dark_motion_fallback(out_path: Path, width: int, height: int, dur
 
 def _detect_best_visual_type(scene: dict, topic: str) -> str:
     hint = str(scene.get("visual_type") or "").lower().strip()
+    topic_low = (topic or "").lower()
+    vq_low = str(scene.get("visual_query") or "").lower()
+    space_ok = _is_space_context(f"{topic_low} {vq_low}")
+
+    # Guard against LLM erroneously tagging non-space topics (e.g. Country Music "stars") as space_nasa
+    if hint == "space_nasa" and not space_ok:
+        return "stock_video"
     if hint in ("space_nasa", "real_photo", "stock_video", "aesthetic_photo", "ai_art"):
         return hint
-    blob = f"{topic} {scene.get('narration', '')} {scene.get('visual_query', '')}".lower()
-    if any(k in blob for k in SPACE_KEYWORDS):
+    if _is_space_context(topic_low):
         return "space_nasa"
-    if any(k in blob for k in BRAND_NEWS_HINTS):
+    blob = f"{topic_low} {str(scene.get('narration') or '').lower()} {vq_low}"
+    if _has_word(blob, BRAND_NEWS_HINTS):
         return "real_photo"
     return "stock_video"
 
 
 DOMAIN_VIDEO_CONCEPTS = [
-    ({"football", "quarterback", "nfl", "ncaa", "wolverines", "touchdown", "portal", "stadium", "coach"}, ["american football", "football stadium", "football game", "stadium crowd"]),
-    ({"basketball", "nba", "dunk", "court"}, ["basketball game", "basketball court", "arena crowd"]),
-    ({"baseball", "mlb", "soccer", "sports", "athlete"}, ["sports stadium", "stadium crowd", "athlete training"]),
-    ({"ai", "artificial", "nvidia", "chip", "semiconductor", "datacenter", "data center", "openai", "google", "apple", "iphone", "microsoft", "tech", "software", "robot"}, ["data center", "computer code", "server room", "microchip", "technology"]),
-    ({"fed", "federal reserve", "inflation", "debt", "credit", "bank", "stock", "wall street", "economy", "billion", "million", "money", "tax", "wallet", "finance", "tariff", "crypto"}, ["stock market", "wall street", "finance business", "city skyline", "money"]),
-    ({"white house", "congress", "senate", "president", "washington", "election", "law", "government", "policy"}, ["washington dc", "capitol building", "american flag", "city skyline"]),
-    ({"nasa", "artemis", "moon", "lunar", "rocket", "mars", "space", "astronaut", "orbit", "satellite", "spacex"}, ["rocket launch", "space station", "astronaut space", "moon surface"]),
-    ({"history", "war", "1960", "1970", "secret", "project", "greenland", "cold war", "military", "navy", "army"}, ["historical archive", "arctic ice", "military aircraft", "washington dc"]),
-    ({"gaming", "game", "xbox", "playstation", "nintendo", "esports"}, ["video gaming", "esports gaming", "neon computer", "gaming setup"]),
-    ({"nuclear", "energy", "solar", "power", "grid", "oil", "climate", "storm", "weather"}, ["power plant", "energy grid", "city skyline", "aerial landscape"]),
+    ({"country music", "nashville", "americana", "bluegrass", "honky tonk", "outlaw country", "cowboy", "rodeo", "opry"}, ["acoustic guitar", "live concert", "music festival", "recording studio", "nashville"]),
+    ({"music", "singer", "songwriter", "concert", "album", "grammy", "band", "guitar", "vinyl", "billboard", "spotify", "hip hop", "rap", "rock", "pop"}, ["live concert", "music stage", "recording studio", "crowd concert", "acoustic guitar"]),
+    ({"movie", "film", "hollywood", "netflix", "cinema", "oscar", "actor", "actress", "box office", "tv show"}, ["movie theater", "cinema film", "hollywood", "red carpet"]),
+    ({"football", "quarterback", "nfl", "ncaa", "wolverines", "touchdown", "transfer portal", "heisman", "super bowl"}, ["american football", "football stadium", "football game", "stadium crowd"]),
+    ({"basketball", "nba", "wnba", "dunk", "march madness"}, ["basketball game", "basketball court", "arena crowd"]),
+    ({"baseball", "mlb", "world series", "home run"}, ["baseball stadium", "baseball game", "stadium crowd"]),
+    ({"soccer", "fifa", "world cup", "premier league"}, ["soccer stadium", "soccer match", "stadium crowd"]),
+    ({"olympics", "athlete", "marathon", "ufc", "boxing", "tennis", "golf", "sports"}, ["sports stadium", "athlete training", "stadium crowd"]),
+    ({"ai", "artificial intelligence", "nvidia", "chip", "semiconductor", "datacenter", "data center", "openai", "google", "apple", "iphone", "microsoft", "software", "robot", "robotics", "quantum", "cybersecurity"}, ["data center", "server room", "microchip", "futuristic tech"]),
+    ({"fed", "federal reserve", "inflation", "debt", "credit", "bank", "banking", "stock market", "wall street", "economy", "recession", "tax", "tariff", "crypto", "bitcoin", "housing", "mortgage", "interest rate", "finance"}, ["wall street", "stock market", "city skyline", "finance business"]),
+    ({"white house", "congress", "senate", "president", "washington", "election", "supreme court", "government", "legislation", "pentagon"}, ["washington dc", "capitol building", "american flag", "city skyline"]),
+    ({"nasa", "artemis", "moon", "lunar", "rocket", "mars", "astronaut", "orbit", "satellite", "spacex", "telescope", "space station"}, ["rocket launch", "space station", "astronaut space", "moon surface"]),
+    ({"history", "historical", "cold war", "world war", "military", "navy", "army", "air force", "greenland", "declassified", "archive"}, ["historical archive", "military aircraft", "washington dc", "vintage film"]),
+    ({"gaming", "video game", "xbox", "playstation", "nintendo", "esports", "gta", "minecraft", "fortnite", "steam"}, ["video gaming", "esports gaming", "gaming setup", "neon computer"]),
+    ({"nuclear", "energy", "solar", "power grid", "oil", "climate", "hurricane", "blizzard", "tornado", "wildfire", "weather", "storm"}, ["power plant", "aerial landscape", "storm clouds", "city skyline"]),
+    ({"health", "medical", "hospital", "vaccine", "fda", "cancer", "brain", "longevity", "sleep", "nutrition", "science", "biology"}, ["science laboratory", "medical research", "microscope", "hospital"]),
 ]
 
 
 def _infer_video_concepts(topic: str, narration: str, visual_query: str) -> list[str]:
-    blob = f"{topic} {narration} {visual_query}".lower()
+    topic_low = (topic or "").lower()
     concepts = []
+    # 1. Whole-word match on TOPIC FIRST so stray narration words ("stadiums", "stars") never hijack the niche
     for triggers, vids in DOMAIN_VIDEO_CONCEPTS:
-        if any(t in blob for t in triggers):
+        if _has_word(topic_low, triggers):
             for v in vids:
                 if v not in concepts:
                     concepts.append(v)
-    # Also include clean 2-word visual_query if it doesn't look like a person's name
+    # 2. Only fall back to narration + visual_query if topic matched no domain
+    if not concepts:
+        scene_blob = f"{narration} {visual_query}".lower()
+        for triggers, vids in DOMAIN_VIDEO_CONCEPTS:
+            if _has_word(scene_blob, triggers):
+                for v in vids:
+                    if v not in concepts:
+                        concepts.append(v)
+    # 3. Also include clean non-generic visual_query if present
     vq_clean = " ".join(w for w in _extract_keywords(visual_query, limit=3) if w not in GENERIC_MATCH_WORDS)
     if vq_clean and vq_clean not in concepts:
         concepts.insert(0, vq_clean)
-    return concepts[:5] or ["city skyline", "technology", "news"]
+    return concepts[:5] or ["aerial city", "city skyline", "cinematic landscape"]
 
 
 def _build_scene_queries(visual_query: str, narration: str, topic: str) -> tuple[list[str], list[str]]:
-    """Anchors every sub-cut query to the main topic so stray guitar/motherboard photos never appear."""
-    anchor_words = _extract_keywords(topic, limit=2)
+    """Anchors every sub-cut query to non-generic topic words so stray/generic photos never appear."""
+    raw_anchor = _extract_keywords(topic, limit=4)
+    non_gen_anchor = [w for w in raw_anchor if w not in GENERIC_MATCH_WORDS]
+    anchor_words = (non_gen_anchor or raw_anchor)[:2]
     anchor_str = " ".join(anchor_words)
 
     queries = []
@@ -1283,6 +1366,7 @@ def _resolve_smart_cut(
     cache: dict,
     label: str,
     video_concepts: list[str] | None = None,
+    topic_hint: str = "",
 ) -> tuple[dict | None, str]:
     q0 = queries[0] if queries else "news"
 
@@ -1356,11 +1440,11 @@ def _resolve_smart_cut(
                 if meta:
                     return meta, "video"
             elif provider == "unsplash":
-                meta = fetch_unsplash_photo(q, raw_img, used_img_urls, cache, label)
+                meta = fetch_unsplash_photo(q, raw_img, used_img_urls, cache, label, topic_hint=topic_hint)
                 if meta:
                     return meta, "photo"
             elif provider == "wikimedia":
-                meta = fetch_wikimedia_or_wikipedia_photo(q, anchor_words, raw_img, used_img_urls, cache, label)
+                meta = fetch_wikimedia_or_wikipedia_photo(q, anchor_words, raw_img, used_img_urls, cache, label, topic_hint=topic_hint)
                 if meta:
                     return meta, "photo"
             elif provider == "cf_ai" and q == q0:
@@ -1374,7 +1458,7 @@ def _resolve_smart_cut(
         meta = fetch_coverr_video(bq, raw_vid, used_vid_ids, cache, label, topic_words=bq_words)
         if meta:
             return meta, "video"
-        meta = fetch_unsplash_photo(bq, raw_img, used_img_urls, cache, label)
+        meta = fetch_unsplash_photo(bq, raw_img, used_img_urls, cache, label, topic_hint=topic_hint)
         if meta:
             return meta, "photo"
     return None, ""
@@ -1651,6 +1735,7 @@ def render_video(
                 meta, kind = _resolve_smart_cut(
                     vtype, rotated, anchor_words, raw_img, raw_vid, used_vid_ids, used_img_urls, cache, label,
                     video_concepts=rot_vc,
+                    topic_hint=topic,
                 )
 
                 if meta and kind == "video" and raw_vid.exists():
