@@ -1,5 +1,216 @@
 [
   {
+    "id": 1797976664110,
+    "title": "TokenCut: The 90% AI Cost Crash",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 22 21:57 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Redis just cut LLM costs by 90%.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Brecht Corbeel)",
+      "Unsplash (Christopher Stites)",
+      "Unsplash (Kevin Ache)",
+      "Unsplash (Matthieu Beaumont)",
+      "Unsplash (Paul Hanaoka)",
+      "Unsplash (Rubaitul Azad)",
+      "Unsplash (Squids Z)",
+      "Unsplash (Taylor Vick)",
+      "Unsplash (Tyler)",
+      "Unsplash (Zach M)",
+      "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+      "Wikimedia Commons Video"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:What%27s_Inside_This_Decommissioned_Data_Center-.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Kevin Ache)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stack dollar bills",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nOUrj9NBYa"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stack dollar bills",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/x72d8Prmz2"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/H7LX3oH25N"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "abstract bypass path through maze",
+        "provider": "Unsplash (Zach M)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/complex-network-of-dark-paths-Nsol9myNm7Y"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "abstract bypass path",
+        "provider": "Unsplash (Squids Z)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/curved-brown-path-in-green-field-PSf6SV88IsA"
+      },
+      {
+        "type": "Video Clip",
+        "query": "amd logo",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:How_NASA_Uses_Light_to_Detect_Waste_From_Mines_(SVS15042_AMD_Social).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tokencut reduce amd",
+        "provider": "Unsplash (Rubaitul Azad)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-white-dice-with-the-word-amd-on-it-N0QoGN75bkQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tokencut reduce amd",
+        "provider": "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-new-amd-ryzen-processor-sits-on-a-desk-2bJfnIwQvpk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room with blinking lights",
+        "provider": "Unsplash (Tyler)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-rack-of-electronic-equipment-in-a-dark-room-OnI_TNcIv9U"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room with blinking lights",
+        "provider": "Unsplash (Tyler)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-close-up-of-a-server-in-a-server-room-vSprjjDbu60"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Paul Hanaoka)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-long-hallway-with-glass-doors-leading-to-another-room-s0XabTAKvak"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Matthieu Beaumont)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-very-large-array-of-electronic-equipment-in-a-room-iYnpYeyu57k"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Nvidia logo and AMD logo side by side",
+        "provider": "Unsplash (Brecht Corbeel)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/the-inside-of-a-computer-with-a-fan-yPyoCmvlInY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Taylor Vick)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/crGmQ4mJyY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/71TgHjtXAc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sunrise skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/SBVcvxwlNM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sunrise city",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/7Ues6gG1lf"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tokencut reduce are you",
+        "provider": "Unsplash (Christopher Stites)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-sticker-on-a-pole-that-says-you-are-enough-as-you-are-tGzCc8ECxTk"
+      }
+    ]
+  },
+  {
     "id": 1797971295535,
     "title": "Brian Wright's Massive Coaching Return",
     "channel": "History, Unpacked",

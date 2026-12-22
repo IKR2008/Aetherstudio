@@ -1,5 +1,33 @@
 [
   {
+    "title": "TokenCut: The 90% AI Cost Crash",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Brecht Corbeel)",
+      "Unsplash (Christopher Stites)",
+      "Unsplash (Kevin Ache)",
+      "Unsplash (Matthieu Beaumont)",
+      "Unsplash (Paul Hanaoka)",
+      "Unsplash (Rubaitul Azad)",
+      "Unsplash (Squids Z)",
+      "Unsplash (Taylor Vick)",
+      "Unsplash (Tyler)",
+      "Unsplash (Zach M)",
+      "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+      "Wikimedia Commons Video"
+    ],
+    "passed": true,
+    "score": 96,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-22T21:57:44.109670+00:00"
+  },
+  {
     "title": "Brian Wright's Massive Coaching Return",
     "channel": "History, Unpacked",
     "format": "Shorts",
