@@ -1,5 +1,193 @@
 [
   {
+    "id": 1797968887275,
+    "title": "Trump\u2019s New White House Megaphone",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 22 19:48 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "In 2026, the White House communications megaphone shifted instantly.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Michael D Beckwith)",
+      "Wikimedia Commons Video"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_onyx",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "exterior",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Elei%C3%A7%C3%B5es_no_exterior_-_Hist%C3%B3rico.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "washington dc",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/u3FCCXV9gS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gov._Tomblin_announces_Capitol_Building_Minecraft_Design-Build_Contest_winners.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "donald trump press",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Donald_Trump_and_Elon_Musk_hold_a_press_conference,_May_30th_2025.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "donald trump press",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Donald_Trump_suggests_measures_to_treat_COVID-19_during_Coronavirus_Task_Force_press_briefing.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "corporate office desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/LzeclFTWXc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "power plant",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/mvnM0e43XZ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/R9JZ4fXbrd"
+      },
+      {
+        "type": "Video Clip",
+        "query": "storm clouds",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/xkxvtEEUGS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "breaking news",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/utgWin19Gk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "breaking news",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/EBdeWPz6n4"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "courtroom gavel wooden desk",
+        "provider": "Unsplash (Michael D Beckwith)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/empty-ornate-courtroom-interior-with-wooden-paneling-and-green-seats-xf5Qn2-GaJQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "courtroom gavel wooden desk",
+        "provider": "Unsplash (Michael D Beckwith)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/empty-courtroom-featuring-rich-wooden-paneling-and-a-decorative-ceiling-rLIZ_8LUKtY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital tablet displaying",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/zWEm4yGUus"
+      },
+      {
+        "type": "Video Clip",
+        "query": "digital tablet",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/muBycyJdbB"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Trump_Gaggles_with_Press_upon_Arrival_at_the_Capitol_Building,_Jun._24,_2026.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/hV3xjiORHB"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      }
+    ]
+  },
+  {
     "id": 1797929838138,
     "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
     "channel": "Tech Briefing",

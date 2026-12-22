@@ -1,5 +1,24 @@
 [
   {
+    "title": "Trump\u2019s New White House Megaphone",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Michael D Beckwith)",
+      "Wikimedia Commons Video"
+    ],
+    "passed": true,
+    "score": 96,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-22T19:48:07.275496+00:00"
+  },
+  {
     "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
     "channel": "Tech Briefing",
     "format": "Shorts",
