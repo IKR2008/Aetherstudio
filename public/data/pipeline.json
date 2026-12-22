@@ -1,5 +1,176 @@
 [
   {
+    "id": 1797969420842,
+    "title": "The Rare Christmas Eve Supermoon Timeline",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 22 19:57 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "A rare celestial event is set for Christmas Eve.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Brittany Anger)",
+      "Unsplash (Elias Maurer)",
+      "Unsplash (NASA)",
+      "Unsplash (\u5f20 \u5634)"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "bright full moon",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/JPL-20260430-WHATSUf-0001-Whats_Up_May_2026"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20230507-MH-RLS01-TROPICS_Rocket_Launch-Rocket_Lab-WON_3330130"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Olympics on the International Space Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lunar surface detailed close up NASA",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/cratered-lunar-surface-against-a-dark-sky-p2_PGZ5oLxM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TMQFSOrAxW"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sky full",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9KbJO2s4HD"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/KSC-20240525-MH-RKL01-0001-Rocket_Lab_PREFIRE_1_Launch_1080p-M6988"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "meteor shower streaks across night sky space",
+        "provider": "Unsplash (\u5f20 \u5634)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/meteor-shower-streaks-across-a-starry-night-sky-qZ0o6r2zUSY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "astronaut space",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/What Do Astronauts Eat In Space"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "bright supermoon glowing in dark space",
+        "provider": "Unsplash (Elias Maurer)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/full-moon-glowing-in-the-dark-night-sky-de7wFi9XPtc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "earth moon orbital",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GSFC_20190207_LRO_m13144_Impacts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Earth and Moon orbital view NASA",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA19949"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/3fsVFtlGdY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "astronaut space",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/tN7DBjiJ6U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Looking to Power Surface Exploration on the Moon on This Week @NASA \u2013 June 24, 2022"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "glowing supermoon crisp detail NASA image",
+        "provider": "Unsplash (Brittany Anger)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/full-moon-glowing-brightly-in-the-dark-night-sky-6uNsmYIIjvc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Sts-135SolidRocketBoosterCameraVideoOfAtlantisLaunch"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/1Mdc4B0ufg"
+      }
+    ]
+  },
+  {
     "id": 1797968887275,
     "title": "Trump\u2019s New White House Megaphone",
     "channel": "History, Unpacked",
