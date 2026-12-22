@@ -1,5 +1,194 @@
 [
   {
+    "id": 1797971295535,
+    "title": "Brian Wright's Massive Coaching Return",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 22 20:28 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Montana State just brought back Brian Wright \u2014 and the timing changes everything.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Gene Gallin)",
+      "Unsplash (James Hoey)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:af_heart",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rWmHif6Qz2"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Se5T773RSc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/2MUSmBsRiV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Armk_navy_football_game_Yankee.wbem.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stadium crowd",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:American_GIs_at_Nuremberg_stadium.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "brian wright wright",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Ian_Wright"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jo_Rae_Perkins_March_2020_football_game.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Princeton_and_Yale_football_game_(1903).webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PnZRdKCd7U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stadium crowd",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%22I%27m_Either_Going_to_Kill_a_Cop%22_%E2%80%94_Fan_Tased_at_Florida_vs_Georgia_Game.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "montana mountains landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/A22SRO662u"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/zwoFRZ3A27"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4bEI4EOKB4"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IlwuyiyJ4N"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football scoreboard celebration",
+        "provider": "Unsplash (Gene Gallin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-football-player-standing-on-a-field-with-his-arms-in-the-air-zZgq0_SqPtU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "brian wright now",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Jeffrey_Wright"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Na8ilw13mf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dVjiJPBeIN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pG8kTJoe1S"
+      },
+      {
+        "type": "Video Clip",
+        "query": "college football trophy",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2025-0120_Ohio_State_CFP_Championship_Celebration.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football trophy celebration",
+        "provider": "Unsplash (James Hoey)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/american-football-game-played-in-a-stadium-with-spectators-J14yTYO77A8"
+      }
+    ]
+  },
+  {
     "id": 1797929838138,
     "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
     "channel": "Tech Briefing",

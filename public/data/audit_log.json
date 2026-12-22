@@ -1,5 +1,25 @@
 [
   {
+    "title": "Brian Wright's Massive Coaching Return",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Gene Gallin)",
+      "Unsplash (James Hoey)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-22T20:28:15.534737+00:00"
+  },
+  {
     "title": "Apple's iPhone Zero-Day Patch Isn't the Real Bottleneck",
     "channel": "Tech Briefing",
     "format": "Shorts",
