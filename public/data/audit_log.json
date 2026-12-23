@@ -1,5 +1,31 @@
 [
   {
+    "title": "Olympiacos vs AEK: The 102nd Season Clash",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Adrian Swancar)",
+      "Unsplash (Alex Simpson)",
+      "Unsplash (Behnam Norouzi)",
+      "Unsplash (Hadi Yazdi Aznaveh)",
+      "Unsplash (Howard Bouchevereau)",
+      "Unsplash (Luis Andrés Villalón Vega)",
+      "Unsplash (Planet Volumes)",
+      "Unsplash (Ray Shrewsberry)",
+      "Unsplash (T)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 95,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T17:25:48.190642+00:00"
+  },
+  {
     "title": "How Greg Gutfeld's Childhood Economics Compare to Modern Wealth Realities",
     "channel": "History, Unpacked",
     "format": "Long-Form",

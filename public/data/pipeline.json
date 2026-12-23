@@ -1,5 +1,185 @@
 [
   {
+    "id": 1798046748192,
+    "title": "Olympiacos vs AEK: The 102nd Season Clash",
+    "topic": "olympiacos vs aek",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 17:25 UTC",
+    "score": 95,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "One Greek club just entered its 102nd season.",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Adrian Swancar)",
+      "Unsplash (Alex Simpson)",
+      "Unsplash (Behnam Norouzi)",
+      "Unsplash (Hadi Yazdi Aznaveh)",
+      "Unsplash (Howard Bouchevereau)",
+      "Unsplash (Luis Andrés Villalón Vega)",
+      "Unsplash (Planet Volumes)",
+      "Unsplash (Ray Shrewsberry)",
+      "Unsplash (T)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:af_heart",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "crowd cheering stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Se5T773RSc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "crowd cheering",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/V9QvvMj7id"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "olympiacos aek olympiacos",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Olympiacos%E2%80%93PAOK_rivalry"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "olympiacos logo",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Evangelos_Marinakis"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "olympiacos aek they",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Agia_Sophia_Stadium"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "olympiacos aek they face",
+        "provider": "Unsplash (Adrian Swancar)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/mans-face-4i4YyWAZbDY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "number 68 on scoreboard",
+        "provider": "Unsplash (Ray Shrewsberry)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-scoreboard-with-some-words-on-it-y0zv5j5TWsM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "number 68 on scoreboard",
+        "provider": "Unsplash (T)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/waltham-st-lawrence-cc-cricket-scoreboard-showing-scores-yuMA2TU_IGM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PnZRdKCd7U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football player",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Na8ilw13mf"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "calendar showing December 2026",
+        "provider": "Unsplash (Planet Volumes)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/december-2026-calendar-with-large-3d-text-LPb4zdKv7SU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "calendar showing december",
+        "provider": "Unsplash (Behnam Norouzi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-desk-calendar-with-the-word-dec-on-it-_1ok63FFlM4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "olympiacos aek UEFA Champions League trophy",
+        "provider": "Unsplash (Hadi Yazdi Aznaveh)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/blue-and-silver-champions-league-trophy-EHl9gCbKbLE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "UEFA Champions League trophy",
+        "provider": "Unsplash (Luis Andrés Villalón Vega)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-close-up-of-a-trophy-TFqObu-C4UE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "football stadium floodlights night",
+        "provider": "Unsplash (Howard Bouchevereau)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-soccer-stadium-filled-with-lots-of-people-yKHZ65nuEtE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "football stadium floodlights night",
+        "provider": "Unsplash (Alex Simpson)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-soccer-match-in-a-stadium-at-night-DOicNPBVSHs"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/zwoFRZ3A27"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4bEI4EOKB4"
+      }
+    ]
+  },
+  {
     "id": 1798044469888,
     "title": "How Greg Gutfeld's Childhood Economics Compare to Modern Wealth Realities",
     "topic": "greg gutfeld",
