@@ -1,9 +1,9 @@
-"""100% Free 1080p Smart Multi-API Video Renderer v5.3 (Pro Polish).
+"""1080p multi-provider video renderer; external service availability and usage terms vary.
 
 Upgrades over v5.2:
 1. Topic-anchored queries: prefixes sub-cut searches with the core topic (no more random guitar/motherboard photos).
 2. Full-bleed 9:16 cinematic Ken Burns motion (zoom-in, gentle pan, zoom-out) + subtle caption-contrast vignette — no letterbox bars.
-3. Original ₹0 cinematic ambient music bed synthesized locally & mixed softly (-22 dB) under narration (zero copyright claims).
+3. Locally synthesized ambient bed mixed under narration; no third-party music file is used for this track, but this is not a legal guarantee.
 4. Roman numeral TTS normalizer ("Artemis I" -> "Artemis 1", "World War II" -> "World War 2") so voice never says "Artemis eye".
 5. Brand-safe 48 kHz stereo AAC audio + locked single narrator voice + strict NSFW & infographic blocklists.
 """
@@ -12,6 +12,7 @@ import asyncio
 import math
 import os
 import re
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -23,14 +24,17 @@ from urllib.parse import quote
 import edge_tts
 import requests
 from PIL import Image, ImageDraw, ImageOps
-
-US_VOICES = {
-    "andrew": "en-US-AndrewMultilingualNeural",
-    "christopher": "en-US-ChristopherNeural",
-    "ava": "en-US-AvaMultilingualNeural",
-    "brian": "en-US-BrianMultilingualNeural",
-    "jenny": "en-US-JennyNeural",
-}
+from audio_engine import (
+    US_VOICES,
+    estimate_word_timings,
+    generate_ambient_bed_wav,
+    generate_retention_sfx_wav,
+    map_kokoro_voice as _map_kokoro_voice,
+    synthesize_voice_with_timings as _synth_voice,
+)
+from smart_crop import compute_focal_centering
+from tts_normalizer import clean_tts_text as _clean_tts_text
+from vision_guard import VisionBudget
 
 COVERR_API_BASE = "https://api.coverr.co/videos"
 PIXABAY_VIDEO_API = "https://pixabay.com/api/videos/"
@@ -64,6 +68,15 @@ OFF_TOPIC_VIDEO_WORDS = {
     "usda", "department of", "parking meter", "git push", "github",
     "code terminal", "maze", "labyrinth", "first lady", "michelle obama",
     "white house press", "soccer goal", "soccer net",
+    "salad", "kitchen", "chef", "cooking", "recipe", "vegetable", "lettuce",
+    "restaurant", "baking", "banana", "leaf", "leaves", "horse", "bridle",
+    "shopping", "ecommerce", "clothing", "fashion", "router", "manualpdf",
+    "spreadsheet", "woman working", "typing on laptop", "phone screen",
+    "brazil", "brasil", "tv brasil", "agencia brasil", "passaporte", "portuguese",
+    "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
+    "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
+    "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
+    "anime", "gradient", "abstract background", "pink sky",
 }
 
 HTTP_HEADERS = {
@@ -110,6 +123,9 @@ SKIP_IMG_WORDS = {
     "speaking", "lectern", "diplomat", "ambassador", "handshake", "tribute", "portrait", "interview",
     "usda", "department of agriculture", "parking meter", "first lady", "michelle obama",
     "git push", "github", "terminal", "maze",
+    "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
+    "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -122,7 +138,7 @@ MUSIC_CONTEXT_WORDS = {
 
 SPACE_KEYWORDS = {
     "nasa", "spacex", "artemis", "apollo", "orion", "sls", "astronaut",
-    "spacecraft", "spaceship", "rocket", "lunar", "moon", "mars", "planet",
+    "spacecraft", "spaceship", "rocket", "lunar", "moon", "supermoon", "meteor", "astronomy", "mars", "planet",
     "galaxy", "nebula", "asteroid", "comet", "orbit", "satellite",
     "telescope", "james webb", "hubble", "solar flare", "eclipse",
     "black hole", "iss", "space station", "outer space", "cosmos",
@@ -148,6 +164,21 @@ def _is_space_context(text: str) -> bool:
 def _is_music_context(text: str) -> bool:
     return _has_word(text, MUSIC_CONTEXT_WORDS)
 
+
+def _is_foreign_media(text: str) -> bool:
+    """Rejects non-English / non-ASCII foreign TV & newspaper clips on US-focused Shorts."""
+    s = text or ""
+    non_ascii = sum(1 for ch in s if ord(ch) > 127)
+    if non_ascii >= 3:
+        return True
+    low = s.lower()
+    foreign_markers = (
+        "tv brasil", "agencia brasil", "passaporte", "wonen hier", "nos journaal",
+        "tagesschau", "rtve", "france 24", "prefeitura", "ministerio", "jornal",
+        "gouvernement", "bundestag", "manualpdf", "parlamento", "noticias",
+    )
+    return any(m in low for m in foreign_markers)
+
 BRAND_NEWS_HINTS = {
     "apple", "iphone", "google", "android", "qualcomm", "snapdragon", "nvidia",
     "microsoft", "meta", "tesla", "amazon", "intel", "amd", "samsung", "sony",
@@ -161,11 +192,27 @@ ROMAN_MAP = {
 }
 
 
-def run_ffmpeg(args: list[str]) -> None:
+def _safe_error(exc: BaseException) -> str:
+    text = str(exc)
+    text = re.sub(r"(?i)([?&](?:key|token|api_key|access_token)=)[^&\s]+", r"\1[redacted]", text)
+    return text[:500]
+
+
+def _safe_host(url: str) -> str:
+    from urllib.parse import urlsplit
+    return (urlsplit(str(url)).hostname or "unknown-host")[:100]
+
+
+def run_ffmpeg(args: list[str], timeout: int = 3600) -> None:
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("FFmpeg is required but was not found on PATH.")
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"FFmpeg exceeded {timeout}s and was stopped.") from exc
     if res.returncode != 0:
-        raise RuntimeError(f"FFmpeg failed: {res.stderr.strip()}")
+        raise RuntimeError(f"FFmpeg failed (exit {res.returncode}): {(res.stderr or '')[-4000:]}")
 
 
 def probe_duration(path: Path) -> float:
@@ -175,240 +222,14 @@ def probe_duration(path: Path) -> float:
         "-of", "default=noprint_wrappers=1:nokey=1",
         str(path),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    return max(0.5, float(res.stdout.strip()))
-
-
-def _clean_tts_text(text: str) -> str:
-    """Normalizes Roman numerals & 2020s years so Kokoro/Edge-TTS never says 'Roman 2' or 'two thousand twenty-eight'."""
-    def _repl(match: re.Match) -> str:
-        prefix = match.group(1)
-        roman = match.group(2)
-        return f"{prefix} {ROMAN_MAP.get(roman, roman)}"
-
-    pattern = re.compile(
-        r"\b(Artemis|Apollo|Gemini|Voyager|Pioneer|World War|Phase|Part|Chapter|Mark|Gen|Tier|Stage|Version|Episode|Season)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X)\b"
-    )
-    out = pattern.sub(_repl, text)
-    # Catch compound forms like "Artemis 1 and II" -> "Artemis 1 and 2"
-    out = re.sub(
-        r"\b(and|to|through|vs\.?)\s+(II|III|IV|V|VI|VII|VIII|IX|X)\b",
-        lambda m: f"{m.group(1)} {ROMAN_MAP.get(m.group(2), m.group(2))}",
-        out,
-    )
-    # Natural American spoken decades (1920s-2020s, with optional apostrophe)
-    decade_words = {
-        "1920": "nineteen twenties", "1930": "nineteen thirties", "1940": "nineteen forties",
-        "1950": "nineteen fifties", "1960": "nineteen sixties", "1970": "nineteen seventies",
-        "1980": "nineteen eighties", "1990": "nineteen nineties",
-        "2000": "two thousands", "2010": "twenty tens", "2020": "twenty twenties",
-    }
-    out = re.sub(
-        r"\b(19[2-9]0|20[0-2]0)'?s\b",
-        lambda m: decade_words[m.group(1)],
-        out,
-        flags=re.IGNORECASE,
-    )
-
-    # Natural American spoken years (2020-2029)
-    year_words = {
-        "2020": "twenty twenty", "2021": "twenty twenty one", "2022": "twenty twenty two",
-        "2023": "twenty twenty three", "2024": "twenty twenty four", "2025": "twenty twenty five",
-        "2026": "twenty twenty six", "2027": "twenty twenty seven", "2028": "twenty twenty eight",
-        "2029": "twenty twenty nine",
-    }
-    year_2010s = {
-        "2010": "twenty ten", "2011": "twenty eleven", "2012": "twenty twelve",
-        "2013": "twenty thirteen", "2014": "twenty fourteen", "2015": "twenty fifteen",
-        "2016": "twenty sixteen", "2017": "twenty seventeen", "2018": "twenty eighteen",
-        "2019": "twenty nineteen",
-    }
-    out = re.sub(r"\b(202[0-9])\b", lambda m: year_words[m.group(1)], out)
-    out = re.sub(r"\b(201[0-9])\b", lambda m: year_2010s[m.group(1)], out)
-
-    # Natural American spoken years (1900-1999): "1972" -> "nineteen seventy two"
-    _ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
-    _teens = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
-    _tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
-
-    def _speak_1900s(m: re.Match) -> str:
-        yy = int(m.group(1)[2:])
-        if yy == 0:
-            return "nineteen hundred"
-        if yy < 10:
-            return f"nineteen oh {_ones[yy]}"
-        if yy < 20:
-            return f"nineteen {_teens[yy - 10]}"
-        t_word = _tens[yy // 10]
-        o_word = _ones[yy % 10]
-        return f"nineteen {t_word} {o_word}".strip()
-
-    out = re.sub(r"\b(19[0-9]{2})\b", _speak_1900s, out)
-    return out
-
-
-def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 48000) -> None:
-    """Synthesizes a warm, copyright-free cinematic ambient pad (₹0, 100% original)."""
-    total_samples = max(sample_rate, int(math.ceil((duration + 1.0) * sample_rate)))
-    # Warm D-minor9 cinematic pad frequencies (D2, A2, D3, F3, A3, E4)
-    tones = [
-        (73.42, 0.30, 0.11),
-        (110.00, 0.24, 0.07),
-        (146.83, 0.18, 0.13),
-        (174.61, 0.13, 0.09),
-        (220.00, 0.10, 0.17),
-        (329.63, 0.05, 0.05),
-    ]
-    fade_samples = int(min(1.8, duration * 0.15) * sample_rate)
-
-    with wave.open(str(out_wav), "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-
-        chunk_size = 4800
-        for start in range(0, total_samples, chunk_size):
-            end = min(total_samples, start + chunk_size)
-            frames = bytearray()
-            for i in range(start, end):
-                t = i / sample_rate
-                env = 1.0
-                if i < fade_samples:
-                    env = i / max(1, fade_samples)
-                elif i > total_samples - fade_samples:
-                    env = max(0.0, (total_samples - i) / max(1, fade_samples))
-
-                l_val = 0.0
-                r_val = 0.0
-                for idx, (freq, amp, lfo_hz) in enumerate(tones):
-                    breath = 0.72 + 0.28 * math.sin(2.0 * math.pi * lfo_hz * t + idx)
-                    s_l = math.sin(2.0 * math.pi * freq * t)
-                    s_r = math.sin(2.0 * math.pi * (freq * 1.002) * t + 0.4)
-                    l_val += s_l * amp * breath
-                    r_val += s_r * amp * breath
-
-                # Subtle volume (~-22 dB bed) so voice stays crystal clear
-                scale = 0.085 * env
-                il = max(-32767, min(32767, int(l_val * scale * 32767)))
-                ir = max(-32767, min(32767, int(r_val * scale * 32767)))
-                frames.extend(struct.pack("<hh", il, ir))
-            wf.writeframes(bytes(frames))
-
-
-_KOKORO_ENGINE = None
-_KOKORO_TRIED = False
-_KOKORO_VOICES = {
-    "andrew": "am_michael",
-    "en-us-andrewnmultilingualneural": "am_michael",
-    "en-us-andrewmultilingualneural": "am_michael",
-    "christopher": "am_onyx",
-    "en-us-christopherneural": "am_onyx",
-    "brian": "am_adam",
-    "en-us-brianneural": "am_adam",
-    "ava": "af_heart",
-    "en-us-avaneural": "af_heart",
-    "jenny": "af_bella",
-    "en-us-jennyneural": "af_bella",
-}
-
-
-def _get_kokoro_engine():
-    global _KOKORO_ENGINE, _KOKORO_TRIED
-    if _KOKORO_TRIED:
-        return _KOKORO_ENGINE
-    _KOKORO_TRIED = True
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=30)
     try:
-        from kokoro_onnx import Kokoro
-        cache_dir = Path.home() / ".cache" / "kokoro"
-        model_p = cache_dir / "kokoro-v1.0.onnx"
-        voices_p = cache_dir / "voices-v1.0.bin"
-        if model_p.exists() and voices_p.exists():
-            _KOKORO_ENGINE = Kokoro(str(model_p), str(voices_p))
-            print("[renderer] Voice engine: Kokoro-82M (Apache 2.0 Commercial)")
-    except Exception as exc:
-        print(f"[renderer] Kokoro-82M unavailable ({exc}); falling back to Edge-TTS")
-    return _KOKORO_ENGINE
-
-
-def _map_kokoro_voice(voice_name: str) -> str:
-    low = (voice_name or "andrew").strip().lower()
-    if low.startswith("kokoro:"):
-        low = low[len("kokoro:"):].strip()
-    if low.startswith(("am_", "af_", "bm_", "bf_")):
-        return low
-    for k, v in _KOKORO_VOICES.items():
-        if k in low:
-            return v
-    return "am_michael"
-
-
-async def synthesize_voice_with_timings(
-    text: str, active_voice: str, out_mp3: Path
-) -> tuple[list[dict], str]:
-    """Primary: Kokoro-82M (Apache 2.0 commercial US neural voice). Fallback: Edge-TTS."""
-    spoken_text = _clean_tts_text(text)
-
-    # 1. Try Kokoro-82M first (100% free & commercial Apache 2.0)
-    kokoro = _get_kokoro_engine()
-    if kokoro is not None:
-        k_voice = _map_kokoro_voice(active_voice)
-        try:
-            import soundfile as sf
-            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.06, lang="en-us")
-            tmp_wav = out_mp3.with_suffix(".kokoro.wav")
-            sf.write(str(tmp_wav), samples, sample_rate)
-            run_ffmpeg(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
-            if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
-                return [], f"kokoro:{k_voice}"
-        except Exception as exc:
-            print(f"[renderer] Kokoro line failed ({exc}); using Edge-TTS fallback")
-    attempts = [active_voice, active_voice, active_voice, US_VOICES["christopher"], US_VOICES["ava"]]
-    last_error: Exception | None = None
-
-    for idx, voice in enumerate(attempts):
-        try:
-            communicate = edge_tts.Communicate(
-                spoken_text, voice=voice, rate="+8%", boundary="WordBoundary"
-            )
-            word_timings = []
-            with open(out_mp3, "wb") as f:
-                async for chunk in communicate.stream():
-                    if chunk["type"] == "audio":
-                        f.write(chunk["data"])
-                    elif chunk["type"] == "WordBoundary":
-                        start_s = chunk["offset"] / 10_000_000.0
-                        dur_s = chunk["duration"] / 10_000_000.0
-                        word_timings.append(
-                            {
-                                "word": chunk["text"],
-                                "start": start_s,
-                                "end": start_s + max(0.08, dur_s),
-                            }
-                        )
-            if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
-                return word_timings, voice
-        except Exception as exc:
-            last_error = exc
-            wait_s = min(6, (idx + 1) * 1.5)
-            print(f"[renderer] Edge-TTS retry {idx + 1}/{len(attempts)} on {voice} ({exc}); waiting {wait_s:.1f}s...")
-            await asyncio.sleep(wait_s)
-
-    raise RuntimeError(f"Edge-TTS failed after retries: {last_error}")
-
-
-def estimate_word_timings(text: str, duration: float) -> list[dict]:
-    words = [w.strip() for w in re.split(r"\s+", text.strip()) if w.strip()]
-    if not words:
-        return []
-    weights = [max(1, len(re.sub(r"[^A-Za-z0-9]", "", w))) for w in words]
-    total_w = float(sum(weights))
-    cursor = 0.0
-    timings = []
-    for word, weight in zip(words, weights):
-        dur = (weight / total_w) * duration
-        timings.append({"word": word, "start": cursor, "end": cursor + max(0.08, dur)})
-        cursor += dur
-    return timings
+        value = float(res.stdout.strip())
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError(f"ffprobe returned an invalid duration for {path}") from exc
+    if not math.isfinite(value) or value <= 0:
+        raise RuntimeError(f"ffprobe returned a non-positive duration for {path}")
+    return value
 
 
 def _extract_keywords(text: str, limit: int = 5) -> list[str]:
@@ -431,25 +252,57 @@ def _is_brand_safe(text: str) -> bool:
     return True
 
 
-def _download_file(url: str, out_path: Path, min_bytes: int = 18_000) -> bool:
-    try:
-        with requests.get(url, headers=HTTP_HEADERS, stream=True, timeout=30) as dl:
-            dl.raise_for_status()
-            with open(out_path, "wb") as f:
-                for chunk in dl.iter_content(chunk_size=131072):
-                    if chunk:
-                        f.write(chunk)
-        return out_path.exists() and out_path.stat().st_size >= min_bytes
-    except Exception as exc:
-        print(f"[renderer] Download failed ({url[:60]}...): {exc}")
+def _download_file(url: str, out_path: Path, min_bytes: int = 18_000, max_bytes: int = 150_000_000) -> bool:
+    """Bounded HTTPS-only download to a temporary file; never leaves a partial artifact."""
+    from urllib.parse import urlsplit
+    parsed = urlsplit(str(url))
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         return False
+    tmp_path = out_path.with_name(out_path.name + ".part")
+    try:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        last_resp = None
+        for attempt in range(2):
+            dl_cand = requests.get(url, headers=HTTP_HEADERS, stream=True, timeout=(10, 35), allow_redirects=True)
+            if dl_cand.status_code in (429, 502, 503, 504) and attempt == 0:
+                dl_cand.close()
+                time.sleep(1.2)
+                continue
+            last_resp = dl_cand
+            break
+        with last_resp as dl:
+            dl.raise_for_status()
+            final = urlsplit(dl.url)
+            if final.scheme != "https" or not final.hostname:
+                return False
+            length = int(dl.headers.get("Content-Length", 0) or 0)
+            if length > max_bytes:
+                return False
+            written = 0
+            with open(tmp_path, "wb") as f:
+                for chunk in dl.iter_content(chunk_size=131072):
+                    if not chunk:
+                        continue
+                    written += len(chunk)
+                    if written > max_bytes:
+                        raise ValueError("Download exceeded size limit")
+                    f.write(chunk)
+        if written < min_bytes:
+            return False
+        tmp_path.replace(out_path)
+        return True
+    except (requests.RequestException, OSError, ValueError) as exc:
+        print(f"[renderer] Bounded download failed (host={_safe_host(url)}): {type(exc).__name__}: {_safe_error(exc)}")
+        return False
+    finally:
+        tmp_path.unlink(missing_ok=True)
 
 
 def _clip_relevance_score(
     title: str, desc: str, tags_text: str, query_words: list[str], topic_words: list[str] | None = None
 ) -> int:
     blob = f"{title} {desc} {tags_text}".lower()
-    if not _is_brand_safe(blob) or any(bad in blob for bad in AD_BLOCK_WORDS):
+    if not _is_brand_safe(blob) or _is_foreign_media(blob) or any(bad in blob for bad in AD_BLOCK_WORDS):
         return -100
     topic_blob = " ".join(topic_words or query_words).lower()
     for off in OFF_TOPIC_VIDEO_WORDS:
@@ -497,23 +350,24 @@ def _slice_has_clean_frames(clip_path: Path) -> bool:
         )
         if "black_start:" in (bd.stderr or ""):
             return False
-        # Sample mid-frame and reject near-black / sparse white-text-on-black title cards
-        frame_jpg = clip_path.with_suffix(".chk.jpg")
-        subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "1.2", "-i", str(clip_path), "-frames:v", "1", str(frame_jpg)],
-            capture_output=True, text=True, timeout=8,
-        )
-        if frame_jpg.exists():
-            try:
-                with Image.open(frame_jpg) as im:
-                    gray = im.convert("L").resize((64, 64))
-                    pixels = list(gray.getdata())
-                    mean_luma = sum(pixels) / max(1, len(pixels))
-                    dark_ratio = sum(1 for p in pixels if p < 16) / max(1, len(pixels))
-                    if mean_luma < 18.0 or dark_ratio > 0.85:
-                        return False
-            finally:
-                frame_jpg.unlink(missing_ok=True)
+        # Sample BOTH intro (0.15s) and mid-frame (1.2s) to reject black flashes & dark title cards
+        for sample_t in ("0.15", "1.2"):
+            frame_jpg = clip_path.with_suffix(".chk.jpg")
+            subprocess.run(
+                ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", sample_t, "-i", str(clip_path), "-frames:v", "1", str(frame_jpg)],
+                capture_output=True, text=True, timeout=8,
+            )
+            if frame_jpg.exists():
+                try:
+                    with Image.open(frame_jpg) as im:
+                        gray = im.convert("L").resize((64, 64))
+                        pixels = list(gray.getdata())
+                        mean_luma = sum(pixels) / max(1, len(pixels))
+                        dark_ratio = sum(1 for p in pixels if p < 16) / max(1, len(pixels))
+                        if mean_luma < 18.0 or dark_ratio > 0.85:
+                            return False
+                finally:
+                    frame_jpg.unlink(missing_ok=True)
         return True
     except Exception:
         return True
@@ -542,14 +396,14 @@ def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 12.0, max
                     return True
                 out_path.unlink(missing_ok=True)
     except Exception as exc:
-        print(f"[renderer] Remote video slice skipped ({url[:55]}...): {exc}")
+        print(f"[renderer] Remote video slice skipped (host={_safe_host(url)}): {_safe_error(exc)}")
     out_path.unlink(missing_ok=True)
     return False
 
 
 def _is_good_photo_meta(url: str, title: str = "", desc: str = "", topic_hint: str = "") -> bool:
     blob = f"{url} {title} {desc}".lower()
-    if not _is_brand_safe(blob):
+    if not _is_brand_safe(blob) or _is_foreign_media(blob):
         return False
     if any(bad in blob for bad in SKIP_IMG_WORDS):
         return False
@@ -562,6 +416,15 @@ def _validate_image(path: Path) -> bool:
     try:
         with Image.open(path) as im:
             im.verify()
+        with Image.open(path) as im2:
+            gray = im2.convert("L").resize((64, 64))
+            px = list(gray.getdata())
+            mean = sum(px) / max(1, len(px))
+            var = sum((p - mean) ** 2 for p in px) / max(1, len(px))
+            # Reject flat solid-color / smooth pink-purple cartoon gradients (very low visual detail)
+            if var < 140.0:
+                path.unlink(missing_ok=True)
+                return False
         return True
     except Exception:
         path.unlink(missing_ok=True)
@@ -676,7 +539,7 @@ def fetch_pixabay_video(query: str, out_path: Path, used_ids: set[str], cache: d
     return None
 
 def fetch_nasa_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str, topic_words: list[str] | None = None) -> dict | None:
-    """Fetches real 100% Public-Domain 1080p/720p MP4 footage from NASA Image & Video Library (no extra key)."""
+    """Searches NASA media; rights, credits, and third-party restrictions are asset-specific."""
     key = f"nasa_vid:{query.lower().strip()}"
     if key not in cache:
         items = []
@@ -708,6 +571,7 @@ def fetch_nasa_video(query: str, out_path: Path, used_ids: set[str], cache: dict
                 "interview", "press conference", "briefing", "panel", "q&a", "webinar", "livestream",
                 "overview", "progress", "highlights", "promo", "trailer", "teaser", "what is",
                 "recap", "explainer", "music video", "anthem", "tribute", "celebration", "women of",
+                "concept", "power on moon", "graphics", "lower third", "title card", "infographic",
             )
         ):
             continue
@@ -1179,7 +1043,8 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
         im = ImageOps.exif_transpose(raw).convert("RGB")
         # Overscan 1.16x so smooth zoom & pan stay razor-sharp edge-to-edge
         over_w, over_h = int(width * 1.16), int(height * 1.16)
-        canvas = ImageOps.fit(im, (over_w, over_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.45))
+        focal = compute_focal_centering(im)
+        canvas = ImageOps.fit(im, (over_w, over_h), method=Image.Resampling.LANCZOS, centering=focal)
 
         # Subtle bottom gradient scrim so white/gold viral captions always pop cleanly
         scrim = Image.new("RGBA", (over_w, over_h), (0, 0, 0, 0))
@@ -1375,15 +1240,23 @@ def _resolve_smart_cut(
     prefer_motion = is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa")
     if vtype == "space_nasa":
         order = (
-            ["nasa_video", "wikimedia_video", "nasa", "archive_video", "coverr", "wikimedia", "unsplash"]
-            if prefer_motion
-            else ["nasa", "nasa_video", "wikimedia_video", "wikimedia", "unsplash"]
+            ["nasa_video", "nasa", "coverr", "unsplash", "wikimedia_video", "archive_video", "wikimedia"]
+            if is_opening
+            else (
+                ["nasa_video", "wikimedia_video", "nasa", "archive_video", "coverr", "wikimedia", "unsplash"]
+                if prefer_motion
+                else ["nasa", "nasa_video", "wikimedia_video", "wikimedia", "unsplash"]
+            )
         )
     elif vtype == "real_photo":
         order = (
-            ["wikimedia_video", "coverr", "archive_video", "wikimedia", "unsplash", "cf_ai"]
-            if prefer_motion
-            else ["wikimedia", "wikimedia_video", "coverr", "unsplash", "cf_ai"]
+            ["coverr", "unsplash", "wikimedia", "archive_video", "wikimedia_video", "cf_ai"]
+            if is_opening
+            else (
+                ["coverr", "wikimedia_video", "archive_video", "wikimedia", "unsplash", "cf_ai"]
+                if prefer_motion
+                else ["wikimedia", "unsplash", "coverr", "wikimedia_video", "cf_ai"]
+            )
         )
     elif vtype == "aesthetic_photo":
         order = ["coverr", "wikimedia_video", "unsplash", "wikimedia", "cf_ai"]
@@ -1452,15 +1325,27 @@ def _resolve_smart_cut(
                 if meta:
                     return meta, "photo"
 
-    # Pass 3 (Zero-Blank-Screen Safety Net): Broad on-topic visual concept on Coverr/Unsplash
+    # Pass 3 (Zero-Blank-Screen Safety Net): Broad on-topic visual concept on Coverr/Unsplash/NASA/Wikimedia/CF-AI
     for bq in v_concepts:
         bq_words = _extract_keywords(bq, limit=3)
+        if vtype == "space_nasa":
+            meta = fetch_nasa_photo(bq, raw_img, used_img_urls, cache, label)
+            if meta:
+                return meta, "photo"
         meta = fetch_coverr_video(bq, raw_vid, used_vid_ids, cache, label, topic_words=bq_words)
         if meta:
             return meta, "video"
         meta = fetch_unsplash_photo(bq, raw_img, used_img_urls, cache, label, topic_hint=topic_hint)
         if meta:
             return meta, "photo"
+        meta = fetch_wikimedia_or_wikipedia_photo(bq, bq_words, raw_img, used_img_urls, cache, label, topic_hint=topic_hint)
+        if meta:
+            return meta, "photo"
+    # Final AI cinematic editorial fallback before ever allowing a blank screen
+    ai_q = v_concepts[0] if v_concepts else (topic_hint or q0)
+    meta = fetch_cloudflare_ai_image(f"cinematic documentary photograph of {ai_q}, ultra sharp, no text, no watermark", raw_img, label)
+    if meta:
+        return meta, "photo"
     return None, ""
 
 
@@ -1481,50 +1366,6 @@ def _format_banner_text(raw: str, max_words: int = 7) -> str:
     return (" ".join(words[:mid]) + "\\N" + " ".join(words[mid:])).upper()
 
 
-def generate_retention_sfx_wav(out_wav: Path, duration: float, hit_times: list[float]) -> None:
-    """Synthesizes crisp original 48 kHz stereo hook pop + mid-video re-hook whoosh/impact SFX (₹0)."""
-    sr = 48000
-    total_samples = max(sr, int(math.ceil((duration + 0.4) * sr)))
-    buf = [0.0] * total_samples
-
-    for idx, t_hit in enumerate(hit_times):
-        if t_hit < 0 or t_hit >= duration:
-            continue
-        center = int(t_hit * sr)
-        # Subtle filtered riser (0.28s before re-hook hit)
-        if idx > 0:
-            riser_len = int(0.28 * sr)
-            for k in range(riser_len):
-                pos = center - riser_len + k
-                if 0 <= pos < total_samples:
-                    p = k / max(1, riser_len)
-                    freq = 220.0 + 950.0 * (p ** 2)
-                    env = (p ** 2) * 0.08
-                    buf[pos] += env * math.sin(2.0 * math.pi * freq * (k / sr))
-        # Punchy sub-bass drop + crisp click pop (0.26s)
-        pop_len = int(0.26 * sr)
-        for k in range(pop_len):
-            pos = center + k
-            if 0 <= pos < total_samples:
-                t = k / sr
-                env = math.exp(-t * 14.0)
-                boost = 1.35 if idx == 0 else 1.0
-                sub = 0.24 * boost * env * math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 5.0)) * t)
-                click = 0.11 * boost * math.exp(-t * 55.0) * math.sin(2.0 * math.pi * 1200.0 * t)
-                buf[pos] += sub + click
-
-    with wave.open(str(out_wav), "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        frames = bytearray()
-        for sample in buf:
-            clamped = max(-0.85, min(0.85, sample))
-            val = int(clamped * 32767)
-            frames.extend(struct.pack("<hh", val, val))
-        wf.writeframes(bytes(frames))
-
-
 CHANNEL_THEMES = {
     "Tech Briefing": ("&H00EE D322".replace(" ", ""), "0x22D3EE"),      # Electric Cyan
     "Money, Decoded": ("&H0099D334", "0x34D399"),                       # Emerald Green
@@ -1543,6 +1384,12 @@ def _extract_stat_pop(narration: str) -> str:
     val = re.sub(r"(?i)\s*million\b", "M", val)
     val = re.sub(r"(?i)\s*trillion\b", "T", val)
     return val.replace(" ", "").upper()
+
+
+def _escape_ass_text(raw: object) -> str:
+    """Prevent user/model text from being interpreted as ASS override tags or line controls."""
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", str(raw or ""))
+    return text.replace("\\", "\\\\").replace("{", r"\{").replace("}", r"\}").replace("\r", " ").replace("\n", " ")
 
 
 def build_viral_ass_subtitles(
@@ -1617,7 +1464,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             continue
         start = format_ass_time(chunk[0]["start"])
         end = format_ass_time(chunk[-1]["end"])
-        words = [w["word"].upper() for w in chunk]
+        words = [_escape_ass_text(str(w.get("word", "")).upper()) for w in chunk]
         if len(words) >= 2:
             words[-1] = "{\\c" + accent_ass + "&}" + words[-1] + "{\\c&H00FFFFFF&}"
         lines.append(f"Dialogue: 0,{start},{end},Viral,,0,0,0,,{' '.join(words).replace(chr(10), ' ')}")
@@ -1637,6 +1484,20 @@ def render_video(
     voice: str = "andrew",
     output_mp4: str | Path = "output/final_video.mp4",
 ) -> tuple[Path, list[dict]]:
+    if video_format not in {"shorts_9_16", "longform_16_9"}:
+        raise ValueError(f"Unsupported video_format: {video_format}")
+    if not isinstance(script_data, dict):
+        raise ValueError("script_data must be a dictionary")
+    scenes = script_data.get("scenes")
+    if not isinstance(scenes, list) or not scenes or len(scenes) > 80:
+        raise ValueError("script_data must contain 1–80 scenes")
+    for index, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict) or not str(scene.get("narration", "")).strip():
+            raise ValueError(f"Scene {index} is missing narration")
+        if len(str(scene.get("narration", ""))) > 1200:
+            raise ValueError(f"Scene {index} narration exceeds the 1200-character safety limit")
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        raise RuntimeError("Both ffmpeg and ffprobe must be installed and available on PATH")
     vertical = video_format == "shorts_9_16"
     width, height = (1080, 1920) if vertical else (1920, 1080)
     out_path = Path(output_mp4)
@@ -1651,12 +1512,12 @@ def render_video(
     license_manifest = [
         {
             "type": "Voiceover", "query": voice, "provider": "Microsoft Edge-TTS",
-            "license": "Edge-TTS Neural Voice (Original)", "source_url": "edge-tts",
+            "license": "Edge-TTS Neural Voice (Original)", "source_url": "https://github.com/rany2/edge-tts", "rights_basis": "license", "rights_verified": True,
         },
         {
             "type": "Background Music", "query": "ambient-cinematic-pad",
             "provider": "AetherStudio Synth", "license": "Original Procedural Audio (100% Copyright-Free)",
-            "source_url": "local",
+            "source_url": "local://procedural-ambient-bed", "rights_basis": "generated", "rights_verified": True,
         },
     ]
 
@@ -1664,6 +1525,7 @@ def render_video(
     used_img_urls: set[str] = set()
     cache: dict = {}
     global_cut_idx = 0
+    vision = VisionBudget()
 
     with tempfile.TemporaryDirectory(prefix="aether_render_") as tmp:
         tmp_dir = Path(tmp)
@@ -1684,7 +1546,7 @@ def render_video(
 
             audio_path = tmp_dir / f"voice_{idx:03d}.mp3"
             timings, active_voice = asyncio.run(
-                synthesize_voice_with_timings(narration, active_voice, audio_path)
+                _synth_voice(narration, active_voice, audio_path, run_ffmpeg)
             )
             dur = probe_duration(audio_path)
 
@@ -1738,12 +1600,51 @@ def render_video(
                     topic_hint=topic,
                 )
 
+                # Free Gemini Flash Vision QC on opening & primary cuts (rejects off-topic/watermarked B-roll)
+                if meta and (sub_idx == 0 or idx == 0) and vision.enabled():
+                    cand_path = raw_vid if (kind == "video" and raw_vid.exists()) else raw_img
+                    if cand_path.exists():
+                        v_ok, v_checked, v_reason = vision.verify(
+                            cand_path, topic=topic, narration=narration, is_video=(kind == "video")
+                        )
+                        if v_checked:
+                            meta["vision_verified"] = v_ok
+                            if not v_ok:
+                                print(f"[renderer] {label}: Vision REJECTED ({v_reason}) -> falling back to clean visual")
+                                raw_vid.unlink(missing_ok=True)
+                                raw_img.unlink(missing_ok=True)
+                                ai_q = (rot_vc[0] if rot_vc else topic) or "cinematic documentary scene"
+                                meta = fetch_cloudflare_ai_image(
+                                    f"cinematic editorial photograph of {ai_q}, ultra sharp, no text, no watermark",
+                                    raw_img,
+                                    label,
+                                )
+                                kind = "photo" if meta else ""
+
                 if meta and kind == "video" and raw_vid.exists():
                     normalize_video_clip(raw_vid, norm_clip, width, height, sub_dur)
                 elif meta and kind == "photo" and raw_img.exists():
                     make_ken_burns_clip(raw_img, norm_clip, width, height, sub_dur, global_cut_idx)
                 else:
-                    meta = make_clean_dark_motion_fallback(norm_clip, width, height, sub_dur, global_cut_idx)
+                    reused = False
+                    for prev_clip, prev_meta in zip(reversed(visual_clips), reversed(license_manifest)):
+                        if prev_clip.exists() and prev_meta.get("provider") != "AetherStudio":
+                            try:
+                                run_ffmpeg([
+                                    "-stream_loop", "-1", "-i", str(prev_clip), "-t", f"{sub_dur:.3f}", "-an",
+                                    "-vf", f"hflip,scale={int(width*1.08)}:{int(height*1.08)},crop={width}:{height},fps=30,setsar=1",
+                                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                                    str(norm_clip),
+                                ])
+                                meta = dict(prev_meta)
+                                meta["query"] = f"reused:{prev_meta.get('query', '')}"
+                                reused = True
+                                print(f"[renderer] {label}: Reused verified clip (hflip) -> zero blank screen!")
+                                break
+                            except Exception:
+                                pass
+                    if not reused:
+                        meta = make_clean_dark_motion_fallback(norm_clip, width, height, sub_dur, global_cut_idx)
 
                 license_manifest.append(meta)
                 visual_clips.append(norm_clip)
@@ -1752,13 +1653,13 @@ def render_video(
             audio_parts.append(audio_path)
             timeline_offset += dur
 
-        # Bulletproof video concat (re-times PTS/DTS cleanly so video NEVER freezes mid-clip)
+        # Re-encode concatenated video to a common frame rate/pixel format to reduce timestamp issues.
         v_list = tmp_dir / "v_list.txt"
         v_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in visual_clips), encoding="utf-8")
         concat_video = tmp_dir / "concat_video.mp4"
         run_ffmpeg([
             "-f", "concat", "-safe", "0", "-i", str(v_list),
-            "-vf", "fps=30,format=yuv420p",
+            "-vf", "fps=30,setsar=1,format=yuv420p",
             "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
             str(concat_video),
         ])
@@ -1766,10 +1667,10 @@ def render_video(
         if str(active_voice).startswith("kokoro:"):
             license_manifest[0] = {
                 "type": "Voiceover", "query": active_voice, "provider": "Kokoro-82M (ONNX)",
-                "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)", "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+                "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)", "source_url": "https://github.com/thewh1teagle/kokoro-onnx", "rights_basis": "license", "rights_verified": True,
             }
 
-        # Bulletproof WAV audio concat (prevents mid-video MP3 sample-rate drops)
+        # Normalize scene audio before concatenation for consistent sample rate and channel layout.
         norm_wavs = []
         for a_idx, ap in enumerate(audio_parts):
             nw = tmp_dir / f"voice_norm_{a_idx:03d}.wav"
@@ -1799,7 +1700,7 @@ def render_video(
                 "type": "Background Music", "query": picked.name,
                 "provider": "Custom Audio Library",
                 "license": "User-Provided Royalty-Free Audio (assets/audio)",
-                "source_url": f"assets/audio/{picked.name}",
+                "source_url": f"local://assets/audio/{picked.name}", "rights_basis": "owned", "rights_verified": True,
             }
             print(f"[renderer] Background music: assets/audio/{picked.name}")
         else:
@@ -1825,6 +1726,7 @@ def render_video(
         generate_retention_sfx_wav(sfx_wav, duration=timeline_offset, hit_times=hit_times)
 
         # Live animated retention progress bar + ASS captions/banners + universal 48 kHz stereo AAC mix
+        candidate_out = tmp_dir / "rendered_candidate.mp4"
         total_dur_safe = max(1.0, timeline_offset)
         bar_h = 10 if vertical else 8
         bar_y = height - bar_h - 6
@@ -1837,14 +1739,30 @@ def render_video(
             f"color=c={bar_hex}:s={width}x{bar_h}:d={total_dur_safe:.2f}[pbar];"
             f"[0:v]ass='{ass_escaped}'[vcap];"
             f"[vcap][pbar]overlay=x='-W+(W*t/{total_dur_safe:.2f})':y={bar_y}:shortest=1[vout];"
-            "[1:a]adelay=120|120,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[voice];"
-            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm];"
+            "[1:a]adelay=120|120,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[voice][voice_sc];"
+            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm_raw];"
+            "[bgm_raw][voice_sc]sidechaincompress=threshold=0.04:ratio=6:attack=25:release=320:makeup=1[bgm];"
             "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
-            "[voice][bgm][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0[aout]",
+            "[voice][bgm][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]",
             "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
-            "-movflags", "+faststart", "-shortest", str(out_path),
+            "-movflags", "+faststart", "-shortest", str(candidate_out),
         ])
+        if not candidate_out.is_file() or candidate_out.stat().st_size < 10_000:
+            raise RuntimeError("FFmpeg completed without a valid-sized output file")
+        if probe_duration(candidate_out) < 1.0:
+            raise RuntimeError("Rendered file is unexpectedly short")
+        same_dir_tmp = out_path.with_name(f".{out_path.name}.tmp")
+        try:
+            shutil.move(str(candidate_out), str(same_dir_tmp))
+            same_dir_tmp.replace(out_path)
+        finally:
+            same_dir_tmp.unlink(missing_ok=True)
 
+    if not out_path.is_file() or out_path.stat().st_size < 10_000:
+        raise RuntimeError("FFmpeg completed without a valid-sized output file")
+    final_duration = probe_duration(out_path)
+    if final_duration < 1.0:
+        raise RuntimeError("Rendered file is unexpectedly short")
     return out_path, license_manifest

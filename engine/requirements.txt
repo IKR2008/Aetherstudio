@@ -1,3 +1,4 @@
+# AetherStudio Ultimate v8.2 — Full ₹0 Cloud & Local Dependencies
 google-genai>=1.0.0
 kokoro-onnx>=0.4.7
 soundfile>=0.12.1
@@ -8,3 +9,4 @@ feedparser>=6.0.11
 google-api-python-client>=2.120.0
 google-auth-oauthlib>=1.2.0
 google-auth-httplib2>=0.2.0
+python-dotenv>=1.0.1
