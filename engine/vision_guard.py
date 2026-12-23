@@ -18,9 +18,8 @@ from pathlib import Path
 from PIL import Image
 
 DEFAULT_VISION_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-3.8-flash",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
 ]
 
 
@@ -93,15 +92,16 @@ class VisionBudget:
         elif env_cap.isdigit():
             self.max_checks = int(env_cap)
         else:
-            self.max_checks = 6
+            self.max_checks = 10
         self.used = 0
         self.passed_count = 0
         self.rejected_count = 0
+        self.consecutive_errors = 0
 
     def enabled(self) -> bool:
         if os.environ.get("AETHER_DISABLE_VISION", "").strip().lower() in {"1", "true", "yes"}:
             return False
-        return bool(os.environ.get("GEMINI_API_KEY", "").strip()) and self.used < self.max_checks
+        return bool(os.environ.get("GEMINI_API_KEY", "").strip()) and self.used < self.max_checks and self.consecutive_errors < 2
 
     def verify(self, media_path: Path, topic: str, narration: str, is_video: bool = False) -> tuple[bool, bool, str]:
         """Returns (accepted, was_checked, reason). Fails open on API/network errors."""
@@ -121,8 +121,9 @@ class VisionBudget:
             f"Scene Narration: {narration[:180]}\n"
             "Inspect this image and reply with ONLY compact JSON: "
             '{"match": true/false, "clean": true/false, "reason": "short 5-word note"}.\n'
-            "Set match=false if the image is clearly unrelated to the topic/scene (e.g. random food, pets, "
-            "unrelated people, random laptop/shopping stock). "
+            "Set match=false if the image is clearly unrelated to the topic/scene: e.g. wrong sport (soccer or tennis on a "
+            "basketball story), politicians/presidents on sports news, rock concerts, old black-and-white historical photos "
+            "on 2025/2026 breaking news, random wind chimes/market stalls, cocktail parties, food, pets, or storefront signs. "
             "Set clean=false if it has ugly watermarks, foreign-language TV chyrons/newspapers, "
             "heavy text overlays, or is mostly blank/blurry."
         )
@@ -131,7 +132,7 @@ class VisionBudget:
             from google import genai
             from google.genai import types
 
-            client = genai.Client(api_key=api_key, http_options={"timeout": 10_000})
+            client = genai.Client(api_key=api_key, http_options={"timeout": 5_000})
             part = types.Part.from_bytes(data=thumb, mime_type="image/jpeg")
             for model_id in _vision_models():
                 try:
@@ -141,6 +142,7 @@ class VisionBudget:
                         config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=90),
                     )
                     ok, reason = _parse_verdict(getattr(resp, "text", "") or "")
+                    self.consecutive_errors = 0
                     if ok:
                         self.passed_count += 1
                     else:
@@ -152,4 +154,6 @@ class VisionBudget:
                     continue
         except Exception:
             pass
+        self.consecutive_errors += 1
+        print(f"[vision_guard] Vision API unavailable/skipped (errors={self.consecutive_errors}); failing open.")
         return True, False, "vision-fallback-open"

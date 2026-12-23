@@ -76,7 +76,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
-    "anime", "gradient", "abstract background", "pink sky",
+    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +125,7 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -351,7 +351,7 @@ def _slice_has_clean_frames(clip_path: Path) -> bool:
         if "black_start:" in (bd.stderr or ""):
             return False
         # Sample BOTH intro (0.15s) and mid-frame (1.2s) to reject black flashes & dark title cards
-        for sample_t in ("0.15", "1.2"):
+        for sample_t in ("0.15", "1.2", "3.5"):
             frame_jpg = clip_path.with_suffix(".chk.jpg")
             subprocess.run(
                 ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", sample_t, "-i", str(clip_path), "-frames:v", "1", str(frame_jpg)],
@@ -376,10 +376,7 @@ def _slice_has_clean_frames(clip_path: Path) -> bool:
 def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 12.0, max_dur: float = 7.5) -> bool:
     """Fast HTTP-range video grab with automatic deeper seek to skip intro title cards & black frames."""
     try:
-        seek_candidates = [seek_s]
-        if seek_s >= 6.0:
-            seek_candidates.append(seek_s + 14.0)
-        seek_candidates.append(2.0)
+        seek_candidates = [min(seek_s, 6.0)]
 
         for st in seek_candidates:
             cmd = [
@@ -387,10 +384,10 @@ def _grab_remote_video_slice(url: str, out_path: Path, seek_s: float = 12.0, max
                 "-user_agent", HTTP_HEADERS["User-Agent"],
                 "-ss", f"{st:.1f}", "-i", url,
                 "-t", f"{max_dur:.1f}", "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22", "-pix_fmt", "yuv420p",
                 str(out_path),
             ]
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=28)
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=12)
             if res.returncode == 0 and out_path.exists() and out_path.stat().st_size >= 35_000:
                 if _slice_has_clean_frames(out_path):
                     return True
@@ -1042,7 +1039,7 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     with Image.open(img_path) as raw:
         im = ImageOps.exif_transpose(raw).convert("RGB")
         # Overscan 1.16x so smooth zoom & pan stay razor-sharp edge-to-edge
-        over_w, over_h = int(width * 1.16), int(height * 1.16)
+        over_w, over_h = int(width * 1.08), int(height * 1.08)
         focal = compute_focal_centering(im)
         canvas = ImageOps.fit(im, (over_w, over_h), method=Image.Resampling.LANCZOS, centering=focal)
 
@@ -1090,7 +1087,7 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     )
     run_ffmpeg([
         "-loop", "1", "-i", str(prepared_png), "-t", f"{duration:.3f}", "-vf", vf, "-an",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
 
 
@@ -1102,7 +1099,7 @@ def normalize_video_clip(raw_clip: Path, out_path: Path, width: int, height: int
     )
     run_ffmpeg([
         "-stream_loop", "-1", "-i", str(raw_clip), "-t", f"{duration:.3f}", "-vf", vf, "-an",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
 
 
@@ -1119,7 +1116,7 @@ def make_clean_dark_motion_fallback(out_path: Path, width: int, height: int, dur
     run_ffmpeg([
         "-loop", "1", "-i", str(png_path), "-t", f"{duration:.3f}",
         "-vf", f"scale={width}:{height},fps=30,format=yuv420p",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-r", "30", "-video_track_timescale", "30000", "-pix_fmt", "yuv420p", str(out_path),
     ])
     return {
         "type": "Visual Background", "query": "dark-motion-fallback",
@@ -1151,7 +1148,7 @@ DOMAIN_VIDEO_CONCEPTS = [
     ({"music", "singer", "songwriter", "concert", "album", "grammy", "band", "guitar", "vinyl", "billboard", "spotify", "hip hop", "rap", "rock", "pop"}, ["live concert", "music stage", "recording studio", "crowd concert", "acoustic guitar"]),
     ({"movie", "film", "hollywood", "netflix", "cinema", "oscar", "actor", "actress", "box office", "tv show"}, ["movie theater", "cinema film", "hollywood", "red carpet"]),
     ({"football", "quarterback", "nfl", "ncaa", "wolverines", "touchdown", "transfer portal", "heisman", "super bowl"}, ["american football", "football stadium", "football game", "stadium crowd"]),
-    ({"basketball", "nba", "wnba", "dunk", "march madness"}, ["basketball game", "basketball court", "arena crowd"]),
+    ({"basketball", "nba", "wnba", "dunk", "march madness", "villanova", "buckeyes", "big east", "wildcats", "ncaa basketball", "college basketball", "hoops", "recruit"}, ["basketball game", "basketball court", "basketball hoop", "basketball arena"]),
     ({"baseball", "mlb", "world series", "home run"}, ["baseball stadium", "baseball game", "stadium crowd"]),
     ({"soccer", "fifa", "world cup", "premier league"}, ["soccer stadium", "soccer match", "stadium crowd"]),
     ({"olympics", "athlete", "marathon", "ufc", "boxing", "tennis", "golf", "sports"}, ["sports stadium", "athlete training", "stadium crowd"]),
@@ -1286,7 +1283,7 @@ def _resolve_smart_cut(
                     return meta, "video"
 
     # Pass 2: Topic-specific queries (real people, entities, specific places, NASA photos)
-    for q in queries:
+    for q in queries[:2]:
         for provider in order:
             if provider == "nasa_video":
                 meta = fetch_nasa_video(q, raw_vid, used_vid_ids, cache, label, topic_words=anchor_words)
@@ -1525,7 +1522,8 @@ def render_video(
     used_img_urls: set[str] = set()
     cache: dict = {}
     global_cut_idx = 0
-    vision = VisionBudget()
+    reuse_counts: dict[str, int] = {}
+    vision = VisionBudget(max_checks=10 if vertical else 18)
 
     with tempfile.TemporaryDirectory(prefix="aether_render_") as tmp:
         tmp_dir = Path(tmp)
@@ -1534,6 +1532,7 @@ def render_video(
         rehook_time: float | None = None
         rehook_banner_text = str(script_data.get("rehook_banner") or "THE REAL TWIST").strip()
         stat_pops: list[tuple[float, str]] = []
+        scene_hit_times: list[float] = []
         seen_stats: set[str] = set()
         channel_name = str(script_data.get("channel") or "").strip()
         accent_ass, bar_hex = CHANNEL_THEMES.get(channel_name, ("&H0038D9FF", "0xFBBF24"))
@@ -1583,7 +1582,7 @@ def render_video(
                 queries = [f"{q} dramatic action" if "dramatic" not in q.lower() else q for q in queries[:2]] + queries
                 cut_durs = _split_scene_durations(dur, max_cut=2.2)
             else:
-                cut_durs = _split_scene_durations(dur, max_cut=3.2 if vertical else 5.5)
+                cut_durs = _split_scene_durations(dur, max_cut=2.5 if vertical else 4.5)
 
             for sub_idx, sub_dur in enumerate(cut_durs):
                 label = f"Scene {idx + 1}.{sub_idx + 1} [{vtype}]"
@@ -1601,7 +1600,7 @@ def render_video(
                 )
 
                 # Free Gemini Flash Vision QC on opening & primary cuts (rejects off-topic/watermarked B-roll)
-                if meta and (sub_idx == 0 or idx == 0) and vision.enabled():
+                if meta and vision.enabled():
                     cand_path = raw_vid if (kind == "video" and raw_vid.exists()) else raw_img
                     if cand_path.exists():
                         v_ok, v_checked, v_reason = vision.verify(
@@ -1627,8 +1626,11 @@ def render_video(
                     make_ken_burns_clip(raw_img, norm_clip, width, height, sub_dur, global_cut_idx)
                 else:
                     reused = False
-                    for prev_clip, prev_meta in zip(reversed(visual_clips), reversed(license_manifest)):
-                        if prev_clip.exists() and prev_meta.get("provider") != "AetherStudio":
+                    # Track clip reuse counts so no single clip (e.g. couch couple) dominates the video
+                    for prev_clip, prev_meta in zip(reversed(visual_clips), reversed(license_manifest[2:])):
+                        p_key = str(prev_clip)
+                        if prev_clip.exists() and prev_meta.get("provider") != "AetherStudio" and reuse_counts.get(p_key, 0) < 2:
+                            reuse_counts[p_key] = reuse_counts.get(p_key, 0) + 1
                             try:
                                 run_ffmpeg([
                                     "-stream_loop", "-1", "-i", str(prev_clip), "-t", f"{sub_dur:.3f}", "-an",
@@ -1650,8 +1652,38 @@ def render_video(
                 visual_clips.append(norm_clip)
                 global_cut_idx += 1
 
+            if idx > 0 and timeline_offset > 2.5:
+                scene_hit_times.append(timeline_offset)
             audio_parts.append(audio_path)
             timeline_offset += dur
+
+        # Post-pass backfill: if Scene 1 (or any early cut) hit the dark-gradient fallback,
+        # replace it with a real verified visual from later in the video -> ZERO blank opening screens!
+        real_indices = [
+            i for i, m in enumerate(license_manifest[2:])
+            if i < len(visual_clips) and m.get("provider") != "AetherStudio" and visual_clips[i].exists()
+        ]
+        if real_indices:
+            for i, m in enumerate(license_manifest[2:]):
+                if i < len(visual_clips) and m.get("provider") == "AetherStudio":
+                    donor_idx = real_indices[i % len(real_indices)]
+                    donor_clip = visual_clips[donor_idx]
+                    donor_meta = license_manifest[2 + donor_idx]
+                    try:
+                        cut_d = probe_duration(visual_clips[i])
+                        replaced = tmp_dir / f"backfill_{i:03d}.mp4"
+                        run_ffmpeg([
+                            "-stream_loop", "-1", "-i", str(donor_clip), "-t", f"{cut_d:.3f}", "-an",
+                            "-vf", f"hflip,scale={int(width*1.08)}:{int(height*1.08)},crop={width}:{height},fps=30,setsar=1,format=yuv420p",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                            str(replaced),
+                        ])
+                        if replaced.exists() and replaced.stat().st_size > 15_000:
+                            visual_clips[i] = replaced
+                            license_manifest[2 + i] = dict(donor_meta, query=f"backfill:{donor_meta.get('query', '')}")
+                            print(f"[renderer] Backfilled blank cut #{i + 1} with verified clip -> zero blank intro!")
+                    except Exception:
+                        pass
 
         # Re-encode concatenated video to a common frame rate/pixel format to reduce timestamp issues.
         v_list = tmp_dir / "v_list.txt"
@@ -1660,7 +1692,7 @@ def render_video(
         run_ffmpeg([
             "-f", "concat", "-safe", "0", "-i", str(v_list),
             "-vf", "fps=30,setsar=1,format=yuv420p",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p",
             str(concat_video),
         ])
 
@@ -1722,7 +1754,7 @@ def render_video(
 
         # Synthesize original hook pop (0.05s) + re-hook riser/impact SFX
         sfx_wav = tmp_dir / "retention_sfx.wav"
-        hit_times = [0.05] + ([rehook_time] if rehook_time is not None else [])
+        hit_times = [0.05] + ([rehook_time] if rehook_time is not None else []) + scene_hit_times[:5]
         generate_retention_sfx_wav(sfx_wav, duration=timeline_offset, hit_times=hit_times)
 
         # Live animated retention progress bar + ASS captions/banners + universal 48 kHz stereo AAC mix
@@ -1745,7 +1777,7 @@ def render_video(
             "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
             "[voice][bgm][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]",
             "-map", "[vout]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
             "-movflags", "+faststart", "-shortest", str(candidate_out),
         ])

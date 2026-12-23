@@ -81,7 +81,7 @@ async def synthesize_voice_with_timings(
         k_voice = map_kokoro_voice(active_voice)
         try:
             import soundfile as sf
-            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.06, lang="en-us")
+            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.16, lang="en-us")
             tmp_wav = out_mp3.with_suffix(".kokoro.wav")
             sf.write(str(tmp_wav), samples, sample_rate)
             ffmpeg_runner(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
@@ -95,7 +95,7 @@ async def synthesize_voice_with_timings(
     for idx, voice in enumerate(attempts):
         try:
             communicate = edge_tts.Communicate(
-                spoken_text, voice=voice, rate="+8%", boundary="WordBoundary"
+                spoken_text, voice=voice, rate="+14%", boundary="WordBoundary"
             )
             word_timings = []
             with open(out_mp3, "wb") as f:
@@ -139,17 +139,20 @@ def estimate_word_timings(text: str, duration: float) -> list[dict]:
 
 
 def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 48000) -> None:
-    """Synthesizes a warm D-minor9 procedural ambient pad (100% original, zero third-party samples)."""
+    """Synthesizes a modern 122 BPM cinematic tension pulse bed (energetic, original, 100% copyright-free)."""
     total_samples = max(sample_rate, int(math.ceil((duration + 1.0) * sample_rate)))
+    # Punchy dark cinematic D-minor9 + driving 122 BPM eighth-note pulse
     tones = [
-        (73.42, 0.30, 0.11),
-        (110.00, 0.24, 0.07),
-        (146.83, 0.18, 0.13),
-        (174.61, 0.13, 0.09),
-        (220.00, 0.10, 0.17),
-        (329.63, 0.05, 0.05),
+        (73.42, 0.28, 0.18),   # D2 sub
+        (110.00, 0.22, 0.14),  # A2 fifth
+        (146.83, 0.16, 0.22),  # D3 octave
+        (174.61, 0.12, 0.16),  # F3 minor 3rd
+        (220.00, 0.10, 0.25),  # A3
+        (329.63, 0.06, 0.19),  # E4 tension 9th
     ]
-    fade_samples = int(min(1.8, duration * 0.15) * sample_rate)
+    bpm = 122.0
+    beat_hz = bpm / 60.0
+    fade_samples = int(min(1.0, duration * 0.12) * sample_rate)
 
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(2)
@@ -166,13 +169,21 @@ def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 
                     env = i / max(1, fade_samples)
                 elif i > total_samples - fade_samples:
                     env = max(0.0, (total_samples - i) / max(1, fade_samples))
-                l_val = 0.0
-                r_val = 0.0
+
+                # Rhythmic 122 BPM pumping sub-pulse + soft kick thump on beats
+                beat_phase = (t * beat_hz) % 1.0
+                eighth_phase = (t * beat_hz * 2.0) % 1.0
+                pulse = 0.62 + 0.38 * math.exp(-eighth_phase * 5.0)
+                kick = 0.22 * math.exp(-beat_phase * 18.0) * math.sin(2.0 * math.pi * (95.0 * math.exp(-beat_phase * 6.0)) * beat_phase)
+
+                l_val = kick
+                r_val = kick
                 for idx, (freq, amp, lfo_hz) in enumerate(tones):
-                    breath = 0.72 + 0.28 * math.sin(2.0 * math.pi * lfo_hz * t + idx)
-                    l_val += math.sin(2.0 * math.pi * freq * t) * amp * breath
-                    r_val += math.sin(2.0 * math.pi * (freq * 1.002) * t + 0.4) * amp * breath
-                scale = 0.085 * env
+                    breath = 0.78 + 0.22 * math.sin(2.0 * math.pi * lfo_hz * t + idx)
+                    l_val += math.sin(2.0 * math.pi * freq * t) * amp * breath * pulse
+                    r_val += math.sin(2.0 * math.pi * (freq * 1.003) * t + 0.35) * amp * breath * pulse
+
+                scale = 0.115 * env
                 il = max(-32767, min(32767, int(l_val * scale * 32767)))
                 ir = max(-32767, min(32767, int(r_val * scale * 32767)))
                 frames.extend(struct.pack("<hh", il, ir))

@@ -102,10 +102,25 @@ def clean_tts_text(text: str) -> str:
     out = re.sub(r"\b(1[789][0-9]{2}|20[12][0-9])\b", _year_repl, out)
 
     # 4. Money, percentages, units & US broadcast shorthand
-    out = re.sub(r"\$(\d+(?:\.\d+)?)\s*[Tt]\b", r"\1 trillion dollars", out)
-    out = re.sub(r"\$(\d+(?:\.\d+)?)\s*[Bb]\b", r"\1 billion dollars", out)
-    out = re.sub(r"\$(\d+(?:\.\d+)?)\s*[Mm]\b", r"\1 million dollars", out)
-    out = re.sub(r"\$(\d+(?:\.\d+)?)\s*[Kk]\b", r"\1 thousand dollars", out)
+    # Handle written-out "$200 billion" / "$4.5 million" BEFORE shorthand so Kokoro never says "dollar 200 billion"
+    _unit_map = {"t": "trillion", "trillion": "trillion", "b": "billion", "billion": "billion",
+                 "m": "million", "million": "million", "k": "thousand", "thousand": "thousand"}
+
+    def _speak_money(m: re.Match) -> str:
+        num = m.group(1)
+        unit = _unit_map[m.group(2).lower()]
+        after = out[m.end():m.end() + 24].lstrip()
+        # Singular adjective before a noun ("The $200B gaming market" -> "200 billion dollar gaming market")
+        # Plural before punctuation, end of sentence, or prepositions/verbs ("surpassed $200 billion in 2025")
+        plural_followers = ("in ", "on ", "at ", "by ", "for ", "to ", "from ", "and ", "or ", "but ", "a ", "per ", "each", "last", "next", "this", "every", "with", "since", "over", "under")
+        is_adj = bool(after) and after[0].isalpha() and not after.lower().startswith(plural_followers)
+        return f"{num} {unit} {'dollar' if is_adj else 'dollars'}"
+
+    out = re.sub(
+        r"\$(\d+(?:,\d{3})*(?:\.\d+)?)\s*(trillion|billion|million|thousand|[TtBbMmKk])\b",
+        _speak_money,
+        out,
+    )
     out = re.sub(r"(\d+(?:\.\d+)?)%", r"\1 percent", out)
     out = re.sub(r"(\d+(?:\.\d+)?)\s*°\s*F\b", r"\1 degrees Fahrenheit", out)
     out = re.sub(r"(\d+(?:\.\d+)?)\s*°\s*C\b", r"\1 degrees Celsius", out)
