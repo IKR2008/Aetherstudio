@@ -1,5 +1,159 @@
 [
   {
+    "id": 1798056641482,
+    "title": "Clint Eastwood's Legend Remembered at 96",
+    "topic": "Clint Eastwood Dies at 96 Legendary Hollywood Actor and Director Legacy",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 20:10 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Clint Eastwood just passed away at ninety-six!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=1); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Geoffrey Moffett)",
+      "Unsplash (Jack Stapleton)",
+      "Unsplash (Jason Leung)",
+      "Unsplash (Koke Mayayo (TheVisualKiller))",
+      "Unsplash (Krists Luhaers)",
+      "Unsplash (Michael Myers)",
+      "Unsplash (Mike Bautista)",
+      "Unsplash (Oxana Melis)",
+      "Unsplash (Rafi Mohammed)",
+      "Unsplash (Sunguk Kim)",
+      "Unsplash (idec)",
+      "Wikimedia Commons",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "clint eastwood clint dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Early_life_and_work_of_Clint_Eastwood"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "movie theater",
+        "provider": "Unsplash (Krists Luhaers)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-watching-movie-AtPWnYNDJnM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Classic Hollywood movie set vintage camera",
+        "provider": "Unsplash (Michael Myers)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-old-movie-camera-sitting-on-a-tripod-jz-sBV9iiog"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Classic Hollywood movie set vintage camera",
+        "provider": "Unsplash (Michael Myers)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-old-movie-camera-sitting-on-top-of-a-tripod-TDXPYzzs-XE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "San Francisco Golden Gate vintage black and white",
+        "provider": "Unsplash (Sunguk Kim)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/golden-gate-bridge-san-francisco-dCYRV4aMRcM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "San Francisco Golden Gate vintage black and white",
+        "provider": "Unsplash (Jason Leung)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/golden-gate-bridge-with-hills-in-background-WSNIbQlV3Qk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Hollywood Boulevard Walk of Fame crowds",
+        "provider": "Unsplash (Oxana Melis)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/people-walking-on-street-during-daytime-54jtdnSRfCA"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Hollywood Boulevard Walk of Fame crowds",
+        "provider": "Unsplash (Koke Mayayo (TheVisualKiller))",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-walking-near-people-on-busy-street-I7UyY4EgFSk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Clint Eastwood directing on film set",
+        "provider": "Unsplash (Mike Bautista)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-film-crew-prepares-for-a-shoot-on-set-2WeAiVDJLlw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "clint eastwood directing",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_and_Marianne_Koch_in_%22A_Fistful_of_Dollars%22_(1964).jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "vintage western movie",
+        "provider": "Unsplash (Jack Stapleton)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/old-western-town-street-with-wooden-buildings-aH0Ymr3T5RU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "movie theater",
+        "provider": "Unsplash (Geoffrey Moffett)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-and-black-theater-chairs-TFRezw7pQwI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "cinema projector beam in dark theater",
+        "provider": "Unsplash (Rafi Mohammed)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/projector-light-beams-illuminate-an-empty-cinema-auditorium-L70rE9UChmI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "cinema projector beam in dark theater",
+        "provider": "Unsplash (idec)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/empty-modern-cinema-hall-with-large-screen-and-seats-IFOmcCYRwYI"
+      }
+    ]
+  },
+  {
     "id": 1798055109800,
     "title": "Clint Eastwood's Legend Remembered at 96",
     "topic": "Clint Eastwood Dies at 96 Legendary Hollywood Actor and Director Legacy",
