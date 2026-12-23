@@ -76,7 +76,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
-    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road",
+    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +125,7 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "barack obama",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -1251,7 +1251,14 @@ def _resolve_smart_cut(
             "ancient", "secret", "conspiracy", "mystery", "cia", "fbi", "norad", "anniversary",
         )
     )
-    prefer_motion = (not is_history_or_mystery) and (is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa"))
+    is_person_or_bio = any(
+        k in topic_low for k in (
+            "dies", "dead", "passed away", "actor", "actress", "director", "legend", "legacy",
+            "singer", "rapper", "ceo", "founder", "president", "coach", "athlete", "star",
+            "billionaire", "hollywood", "oscar", "grammy", "biography", "tribute",
+        )
+    ) or bool(re.search(r"\b[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,}\b", topic_hint or ""))
+    prefer_motion = (not is_history_or_mystery) and (not is_person_or_bio) and (is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa"))
     if vtype == "space_nasa":
         order = (
             ["nasa_video", "nasa", "coverr", "unsplash", "wikimedia_video", "archive_video", "wikimedia"]
@@ -1261,6 +1268,13 @@ def _resolve_smart_cut(
                 if prefer_motion
                 else ["nasa", "nasa_video", "wikimedia_video", "wikimedia", "unsplash"]
             )
+        )
+    elif is_person_or_bio and not is_history_or_mystery:
+        # Real Person / Breaking Celebrity News: Wikimedia real photos FIRST on Scene 1 (never generic tourists/gimbals!)
+        order = (
+            ["wikimedia", "unsplash", "cf_ai", "wikimedia_video", "coverr"]
+            if is_opening
+            else ["wikimedia", "unsplash", "coverr", "cf_ai", "wikimedia_video"]
         )
     elif is_history_or_mystery:
         # Dramatic visual hook on Scene 1 (CF AI / Wikimedia historical art first — zero generic Kyiv/flag clones!)
