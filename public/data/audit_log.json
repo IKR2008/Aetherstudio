@@ -1,5 +1,23 @@
 [
   {
+    "title": "Washington's 250-Year River Crossing Secret",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (K. K.)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 94,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T18:47:39.975565+00:00"
+  },
+  {
     "title": "Olympiacos vs AEK: The 102nd Season Clash",
     "channel": "History, Unpacked",
     "format": "Shorts",
