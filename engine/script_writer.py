@@ -781,7 +781,8 @@ HOOK RULES (TARGET 80%+ STAYED-TO-WATCH — ZERO REPETITIVE TEMPLATES):
 - Detected Niche: {hook_strat["niche"]} | Primary Hook Archetype for THIS video: "{hook_strat["style_name"]}"
 - How to execute "{hook_strat["style_name"]}": {hook_strat["pattern"]}
 - Tone/structure inspiration ONLY (never copy wording): "{hook_strat["example"]}"
-- Scene 1 MUST be under 12 spoken words (spoken in <= 2.1 seconds) and tailored specifically to THIS topic's real facts.
+- SCROLL-STOPPING SCENE 1 HOOK (CRITICAL): Scene 1 MUST be <= 9 spoken words, high-energy, active voice, and end with "!" or "?" (e.g. "The Pentagon just leaked 1952 UFO pilot audio!" or "Washington risked EVERYTHING on one freezing Christmas night!"). NEVER write slow, passive textbook hooks like "Freezing water challenged..." or "One massive file drop just exposed...".
+- ENERGETIC CREATOR CADENCE: Mix sharp exclamations ("!"), rhetorical punches ("?"), and short dramatic contrast lines (4-9 words) so the voice narrator sounds genuinely hyped, urgent, and conversational — NEVER flat period-only news paragraphs.
 - STRICTLY BANNED clichés (never use or paraphrase): {banned_str}, slow poetic intros, or biography openings.
 - In `hook_candidates`, brainstorm 5 genuinely DIFFERENT hook structures (mixing "{hook_strat["style_name"]}", "{hook_strat["alt_styles"]}", a specific-stat hook, and a contrarian angle) — then pick the single sharpest, most topic-native line as `selected_hook` and Scene 1.
 

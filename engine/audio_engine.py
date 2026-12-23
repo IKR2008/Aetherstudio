@@ -67,14 +67,48 @@ def map_kokoro_voice(voice_name: str) -> str:
     return "am_michael"
 
 
+# Dynamic per-scene vocal prosody: breaks flat single-pitch TTS into energetic YouTube creator delivery
+SCENE_PROSODY = {
+    "hook":      {"speed": 1.22, "pitch": 1.035, "edge_rate": "+18%", "edge_pitch": "+4Hz", "tail_pad": 0.06},
+    "energetic": {"speed": 1.19, "pitch": 1.022, "edge_rate": "+16%", "edge_pitch": "+2Hz", "tail_pad": 0.055},
+    "rehook":    {"speed": 1.11, "pitch": 0.980, "edge_rate": "+8%",  "edge_pitch": "-3Hz", "tail_pad": 0.07},
+    "cta":       {"speed": 1.15, "pitch": 1.018, "edge_rate": "+12%", "edge_pitch": "+3Hz", "tail_pad": 0.35},
+    "body":      {"speed": 1.17, "pitch": 1.008, "edge_rate": "+14%", "edge_pitch": "+1Hz", "tail_pad": 0.055},
+}
+
+
+def build_vocal_prosody_filter(scene_role: str = "body", sample_rate: int = 24000) -> str:
+    """Builds FFmpeg broadcast vocal EQ + subtle pitch/tempo prosody shift for energetic creator tone."""
+    cfg = SCENE_PROSODY.get(scene_role, SCENE_PROSODY["body"])
+    pitch = float(cfg["pitch"])
+    sr = max(16000, int(sample_rate))
+    shifted_sr = int(round(sr * pitch))
+    inv_tempo = max(0.85, min(1.18, 1.0 / pitch))
+    # Subtle pitch contour + crisp YouTube creator presence boost (3.2kHz air + 140Hz chest warmth)
+    chain = [
+        f"asetrate={shifted_sr}",
+        f"aresample={sr}",
+        f"atempo={inv_tempo:.4f}",
+        "highpass=f=85",
+        "equalizer=f=140:t=q:w=1.0:g=2.0",
+        "equalizer=f=3200:t=q:w=1.2:g=3.2",
+        "acompressor=threshold=-18dB:ratio=2.6:attack=8:release=90:makeup=1.5",
+    ]
+    if scene_role == "cta":
+        chain.append("apad=pad_dur=0.32")
+    return ",".join(chain)
+
+
 async def synthesize_voice_with_timings(
     text: str,
     active_voice: str,
     out_mp3: Path,
     ffmpeg_runner: Callable[[list[str]], None],
+    scene_role: str = "body",
 ) -> tuple[list[dict], str]:
     """Primary: Kokoro-82M (Apache 2.0 commercial US neural voice). Fallback: Edge-TTS."""
     spoken_text = clean_tts_text(text)
+    cfg = SCENE_PROSODY.get(scene_role, SCENE_PROSODY["body"])
 
     kokoro = get_kokoro_engine()
     if kokoro is not None:
@@ -82,24 +116,25 @@ async def synthesize_voice_with_timings(
         try:
             import numpy as np
             import soundfile as sf
-            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.16, lang="en-us")
+            samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=cfg["speed"], lang="en-us")
             arr = np.asarray(samples, dtype=np.float32)
             # Trim dead leading/trailing silence on Kokoro PCM so captions & cuts lock tightly to speech
             if arr.size > int(sample_rate * 0.1):
                 active = np.where(np.abs(arr) > 0.012)[0]
                 if active.size > 0:
-                    lead_pad = int(sample_rate * 0.02)
-                    tail_pad = int(sample_rate * 0.055)
+                    lead_pad = int(sample_rate * 0.018)
+                    tail_pad = int(sample_rate * float(cfg["tail_pad"]))
                     s0 = max(0, int(active[0]) - lead_pad)
                     s1 = min(arr.size, int(active[-1]) + tail_pad)
                     arr = arr[s0:s1]
             tmp_wav = out_mp3.with_suffix(".kokoro.wav")
             sf.write(str(tmp_wav), arr, sample_rate)
+            vf_audio = build_vocal_prosody_filter(scene_role=scene_role, sample_rate=int(sample_rate))
             # Write directly to 48kHz stereo PCM WAV when out_mp3 ends with .wav (zero MP3 encoder padding drift!)
             if out_mp3.suffix.lower() == ".wav":
-                ffmpeg_runner(["-i", str(tmp_wav), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_mp3)])
+                ffmpeg_runner(["-i", str(tmp_wav), "-af", vf_audio, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_mp3)])
             else:
-                ffmpeg_runner(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
+                ffmpeg_runner(["-i", str(tmp_wav), "-af", vf_audio, "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
             if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
                 return [], f"kokoro:{k_voice}"
         except Exception as exc:
@@ -110,7 +145,7 @@ async def synthesize_voice_with_timings(
     for idx, voice in enumerate(attempts):
         try:
             communicate = edge_tts.Communicate(
-                spoken_text, voice=voice, rate="+14%", boundary="WordBoundary"
+                spoken_text, voice=voice, rate=cfg["edge_rate"], pitch=cfg["edge_pitch"], boundary="WordBoundary"
             )
             word_timings = []
             with open(out_mp3, "wb") as f:

@@ -76,7 +76,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
-    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores",
+    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +125,7 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "barack obama",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -467,6 +467,11 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
             if vid_id in used_ids:
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
+            cov_blob = f"{h.get('title', '')} {h.get('description', '')} {tags_text}".lower()
+            if any(fw in cov_blob for fw in ("american flag", "us flag", "usa flag", "flag waving", "stars and stripes")):
+                if "coverr:__flag_cap__" in used_ids:
+                    continue
+                used_ids.add("coverr:__flag_cap__")
             rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words, topic_words)
             if rel >= 6:
                 scored.append((rel, h))
@@ -1236,9 +1241,17 @@ def _resolve_smart_cut(
 ) -> tuple[dict | None, str]:
     q0 = queries[0] if queries else "news"
 
-    # All-Niche Real-Motion-First routing (NASA Video + Wikimedia Video + Strict Verified Archive + Strict Coverr)
+    # All-Niche Smart Routing: History/UFO/Military prioritize Wikimedia + Cloudflare AI over generic Coverr stock
     is_opening = label.startswith("Scene 1.")
-    prefer_motion = is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa")
+    topic_low = (topic_hint or "").lower()
+    is_history_or_mystery = any(
+        k in topic_low for k in (
+            "1776", "1952", "1955", "1968", "19", "18", "17", "history", "war", "revolution",
+            "washington", "ufo", "uap", "blue book", "pentagon", "declassified", "cold war",
+            "ancient", "secret", "conspiracy", "mystery", "cia", "fbi", "norad", "anniversary",
+        )
+    )
+    prefer_motion = (not is_history_or_mystery) and (is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa"))
     if vtype == "space_nasa":
         order = (
             ["nasa_video", "nasa", "coverr", "unsplash", "wikimedia_video", "archive_video", "wikimedia"]
@@ -1249,21 +1262,28 @@ def _resolve_smart_cut(
                 else ["nasa", "nasa_video", "wikimedia_video", "wikimedia", "unsplash"]
             )
         )
+    elif is_history_or_mystery:
+        # Dramatic visual hook on Scene 1 (CF AI / Wikimedia historical art first — zero generic Kyiv/flag clones!)
+        order = (
+            ["cf_ai", "wikimedia", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+            if is_opening
+            else ["wikimedia", "cf_ai", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+        )
     elif vtype == "real_photo":
         order = (
-            ["coverr", "unsplash", "wikimedia", "archive_video", "wikimedia_video", "cf_ai"]
+            ["wikimedia", "cf_ai", "unsplash", "coverr", "archive_video", "wikimedia_video"]
             if is_opening
             else (
-                ["coverr", "wikimedia_video", "archive_video", "wikimedia", "unsplash", "cf_ai"]
+                ["wikimedia", "coverr", "wikimedia_video", "archive_video", "unsplash", "cf_ai"]
                 if prefer_motion
-                else ["wikimedia", "unsplash", "coverr", "wikimedia_video", "cf_ai"]
+                else ["wikimedia", "unsplash", "cf_ai", "coverr", "wikimedia_video"]
             )
         )
     elif vtype == "aesthetic_photo":
-        order = ["coverr", "wikimedia_video", "unsplash", "wikimedia", "cf_ai"]
+        order = ["unsplash", "cf_ai", "coverr", "wikimedia_video", "wikimedia"]
     elif vtype == "ai_art":
-        order = ["cf_ai", "coverr", "wikimedia_video", "unsplash", "wikimedia"]
-    else:  # stock_video (Tech, Finance, History, Gaming, World News)
+        order = ["cf_ai", "unsplash", "wikimedia", "coverr", "wikimedia_video"]
+    else:  # stock_video (Tech, Finance, Gaming, World News)
         order = ["coverr", "wikimedia_video", "archive_video", "unsplash", "wikimedia", "cf_ai"]
 
     v_concepts = list(video_concepts or [])
@@ -1547,9 +1567,22 @@ def render_video(
             if not narration:
                 continue
 
+            is_last_scene = (idx == len(scenes) - 1)
+            scene_mood = str(scene.get("mood") or "").strip().lower()
+            if idx == 0:
+                scene_role = "hook"
+            elif is_last_scene:
+                scene_role = "cta"
+            elif bool(scene.get("is_rehook")) or scene_mood == "suspense":
+                scene_role = "rehook"
+            elif scene_mood == "energetic" or "!" in narration:
+                scene_role = "energetic"
+            else:
+                scene_role = "body"
+
             raw_audio_path = tmp_dir / f"voice_{idx:03d}.wav"
             timings, active_voice = asyncio.run(
-                _synth_voice(narration, active_voice, raw_audio_path, run_ffmpeg)
+                _synth_voice(narration, active_voice, raw_audio_path, run_ffmpeg, scene_role=scene_role)
             )
             # Normalize immediately to 48kHz stereo PCM WAV and probe exact duration from the final WAV (0ms drift!)
             audio_path = tmp_dir / f"voice_norm_{idx:03d}.wav"
@@ -1557,7 +1590,8 @@ def render_video(
             dur = probe_duration(audio_path)
 
             if not timings:
-                timings = estimate_word_timings(narration, dur)
+                tail_s = 0.34 if scene_role == "cta" else 0.05
+                timings = estimate_word_timings(narration, dur, lead_s=0.018, tail_s=tail_s)
             for t in timings:
                 all_timings.append({
                     "word": t["word"],
