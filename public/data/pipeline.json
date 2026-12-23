@@ -1,5 +1,341 @@
 [
   {
+    "id": 1798044469888,
+    "title": "How Greg Gutfeld's Childhood Economics Compare to Modern Wealth Realities",
+    "topic": "greg gutfeld",
+    "channel": "History, Unpacked",
+    "format": "Long-Form",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 16:47 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Twenty-five thousand dollars a year supported a family with four kids.",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Gemini primary (deep research/long-context score=4); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio",
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Behnam Norouzi)",
+      "Unsplash (Joao Vitor Marcilio)",
+      "Unsplash (Josh Hammond)",
+      "Unsplash (Krists Luhaers)",
+      "Unsplash (Nathan Dumlao)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 2,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PEbDfzKMdz"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "greg gutfeld greg",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Greg_Gutfeld",
+        "vision_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:greg gutfeld greg",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Greg_Gutfeld",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "historical archive",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/MX7GlhVAPM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "military aircraft",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Medium_military_transport_aircraft_An-70.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:military aircraft",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Medium_military_transport_aircraft_An-70.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/yOEnde2cQD"
+      },
+      {
+        "type": "Video Clip",
+        "query": "historical archive",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Virgin_Island_Senator_Myron_D._Jackson_-_on_historical_archives_now_online.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "vintage notebook with handwritten budget numbers",
+        "provider": "Unsplash (Joao Vitor Marcilio)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/vintage-calendar-shows-feliz-ano-nuevo-1958-koM_Pdl7DvI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "television control",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Televisi1961"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "greg gutfeld began saturday",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Tyrus_(wrestler)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "fox news television",
+        "provider": "Unsplash (Josh Hammond)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/fox-cinema-theater-booth-under-night-time-IOTqgOjQD8M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:fox news television",
+        "provider": "Unsplash (Josh Hammond)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/fox-cinema-theater-booth-under-night-time-IOTqgOjQD8M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:fox news television",
+        "provider": "Unsplash (Josh Hammond)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/fox-cinema-theater-booth-under-night-time-IOTqgOjQD8M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "calendar pages flipping fast time lapse",
+        "provider": "Unsplash (Behnam Norouzi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/june-calendar-2_l3lUpn4vE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "calendar pages flipping fast time lapse",
+        "provider": "Unsplash (Nathan Dumlao)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-calendar-tG4waP7YiAg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "greg gutfeld fox",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fox_News_6th_48_jeh.JPG"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "movie theater",
+        "provider": "Unsplash (Krists Luhaers)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-watching-movie-AtPWnYNDJnM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Alchemis1940"
+      },
+      {
+        "type": "Video Clip",
+        "query": "clock ticking",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:clock ticking",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:reused:clock ticking",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:reused:reused:clock ticking",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "greg gutfeld announcement",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Larry_O'Connor_(radio_host)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "greg gutfeld alongside",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nick_Di_Paolo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "talk show interview",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tales_of_Interview_-_Tokyo_Game_Show_2014.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "father holding infant",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Infant"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:father holding infant",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Infant"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "skyline",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nissan_Skyline"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:reused:large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:reused:reused:large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:reused:reused:reused:large convention",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oregon_Convention_Center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "broadcast television tower",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Tokyo_Tower"
+      },
+      {
+        "type": "Video Clip",
+        "query": "historical archive",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(High_Res).webm"
+      }
+    ]
+  },
+  {
     "id": 1798042888790,
     "title": "The $200B Gaming Shift",
     "topic": "Ars Technica’s top video games of 2026",
