@@ -31,6 +31,26 @@ US_SUBREDDITS = [
 ]
 
 
+NON_US_FILLER_MARKERS = (
+    "greek super league", "olympiacos", "aek athens", "panathinaikos", "paok",
+    "super lig", "eredivisie", "j-league", "k-league", "indian super league",
+    "ranji trophy", "county championship", "ligue 2", "serie b", "2. bundesliga",
+    "scottish premiership", "belgian pro league", "austrian bundesliga",
+)
+
+US_ANCHOR_OVERRIDE = (
+    "usmnt", "uswnt", "world cup", "olympics", "nba", "nfl", "mlb", "nhl",
+    "ncaa", "mls", "usa", "american", "united states",
+)
+
+
+def _is_non_us_filler(title: str) -> bool:
+    low = (title or "").lower()
+    if any(m in low for m in NON_US_FILLER_MARKERS) and not any(u in low for u in US_ANCHOR_OVERRIDE):
+        return True
+    return False
+
+
 def clean_title(raw: str) -> str:
     text = re.sub(r"\s+-\s+[^-]+$", "", raw or "").strip()
     return re.sub(r"\s+", " ", text)
@@ -204,6 +224,8 @@ def crawl_us_trends(output_path: str | Path = "public/data/trends.json", limit: 
         url = str(item.get("url", "")).strip()
         parsed_url = urlsplit(url)
         if len(title) < 8 or len(title) > 500 or parsed_url.scheme != "https" or not parsed_url.netloc:
+            continue
+        if _is_non_us_filler(title):
             continue
         key = re.sub(r"[^a-z0-9]", "", title.casefold())
         if not key:

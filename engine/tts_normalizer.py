@@ -131,4 +131,37 @@ def clean_tts_text(text: str) -> str:
     out = re.sub(r"\bPST\b", "Pacific Time", out)
     out = re.sub(r"\bCST\b", "Central Time", out)
     out = re.sub(r"\bMST\b", "Mountain Time", out)
+    # 5. Sports acronyms & natural spoken ordinals
+    out = re.sub(r"\bUEFA\b", "you-ay-fuh", out)
+    out = re.sub(r"\bFIFA\b", "fee-fuh", out)
+    out = re.sub(r"\bNCAA\b", "N C double A", out)
+    out = re.sub(r"\bUConn\b", "You-Conn", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bA&M\b", "A and M", out)
+
+    def _speak_hundred_ordinal(m: re.Match) -> str:
+        n = int(m.group(1))
+        rem = n % 100
+        if rem == 0 or n >= 1000:
+            return m.group(0)
+        hundreds = _ONES[n // 100] + " hundred"
+        ord_ones = {
+            1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth",
+            6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth",
+        }
+        ord_teens = {
+            10: "tenth", 11: "eleventh", 12: "twelfth", 13: "thirteenth",
+            14: "fourteenth", 15: "fifteenth", 16: "sixteenth", 17: "seventeenth",
+            18: "eighteenth", 19: "nineteenth",
+        }
+        if rem in ord_ones:
+            tail = ord_ones[rem]
+        elif rem in ord_teens:
+            tail = ord_teens[rem]
+        else:
+            t_w = _TENS[rem // 10]
+            o_r = rem % 10
+            tail = f"{t_w} {ord_ones[o_r]}" if o_r else (t_w[:-1] + "ieth" if t_w.endswith("y") else t_w + "th")
+        return f"{hundreds} and {tail}"
+
+    out = re.sub(r"\b([1-9][0-9]{2})(?:st|nd|rd|th)\b", _speak_hundred_ordinal, out)
     return out

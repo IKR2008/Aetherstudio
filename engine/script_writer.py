@@ -752,7 +752,13 @@ def generate_viral_script(
     format_spec = (
         """FORMAT: YouTube Short (9:16 vertical), target duration 30-36 seconds (80-95 spoken words total — ZERO FILLER).
 - Create 8-10 rapid scenes (each 3 to 4 seconds) with ultra-punchy, fact-dense sentences (under 12 words each).
-- ZERO FILLER RULE: Every single scene MUST deliver a concrete verified fact, number, date, or consequence. NEVER pad with generic fluff like "Major outlets rushed to cover..." or "People everywhere are watching...".
+- ZERO FILLER & ZERO REPETITION RULE: Every scene MUST add a NEW verified fact, number, conflict, or consequence. NEVER repeat the same year, title, or season count in two different scenes.
+- 4-BEAT VIRAL SHORT ARC (NO WIKIPEDIA READOUTS):
+  1) Scene 1 (Hook, <= 10 words): Instant tension, contrast, or jaw-drop fact.
+  2) Scenes 2-3 (Stakes): Why this breaks the status quo or costs real money/power.
+  3) Scenes 4-6 (Twist / Re-hook): The hidden catch, rival move, or surprising number.
+  4) Final Scene (Debate CTA): One sharp either/or question viewers argue about in comments.
+- STRICTLY BANNED BORING PRESS-RELEASE PHRASES: NEVER write "was reported as part of", "effort to strengthen", "covers the period from", "in existence", "consecutive seasons", "provides clear context", "continues to evolve", or "highlights key industry trends". Write like a fast-talking US creator, not an encyclopedia.
 - Build momentum with a fresh mid-video re-hook around scene 4-5 using a varied documentary pivot (contrast twist, hidden number reveal, timeline flip, industry backlash, or unexpected consequence). NEVER repeat "Here's the part nobody noticed" or "Here's what nobody noticed".
 - LOOP-READY ENDING: End with ONE complete, sharp closing takeaway or debate question that ties cleanly back to Scene 1's hook so viewers comment or rewatch. NEVER leave a sentence unfinished."""
         if is_short

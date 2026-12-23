@@ -80,11 +80,26 @@ async def synthesize_voice_with_timings(
     if kokoro is not None:
         k_voice = map_kokoro_voice(active_voice)
         try:
+            import numpy as np
             import soundfile as sf
             samples, sample_rate = kokoro.create(spoken_text, voice=k_voice, speed=1.16, lang="en-us")
+            arr = np.asarray(samples, dtype=np.float32)
+            # Trim dead leading/trailing silence on Kokoro PCM so captions & cuts lock tightly to speech
+            if arr.size > int(sample_rate * 0.1):
+                active = np.where(np.abs(arr) > 0.012)[0]
+                if active.size > 0:
+                    lead_pad = int(sample_rate * 0.02)
+                    tail_pad = int(sample_rate * 0.055)
+                    s0 = max(0, int(active[0]) - lead_pad)
+                    s1 = min(arr.size, int(active[-1]) + tail_pad)
+                    arr = arr[s0:s1]
             tmp_wav = out_mp3.with_suffix(".kokoro.wav")
-            sf.write(str(tmp_wav), samples, sample_rate)
-            ffmpeg_runner(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
+            sf.write(str(tmp_wav), arr, sample_rate)
+            # Write directly to 48kHz stereo PCM WAV when out_mp3 ends with .wav (zero MP3 encoder padding drift!)
+            if out_mp3.suffix.lower() == ".wav":
+                ffmpeg_runner(["-i", str(tmp_wav), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_mp3)])
+            else:
+                ffmpeg_runner(["-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)])
             if out_mp3.exists() and out_mp3.stat().st_size > 1_000:
                 return [], f"kokoro:{k_voice}"
         except Exception as exc:
@@ -123,17 +138,47 @@ async def synthesize_voice_with_timings(
     raise RuntimeError(f"Edge-TTS failed after retries: {last_error}")
 
 
-def estimate_word_timings(text: str, duration: float) -> list[dict]:
+def _spoken_word_weight(word: str) -> float:
+    """Estimates relative spoken duration using syllable/number expansion + punctuation pauses."""
+    clean = re.sub(r"[^A-Za-z0-9&]", "", word)
+    if not clean:
+        return 1.0
+    # Years (2025 -> "twenty twenty five") & big numbers take much longer than 4 letters
+    if re.fullmatch(r"(?:1[789]|20)\d{2}", clean):
+        base = 11.5
+    elif re.fullmatch(r"\d{3,}(?:st|nd|rd|th)?", clean, re.IGNORECASE):
+        base = 12.0
+    elif clean.isupper() and len(clean) >= 2:
+        # Acronyms like SEC, NBA, UEFA are spelled or multi-syllable
+        base = max(4.5, len(clean) * 2.4)
+    elif "&" in clean:
+        base = max(5.5, len(clean) * 2.2)
+    else:
+        vowels = len(re.findall(r"[aeiouyAEIOUY]+", clean))
+        base = max(2.2, vowels * 2.2 + len(clean) * 0.45)
+    # Add natural Kokoro breath pauses at punctuation
+    trimmed = word.rstrip(")]" + chr(34) + chr(39))
+    if trimmed.endswith((".", "!", "?")):
+        base += 4.2
+    elif trimmed.endswith((",", ";", ":", "—", "–", "-")):
+        base += 2.2
+    return base
+
+
+def estimate_word_timings(text: str, duration: float, lead_s: float = 0.02, tail_s: float = 0.05) -> list[dict]:
     words = [w.strip() for w in re.split(r"\s+", text.strip()) if w.strip()]
     if not words:
         return []
-    weights = [max(1, len(re.sub(r"[^A-Za-z0-9]", "", w))) for w in words]
+    usable = max(0.2, duration - lead_s - tail_s)
+    if usable >= duration:
+        lead_s, usable = 0.0, max(0.1, duration)
+    weights = [_spoken_word_weight(w) for w in words]
     total_w = float(sum(weights))
-    cursor = 0.0
+    cursor = lead_s
     timings = []
     for word, weight in zip(words, weights):
-        dur = (weight / total_w) * duration
-        timings.append({"word": word, "start": cursor, "end": cursor + max(0.08, dur)})
+        dur = (weight / total_w) * usable
+        timings.append({"word": word, "start": cursor, "end": min(duration, cursor + max(0.08, dur))})
         cursor += dur
     return timings
 
@@ -191,33 +236,51 @@ def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 
 
 
 def generate_retention_sfx_wav(out_wav: Path, duration: float, hit_times: list[float]) -> None:
-    """Synthesizes crisp original 48 kHz stereo hook pop + mid-video re-hook riser/impact SFX."""
+    """Synthesizes clean cinematic low-pass air whoosh + subtle 58 Hz sub-bass thud (zero cartoon bloops)."""
     sr = 48000
     total_samples = max(sr, int(math.ceil((duration + 0.4) * sr)))
     buf = [0.0] * total_samples
+
+    # Deterministic PRNG for clean filtered-noise air whoosh
+    seed = 20260904
+    def _rand() -> float:
+        nonlocal seed
+        seed = (1664525 * seed + 1013904223) & 0xFFFFFFFF
+        return (seed / 0x80000000) - 1.0
 
     for idx, t_hit in enumerate(hit_times):
         if t_hit < 0 or t_hit >= duration:
             continue
         center = int(t_hit * sr)
-        if idx > 0:
-            riser_len = int(0.28 * sr)
-            for k in range(riser_len):
-                pos = center - riser_len + k
-                if 0 <= pos < total_samples:
-                    p = k / max(1, riser_len)
-                    freq = 220.0 + 950.0 * (p ** 2)
-                    buf[pos] += (p ** 2) * 0.08 * math.sin(2.0 * math.pi * freq * (k / sr))
-        pop_len = int(0.26 * sr)
-        for k in range(pop_len):
+        is_hook = idx == 0
+        # 1. Soft filtered air-whoosh swell (160ms before hit -> 90ms after)
+        whoosh_pre = int(0.16 * sr)
+        whoosh_post = int(0.09 * sr)
+        lp = 0.0
+        for k in range(-whoosh_pre, whoosh_post):
+            pos = center + k
+            if 0 <= pos < total_samples:
+                if k < 0:
+                    p = (k + whoosh_pre) / max(1, whoosh_pre)
+                    env = (p ** 2.2)
+                    alpha = 0.03 + 0.14 * p
+                else:
+                    p = 1.0 - (k / max(1, whoosh_post))
+                    env = (p ** 1.8)
+                    alpha = 0.14 * p + 0.02
+                lp += alpha * (_rand() - lp)
+                gain = 0.14 if is_hook else 0.095
+                buf[pos] += lp * env * gain
+        # 2. Deep cinematic 58 Hz sub-bass thud (only on hook + major re-hook, very subtle on cuts)
+        thud_len = int(0.22 * sr)
+        thud_gain = 0.24 if is_hook else (0.16 if idx == 1 else 0.09)
+        for k in range(thud_len):
             pos = center + k
             if 0 <= pos < total_samples:
                 t = k / sr
-                env = math.exp(-t * 14.0)
-                boost = 1.35 if idx == 0 else 1.0
-                sub = 0.24 * boost * env * math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 5.0)) * t)
-                click = 0.11 * boost * math.exp(-t * 55.0) * math.sin(2.0 * math.pi * 1200.0 * t)
-                buf[pos] += sub + click
+                env = math.exp(-t * 16.0)
+                freq = 72.0 * math.exp(-t * 4.5) + 38.0
+                buf[pos] += thud_gain * env * math.sin(2.0 * math.pi * freq * t)
 
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(2)

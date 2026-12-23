@@ -76,7 +76,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
-    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist",
+    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +125,7 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "barack obama",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -1211,10 +1211,14 @@ def _build_scene_queries(visual_query: str, narration: str, topic: str) -> tuple
 
     if topic.strip():
         queries.append(topic.strip())
-    if anchor_str:
+    if anchor_str and len(anchor_str.split()) >= 2:
         queries.append(anchor_str)
 
-    return list(dict.fromkeys(q for q in queries if q)), anchor_words
+    # Filter out risky single-word proper-name queries (e.g. bare "Benedict" -> Pope Benedict XVI)
+    safe_queries = [q for q in dict.fromkeys(q.strip() for q in queries if q.strip()) if len(q.split()) >= 2]
+    if not safe_queries and topic.strip():
+        safe_queries = [topic.strip()]
+    return safe_queries, anchor_words
 
 
 def _resolve_smart_cut(
@@ -1543,10 +1547,13 @@ def render_video(
             if not narration:
                 continue
 
-            audio_path = tmp_dir / f"voice_{idx:03d}.mp3"
+            raw_audio_path = tmp_dir / f"voice_{idx:03d}.wav"
             timings, active_voice = asyncio.run(
-                _synth_voice(narration, active_voice, audio_path, run_ffmpeg)
+                _synth_voice(narration, active_voice, raw_audio_path, run_ffmpeg)
             )
+            # Normalize immediately to 48kHz stereo PCM WAV and probe exact duration from the final WAV (0ms drift!)
+            audio_path = tmp_dir / f"voice_norm_{idx:03d}.wav"
+            run_ffmpeg(["-i", str(raw_audio_path), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(audio_path)])
             dur = probe_duration(audio_path)
 
             if not timings:
@@ -1702,14 +1709,9 @@ def render_video(
                 "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)", "source_url": "https://github.com/thewh1teagle/kokoro-onnx", "rights_basis": "license", "rights_verified": True,
             }
 
-        # Normalize scene audio before concatenation for consistent sample rate and channel layout.
-        norm_wavs = []
-        for a_idx, ap in enumerate(audio_parts):
-            nw = tmp_dir / f"voice_norm_{a_idx:03d}.wav"
-            run_ffmpeg(["-i", str(ap), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(nw)])
-            norm_wavs.append(nw)
+        # Scene audio parts are already exact 48kHz stereo PCM WAVs -> concatenate with zero padding drift.
         a_list = tmp_dir / "a_list.txt"
-        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in norm_wavs), encoding="utf-8")
+        a_list.write_text("\n".join(f"file '{p.as_posix()}'" for p in audio_parts), encoding="utf-8")
         concat_audio = tmp_dir / "concat_audio.wav"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(a_list), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(concat_audio)])
 
@@ -1754,7 +1756,7 @@ def render_video(
 
         # Synthesize original hook pop (0.05s) + re-hook riser/impact SFX
         sfx_wav = tmp_dir / "retention_sfx.wav"
-        hit_times = [0.05] + ([rehook_time] if rehook_time is not None else []) + scene_hit_times[:5]
+        hit_times = [0.04] + ([rehook_time] if rehook_time is not None else []) + scene_hit_times[::2][:3]
         generate_retention_sfx_wav(sfx_wav, duration=timeline_offset, hit_times=hit_times)
 
         # Live animated retention progress bar + ASS captions/banners + universal 48 kHz stereo AAC mix
@@ -1771,7 +1773,7 @@ def render_video(
             f"color=c={bar_hex}:s={width}x{bar_h}:d={total_dur_safe:.2f}[pbar];"
             f"[0:v]ass='{ass_escaped}'[vcap];"
             f"[vcap][pbar]overlay=x='-W+(W*t/{total_dur_safe:.2f})':y={bar_y}:shortest=1[vout];"
-            "[1:a]adelay=120|120,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[voice][voice_sc];"
+            "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[voice][voice_sc];"
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo[bgm_raw];"
             "[bgm_raw][voice_sc]sidechaincompress=threshold=0.04:ratio=6:attack=25:release=320:makeup=1[bgm];"
             "[3:a]aformat=sample_rates=48000:channel_layouts=stereo[sfx];"
