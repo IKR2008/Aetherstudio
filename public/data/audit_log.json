@@ -1,5 +1,27 @@
 [
   {
+    "title": "Mike Bobo's Offense vs. BYU",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Gene Gallin)",
+      "Unsplash (Jacob McGowin)",
+      "Unsplash (Riley McCullough)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 94,
+    "reason": "Passed all 5 automated safety checks.",
+    "timestamp": "2026-12-23T03:15:57.838652+00:00"
+  },
+  {
     "title": "TokenCut: The 90% AI Cost Crash",
     "channel": "Tech Briefing",
     "format": "Shorts",

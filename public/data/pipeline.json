@@ -1,5 +1,210 @@
 [
   {
+    "id": 1797995757839,
+    "title": "Mike Bobo's Offense vs. BYU",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud \u00b7 Dec 23 03:15 UTC",
+    "score": 94,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Mike Bobo detailed Georgia's playmakers before BYU.",
+    "writer_ai": "auto",
+    "auditor_ai": "none",
+    "brain_reason": "",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Gene Gallin)",
+      "Unsplash (Jacob McGowin)",
+      "Unsplash (Riley McCullough)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx"
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Drone_Video-_a_fly_around_of_the_Ohio_State_football_Stadium_%22The_Horseshoe%22_and_some_of_the_campus.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Notre_Dame_Football_entering_the_stadium.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PnZRdKCd7U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "stadium crowd",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Se5T773RSc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rWmHif6Qz2"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/2MUSmBsRiV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/zwoFRZ3A27"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4bEI4EOKB4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "georgia football matchup",
+        "provider": "Unsplash (Gene Gallin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-football-player-holding-a-football-on-a-field-lKRGwwnqaSc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "georgia football matchup",
+        "provider": "Unsplash (Jacob McGowin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/referee-watching-football-teams-line-up--trbSg9JBPA"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IlwuyiyJ4N"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Na8ilw13mf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Armk_navy_football_game_Yankee.wbem.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "georgia football report",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Abkhazia_10_apsar_Ag_2016_ConIFA_b.png"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "quarterback throwing football slow motion",
+        "provider": "Unsplash (Riley McCullough)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-holding-brown-football-ball-m5pz9D6MfUk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dVjiJPBeIN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jo_Rae_Perkins_March_2020_football_game.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Princeton_and_Yale_football_game_(1903).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college football game action wide shot",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/American_football"
+      },
+      {
+        "type": "Video Clip",
+        "query": "georgia football georgia",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%22Bet_You_Won%27t_Drink_Again%22_%E2%80%94_3_Fans_Arrested_at_Florida_vs_Georgia_Game.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pG8kTJoe1S"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rmRKvi2mws"
+      }
+    ]
+  },
+  {
     "id": 1797976664110,
     "title": "TokenCut: The 90% AI Cost Crash",
     "channel": "Tech Briefing",
