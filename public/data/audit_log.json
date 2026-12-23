@@ -1,5 +1,26 @@
 [
   {
+    "title": "The $200B Gaming Shift",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Julia Taubitz)",
+      "Unsplash (National Institute of Allergy and Infectious Diseases)",
+      "Unsplash (gooner fn)",
+      "Wikimedia Commons"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T16:21:28.788644+00:00"
+  },
+  {
     "title": "Mike Bobo's Offense vs. BYU",
     "channel": "Tech Briefing",
     "format": "Shorts",
@@ -41,7 +62,7 @@
       "Unsplash (Taylor Vick)",
       "Unsplash (Tyler)",
       "Unsplash (Zach M)",
-      "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+      "Unsplash (Đào Hiếu)",
       "Wikimedia Commons Video"
     ],
     "passed": true,
@@ -82,7 +103,7 @@
       "Unsplash (Alireza Khoddam)",
       "Unsplash (Amit Lahav)",
       "Unsplash (Brett Jordan)",
-      "Unsplash (Filip Baoti\u0107)",
+      "Unsplash (Filip Baotić)",
       "Unsplash (Francisco Gonzalez)",
       "Unsplash (Fumiaki Hayashi)",
       "Unsplash (Jake Walker)",
@@ -369,7 +390,7 @@
     "timestamp": "2026-12-21T13:48:33.398545+00:00"
   },
   {
-    "title": "Qualcomm\u2019s Big Flagship Snapdragon Miss",
+    "title": "Qualcomm’s Big Flagship Snapdragon Miss",
     "channel": "Tech Briefing",
     "format": "Shorts",
     "passed": false,

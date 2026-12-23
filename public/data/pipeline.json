@@ -1,12 +1,213 @@
 [
   {
+    "id": 1798042888790,
+    "title": "The $200B Gaming Shift",
+    "topic": "Ars Technica’s top video games of 2026",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 16:21 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "The $200B gaming market just changed its core rules.",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Julia Taubitz)",
+      "Unsplash (National Institute of Allergy and Infectious Diseases)",
+      "Unsplash (gooner fn)",
+      "Wikimedia Commons"
+    ],
+    "vision_verified_cuts": 5,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BUualSUsgd",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nVeomjBiRm",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nVeomjBiRm",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:reused:video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nVeomjBiRm",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "moving market",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/5sW9DpGTXr"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/1LMqxQ5eVl",
+        "vision_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/79JVmW8DHo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "reused:video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/79JVmW8DHo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "urban fantasy cityscape, occult ritual, six heroes, dark atmosphere",
+        "provider": "Unsplash (gooner fn)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/spider-man-swings-through-a-blurry-dark-cityscape-GYbsi9Mm_R8"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/oihaLuXlMw"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ntEkqNCmdO"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/JYsyk3il86"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "microscopic view of a virus attacking cells, vibrant colors",
+        "provider": "Unsplash (National Institute of Allergy and Infectious Diseases)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-group-of-red-and-black-cells-on-a-blue-background-cxUtwHxNGmo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "retro pixel art style, underground tunnel, character with pickaxe",
+        "provider": "Unsplash (Julia Taubitz)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/pixel-art-tiles-at-thorildsplan-station-z8VJP51oF_s"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/HD3Tqf2ndH"
+      },
+      {
+        "type": "Video Clip",
+        "query": "business meeting",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/E2fvLOD64u"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/8tTBIIMa4z"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ars technica",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Veronica_Belmont_at_Ars_Technica_party.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "gaming setup",
+        "provider": "Unsplash (Florian Olivo)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pB7bdoTygf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/lg18iywndb"
+      }
+    ]
+  },
+  {
     "id": 1797995757839,
     "title": "Mike Bobo's Offense vs. BYU",
     "channel": "Tech Briefing",
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 23 03:15 UTC",
+    "time": "Cloud · Dec 23 03:15 UTC",
     "score": 94,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -211,7 +412,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 22 21:57 UTC",
+    "time": "Cloud · Dec 22 21:57 UTC",
     "score": 96,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -234,7 +435,7 @@
       "Unsplash (Taylor Vick)",
       "Unsplash (Tyler)",
       "Unsplash (Zach M)",
-      "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+      "Unsplash (Đào Hiếu)",
       "Wikimedia Commons Video"
     ],
     "licenses": [
@@ -332,7 +533,7 @@
       {
         "type": "Photo (Ken Burns)",
         "query": "tokencut reduce amd",
-        "provider": "Unsplash (\u0110\u00e0o Hi\u1ebfu)",
+        "provider": "Unsplash (Đào Hiếu)",
         "license": "Unsplash License (Free Commercial)",
         "source_url": "https://unsplash.com/photos/a-new-amd-ryzen-processor-sits-on-a-desk-2bJfnIwQvpk"
       },
@@ -422,12 +623,12 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 22 20:28 UTC",
+    "time": "Cloud · Dec 22 20:28 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
     "youtube_url": "",
-    "hook": "Montana State just brought back Brian Wright \u2014 and the timing changes everything.",
+    "hook": "Montana State just brought back Brian Wright — and the timing changes everything.",
     "writer_ai": "auto",
     "auditor_ai": "none",
     "brain_reason": "",
@@ -611,7 +812,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 22 08:57 UTC",
+    "time": "Cloud · Dec 22 08:57 UTC",
     "score": 96,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -627,7 +828,7 @@
       "Unsplash (Alireza Khoddam)",
       "Unsplash (Amit Lahav)",
       "Unsplash (Brett Jordan)",
-      "Unsplash (Filip Baoti\u0107)",
+      "Unsplash (Filip Baotić)",
       "Unsplash (Francisco Gonzalez)",
       "Unsplash (Fumiaki Hayashi)",
       "Unsplash (Jake Walker)",
@@ -782,7 +983,7 @@
       {
         "type": "Photo (Ken Burns)",
         "query": "apple patches smartphone surveillance spyware",
-        "provider": "Unsplash (Filip Baoti\u0107)",
+        "provider": "Unsplash (Filip Baotić)",
         "license": "Unsplash License (Free Commercial)",
         "source_url": "https://unsplash.com/photos/grey-smartphone-with-triple-camera-DV0mB2uJM34"
       },
@@ -816,7 +1017,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 23:33 UTC",
+    "time": "Cloud · Dec 21 23:33 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -963,7 +1164,7 @@
     "format": "Long-Form",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 20:59 UTC",
+    "time": "Cloud · Dec 21 20:59 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -1330,7 +1531,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 20:38 UTC",
+    "time": "Cloud · Dec 21 20:38 UTC",
     "score": 93,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -1513,7 +1714,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 20:23 UTC",
+    "time": "Cloud · Dec 21 20:23 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -1699,7 +1900,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 19:56 UTC",
+    "time": "Cloud · Dec 21 19:56 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -1876,7 +2077,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 19:38 UTC",
+    "time": "Cloud · Dec 21 19:38 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -1952,7 +2153,7 @@
         "query": "Artemis rocket launch pad NASA",
         "provider": "NASA Video",
         "license": "Public Domain (NASA Media Guidelines)",
-        "source_url": "https://images.nasa.gov/details/Our Artemis I Mega Moon Rocket is Rolled to the Launch Pad on This Week @NASA \u2013 June 10, 2022"
+        "source_url": "https://images.nasa.gov/details/Our Artemis I Mega Moon Rocket is Rolled to the Launch Pad on This Week @NASA – June 10, 2022"
       },
       {
         "type": "Photo (Ken Burns)",
@@ -2082,7 +2283,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 19:09 UTC",
+    "time": "Cloud · Dec 21 19:09 UTC",
     "score": 98,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -2275,7 +2476,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 18:53 UTC",
+    "time": "Cloud · Dec 21 18:53 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -2464,7 +2665,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 18:46 UTC",
+    "time": "Cloud · Dec 21 18:46 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -2641,7 +2842,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 18:39 UTC",
+    "time": "Cloud · Dec 21 18:39 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -2829,7 +3030,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 18:24 UTC",
+    "time": "Cloud · Dec 21 18:24 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -2943,7 +3144,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 15:46 UTC",
+    "time": "Cloud · Dec 21 15:46 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3092,7 +3293,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 15:26 UTC",
+    "time": "Cloud · Dec 21 15:26 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3132,7 +3333,7 @@
         "query": "Orion spacecraft in deep space NASA",
         "provider": "NASA",
         "license": "Public Domain (NASA Media Guidelines)",
-        "source_url": "https://images.nasa.gov/details/Ultra-High-Definition Video Beamed From Deep Space on This Week @NASA \u2013 December 22, 2023"
+        "source_url": "https://images.nasa.gov/details/Ultra-High-Definition Video Beamed From Deep Space on This Week @NASA – December 22, 2023"
       },
       {
         "type": "Photo (Ken Burns)",
@@ -3220,7 +3421,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 15:20 UTC",
+    "time": "Cloud · Dec 21 15:20 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3341,7 +3542,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 13:48 UTC",
+    "time": "Cloud · Dec 21 13:48 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3429,12 +3630,12 @@
   },
   {
     "id": 1797860641230,
-    "title": "Qualcomm\u2019s Big Flagship Snapdragon Miss",
+    "title": "Qualcomm’s Big Flagship Snapdragon Miss",
     "channel": "Tech Briefing",
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 13:44 UTC",
+    "time": "Cloud · Dec 21 13:44 UTC",
     "score": 85,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3513,7 +3714,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 13:07 UTC",
+    "time": "Cloud · Dec 21 13:07 UTC",
     "score": 84,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3599,7 +3800,7 @@
     "format": "Shorts",
     "stage": "Ideation & Scripting",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 12:43 UTC",
+    "time": "Cloud · Dec 21 12:43 UTC",
     "score": 85,
     "tag": "REJECTED",
     "color": "#f87171",
@@ -3685,7 +3886,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 12:08 UTC",
+    "time": "Cloud · Dec 21 12:08 UTC",
     "score": 96,
     "tag": "CLOUD READY",
     "color": "#34d399",
@@ -3792,7 +3993,7 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud \u00b7 Dec 21 11:54 UTC",
+    "time": "Cloud · Dec 21 11:54 UTC",
     "score": 96,
     "tag": "CLOUD READY",
     "color": "#34d399",
