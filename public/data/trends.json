@@ -125,10 +125,10 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkMmRvcFVYemJRRHJ6UXRUT1NvU0VXN0FFMjFKdTB4UDMzUzVNOTBfM054dmpHYWdFc01IVUs2RHRWWUJfckxfNlN4dFR3Yzl4ejRLZ1BUQmZISXduVm0zcE9aRlN6S2FDMi14UE9Cdll4YVRlTnMtbDRud1FjQQ?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
-      "virality_score": 86,
+      "virality_score": 88,
       "score_basis": "Google News feed order (not measured virality)",
       "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
+      "format": "Long-Form 16:9",
       "region": "US",
       "published": "Wed, 23 Dec 2026 07:35:07 GMT",
       "cross_source_hits": 1
@@ -264,8 +264,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
+      "title": "Stock Market Today: Nasdaq Slips After Hot Inflation Reading as Trump Casts Uncertainty Over Chip Bill",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSENkZ3J2TXNkSndMbWg0UmdoZVJ6Ym14WlBOOUdaOGxrNXZUckNSMXJjVUt1WmEzbnhNVlFpOUZuQXl4SS1TbTdLNllRemszWnZVVTY2V2M5SlA2azJ3RktGb1JXQ3V4R3czUHRqMXNPVnBHazE3Y3R3MDF1OGcyZ3YyRTFLMkE?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 82,
@@ -273,7 +273,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 17:09:17 GMT",
+      "published": "Wed, 23 Dec 2026 17:05:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -359,7 +359,7 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOFp1RG5aSGY0SW03czJ4S19xM19nTExBS3J1andaRnBWLUxxTV81Tnhab0hvNG14VUZobldzNnBLLUpSd25ib0JVSjlLUWh0VFN3cmdTX0J3QzJBRjlPNmVjR3FtVlU2N3pXVnhXOFdHT0hoRmJubGFfMXAtem9qdXg0ZmhiNlQ2YUo0OG1qM3I5NDFDOHc?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
-      "virality_score": 78,
+      "virality_score": 80,
       "score_basis": "Google News feed order (not measured virality)",
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
