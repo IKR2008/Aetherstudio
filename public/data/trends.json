@@ -21,10 +21,10 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 94,
+      "virality_score": 96,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
+      "format": "Long-Form 16:9",
       "region": "US",
       "published": "Wed, 23 Dec 2026 09:00:00 -0800",
       "cross_source_hits": 1
@@ -108,8 +108,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWjJiT2V0U1NYYjIxdmgzejZnRndVLW9Ha3BRQnI2TW44cTdJM1N3WnhsbjI0YnVFWUJyeFY1eEpiRHNjclgxY2dkR0pjOFdBTkNmWmZUNmpaUF9yQmZld2JDSnlPTFN5NDYwejBvSmVXUzhqcUJvWHFsamYwdktydkhLYUNNOXfSAYwBQVVfeXFMTm9zRzZhWTBTUUNEZm43WHhzLWd5Z2o1Uy1CVmtrTHRnT1Z3ajRFVUxCNnhJWjkwVEMwYVJoRm1qd3VLUFlvOGs4VVdIV1ppZFNJYUJkQ0xFY0d0RHFSZHdYOXNaNHpjbFhBZVlTLUFCRVpEMVNYYXQtcW1OOHp4NmZnRUlHM1hIN01mYTY?oc=5",
+      "title": "Apple just revealed how much babying its iPhone Duo needs",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkMmRvcFVYemJRRHJ6UXRUT1NvU0VXN0FFMjFKdTB4UDMzUzVNOTBfM054dmpHYWdFc01IVUs2RHRWWUJfckxfNlN4dFR3Yzl4ejRLZ1BUQmZISXduVm0zcE9aRlN6S2FDMi14UE9Cdll4YVRlTnMtbDRud1FjQQ?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 86,
@@ -117,7 +117,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 12:00:01 GMT",
+      "published": "Wed, 23 Dec 2026 07:35:07 GMT",
       "cross_source_hits": 1
     },
     {
@@ -147,8 +147,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "For new Harry Potter series, there is no magic spell to defeat now-loaded legacy",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd1ZEV1BORDFVSThiOGJfN3BmZmxuT1MxS2doUlVQSkNHM1M5S3cwajQzQ18tbTRqZkNDMlJBeURRRUFzeU1maW5Zc3pNRVRydGhmRHNFbUFmbjExeUMxaFVpeXIyRUdXM3NkdW55WWppakp0Wlp3VFAzZHlEelJMTA?oc=5",
+      "title": "Werwulf is Robert Eggers’ nastiest nightmare yet",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVWk1YVotOGFVMFVxeW1TWUxQdDdiTUdTNFN4MC1GRzBTNUduSDRFVmZ4c2lsMWhxQ2VfdzU3VXpURE05dGdqWldiYTE3dFFLRlhWMlQxbi1RR1ZwWUZhV0c1NkxHeU1ndWs0TTlyb3RyVjNXVHlkdzdmemV5bzR6Sw?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 86,
@@ -156,7 +156,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 09:00:22 GMT",
+      "published": "Wed, 23 Dec 2026 15:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -394,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Apple Expected to Release These 18 New Products Next Year",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX0RMYmVPelhyZXBSRm9OVWZxbzFVUGZNWTh2OWwta2RkQUxHTklUWFRoNlItdkxLU1VGcGRLMjlOVjhEdmVHaDQ3NS1NTE10cWtjSlcxbmFGcWxLUm1RWHJoQ3pKcXR3cFVsYzJpa1d4UUMxeUhGc3o5NDlQMGtMWEt3?oc=5",
+      "title": "Pixel Now Playing app rolling out ‘Tap to explore this song’",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLdXRUcy1xNkozRlFHRTdKYnJkd29BcWdua0xQajQwdm96N01idTA4ckJ1SnI2aE1tYXB6bldyNE9GcjV6dGNNSnduZU9lVm5KSU5hVmJ5TW1WQjBvaS1zZjFaVEV5VjJKM0diNA?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 76,
@@ -403,12 +403,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Tue, 22 Dec 2026 16:30:52 GMT",
+      "published": "Wed, 23 Dec 2026 01:20:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "A new class of drugs could reshape treatment for a common blood cancer. J&J is leading the race",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1KZ1Q2RHNUcWV3SzFYQXJQdUt0b2lGTDEtVHU5WFdUdGxoY2lpaGcyMjlfN0k4a1QxZk5mamRjay1rYkVkcmpUWVNtRDMtVHl3SU5tX1Q0NlJvMEMwQ1BDUGp1UmxpSDhGRlZ0NFFvQzd0c1I2WHfSAXtBVV95cUxPcVF3OHh3eEw2Vk4xY2t5OHlRMENPLXFlMzNOZnpJR2VMY0lNa2lScHRZRnoySTl0Zlc3bWU0R2hTbE5PWHA5RWdzcGZNMDl0b1A2Y1RoNXhaYUhla2Vvdkd5ZktjR3MyYS1Xek1VSlBWZDJWcTlKZ1BPMTQ?oc=5",
+      "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -416,7 +416,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 12:00:01 GMT",
+      "published": "Wed, 23 Dec 2026 17:09:17 GMT",
       "cross_source_hits": 1
     },
     {
@@ -429,7 +429,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Tue, 22 Dec 2026 14:00:00 GMT",
+      "published": "Tue, 22 Dec 2026 13:13:07 GMT",
       "cross_source_hits": 1
     },
     {
