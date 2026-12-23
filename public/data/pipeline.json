@@ -1,5 +1,195 @@
 [
   {
+    "id": 1798046702481,
+    "title": "Texas A&M Poaches UConn's Championship Architect David Benedict",
+    "topic": "david benedict",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 17:25 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "In 2025, UConn added a women’s basketball national championship after men’s titles in 2023 and 2024.",
+    "writer_ai": "gemini:gemini-3.6-flash",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=1); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Iain Cridland)",
+      "Unsplash (Jackson Barger)",
+      "Unsplash (Jadon Johnson)",
+      "Unsplash (Matthew Jungling)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_onyx",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dQxQaBiXjU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball game",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dW4jQ838bu"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball court",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PsT3MK42MI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball arena",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/CXDu0RPFJJ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "david benedict athletic",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Chennis_Berry"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "david benedict athletic",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/David_Tomlinson_(Canadian_actor)"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rWmHif6Qz2"
+      },
+      {
+        "type": "Video Clip",
+        "query": "football stadium",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Se5T773RSc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "david benedict oversaw",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Military_career_of_Benedict_Arnold%2C_1777%E2%80%931779"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball arena",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4pzoFDtnxo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "uconn women basketball",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Honors_the_2016_UConn_Women%27s_Basketball_Team.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "david benedict college stadium spotlight night dark mood",
+        "provider": "Unsplash (Jackson Barger)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/stadium-illuminated-with-red-lights-at-night-HzEbXnpPA-M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "college stadium spotlight night dark mood",
+        "provider": "Unsplash (Jadon Johnson)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/drake-university-bulldogs-stadium-with-spectators-Qde7l6lv2as"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Texas A&M Aggies stadium Kyle Field",
+        "provider": "Unsplash (Iain Cridland)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-stadium-with-a-cloudy-sky-in-the-background-p1d1ufnbHS4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Texas A&M Aggies stadium Kyle Field",
+        "provider": "Unsplash (Matthew Jungling)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-and-white-stadium-during-sunset-Q82s3-N6QOs"
+      },
+      {
+        "type": "Video Clip",
+        "query": "money stacks",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nOUrj9NBYa"
+      },
+      {
+        "type": "Video Clip",
+        "query": "money stacks",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/x72d8Prmz2"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "david benedict move",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Pope_Benedict_XVI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball arena",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/iqhPgZPO5v"
+      },
+      {
+        "type": "Video Clip",
+        "query": "basketball game",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm"
+      }
+    ]
+  },
+  {
     "id": 1798044469888,
     "title": "How Greg Gutfeld's Childhood Economics Compare to Modern Wealth Realities",
     "topic": "greg gutfeld",

@@ -1,5 +1,27 @@
 [
   {
+    "title": "Texas A&M Poaches UConn's Championship Architect David Benedict",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.6-flash",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Iain Cridland)",
+      "Unsplash (Jackson Barger)",
+      "Unsplash (Jadon Johnson)",
+      "Unsplash (Matthew Jungling)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T17:25:02.480134+00:00"
+  },
+  {
     "title": "How Greg Gutfeld's Childhood Economics Compare to Modern Wealth Realities",
     "channel": "History, Unpacked",
     "format": "Long-Form",
