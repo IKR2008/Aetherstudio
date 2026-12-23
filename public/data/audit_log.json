@@ -1,5 +1,21 @@
 [
   {
+    "title": "Why 1952's Secret UFO Files Just Surfaced",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T18:48:17.913270+00:00"
+  },
+  {
     "title": "Olympiacos vs AEK: The 102nd Season Clash",
     "channel": "History, Unpacked",
     "format": "Shorts",

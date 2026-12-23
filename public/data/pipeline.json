@@ -1,5 +1,154 @@
 [
   {
+    "id": 1798051697914,
+    "title": "Why 1952's Secret UFO Files Just Surfaced",
+    "topic": "Pentagon Declassified 1952 Project Blue Book UFO Files Released December 2026",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 18:48 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "One massive 1952 government file drop just exposed forgotten skies.",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_onyx",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "washington dc",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/u3FCCXV9gS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/hv4W0xV4af"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IhCr2c4daf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/hV3xjiORHB"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PEbDfzKMdz"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/JIxaTHXhhS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/LMcKS5rCuV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "capitol building",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Y12EKZcmSl"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/iYPyDjkeQV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/11EOdx9qjO"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage audio",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/dEPKxTfTkB"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BJogaVgeBu"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/OZfZXy4k4x"
+      },
+      {
+        "type": "Video Clip",
+        "query": "american flag",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/j9ZtGgPrC6"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IZKB4qwfkp"
+      }
+    ]
+  },
+  {
     "id": 1798046748192,
     "title": "Olympiacos vs AEK: The 102nd Season Clash",
     "topic": "olympiacos vs aek",
