@@ -1,5 +1,222 @@
 [
   {
+    "id": 1798062903905,
+    "title": "Dylan Bakalar's Top 10 Games of 2026",
+    "topic": "Dylan Bakalar's Top 10 Games of 2026",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 21:55 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Dylan Bakalar just ranked 2026's best games!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Amirali Parsa)",
+      "Unsplash (Chuck Fortner)",
+      "Unsplash (ELLA DON)",
+      "Unsplash (Ezequiel Garrido)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Giorgio Trovato)",
+      "Unsplash (Javier Martínez)",
+      "Unsplash (Luis Villasmil)",
+      "Unsplash (Nikita Kachanovsky)",
+      "Unsplash (Sam Pak)",
+      "Unsplash (Simone Secci)",
+      "Unsplash (nguyen quan)"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "backfill:christmas lights",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Rg7ug0t9Ht"
+      },
+      {
+        "type": "Video Clip",
+        "query": "backfill:christmas lights",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/6j5FcFZlak"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "backfill:Mystery question mark neon sign",
+        "provider": "Unsplash (Simone Secci)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-neon-question-mark-on-wall-49uySSA678U"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "backfill:Mystery question mark neon sign",
+        "provider": "Unsplash (Simone Secci)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-neon-question-mark-on-black-wall-UQw2KouMFU8"
+      },
+      {
+        "type": "Video Clip",
+        "query": "christmas lights",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Rg7ug0t9Ht"
+      },
+      {
+        "type": "Video Clip",
+        "query": "christmas lights",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/6j5FcFZlak"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Mystery question mark neon sign",
+        "provider": "Unsplash (Simone Secci)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-neon-question-mark-on-wall-49uySSA678U"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Mystery question mark neon sign",
+        "provider": "Unsplash (Simone Secci)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-neon-question-mark-on-black-wall-UQw2KouMFU8"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "gaming setup",
+        "provider": "Unsplash (Florian Olivo)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "neon computer",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/bTylW2OT5c"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BUualSUsgd"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dylan bakalar Person gaming with controller close up",
+        "provider": "Unsplash (Luis Villasmil)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-holding-black-and-gray-game-controller-ITFwHdPEED0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Person gaming with controller close up",
+        "provider": "Unsplash (Sam Pak)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-holding-black-game-controller-X6QffKLwyoQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "gaming setup",
+        "provider": "Unsplash (Chuck Fortner)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/gaming-workspace-with-neon-signs-LFVBohYmtgc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "neon computer",
+        "provider": "Unsplash (ELLA DON)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-computer-keyboard-sitting-on-top-of-a-desk-gETE8IyZPrM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "golden trophy",
+        "provider": "Unsplash (Giorgio Trovato)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/yellow-and-white-trophy-_XTY6lD8jgM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "golden trophy",
+        "provider": "Unsplash (Ezequiel Garrido)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-trophy-sitting-on-top-of-a-lush-green-field-E_OVdx3dbnU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:golden trophy",
+        "provider": "Unsplash (Ezequiel Garrido)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-trophy-sitting-on-top-of-a-lush-green-field-E_OVdx3dbnU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dylan bakalar Person looking at phone sadly",
+        "provider": "Unsplash (Amirali Parsa)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-person-holding-a-phone-664eGz6v0sg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Person looking at phone sadly",
+        "provider": "Unsplash (nguyen quan)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-woman-sitting-on-the-ground-looking-at-her-cell-phone-plcq0RpEX6o"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person looking phone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TgdecI1zik"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Abstract gaming controller explosion",
+        "provider": "Unsplash (Nikita Kachanovsky)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-sony-ps4-dualshock-controller-over-persons-palm-FJFPuE1MAOM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Abstract gaming controller explosion",
+        "provider": "Unsplash (Javier Martínez)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/game-controller-in-neon-light-hUD0PUczwJQ"
+      }
+    ]
+  },
+  {
     "id": 1798056641482,
     "title": "Clint Eastwood's Legend Remembered at 96",
     "topic": "Clint Eastwood Dies at 96 Legendary Hollywood Actor and Director Legacy",

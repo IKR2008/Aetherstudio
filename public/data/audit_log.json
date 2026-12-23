@@ -1,5 +1,33 @@
 [
   {
+    "title": "Dylan Bakalar's Top 10 Games of 2026",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Amirali Parsa)",
+      "Unsplash (Chuck Fortner)",
+      "Unsplash (ELLA DON)",
+      "Unsplash (Ezequiel Garrido)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Giorgio Trovato)",
+      "Unsplash (Javier Martínez)",
+      "Unsplash (Luis Villasmil)",
+      "Unsplash (Nikita Kachanovsky)",
+      "Unsplash (Sam Pak)",
+      "Unsplash (Simone Secci)",
+      "Unsplash (nguyen quan)"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-23T21:55:03.904093+00:00"
+  },
+  {
     "title": "Clint Eastwood's Legend Remembered at 96",
     "channel": "History, Unpacked",
     "format": "Shorts",
