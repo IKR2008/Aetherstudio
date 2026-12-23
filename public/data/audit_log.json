@@ -29,22 +29,20 @@
     "title": "The $200B Gaming Shift",
     "channel": "Tech Briefing",
     "format": "Shorts",
-    "writer_ai": "groq:qwen/qwen3.8-27b",
-    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "writer_ai": "gemini:gemini-3.6-flash",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
     "media_providers": [
+      "AetherStudio",
       "AetherStudio Synth",
-      "Coverr",
       "Kokoro-82M (ONNX)",
-      "Unsplash (Florian Olivo)",
-      "Unsplash (Julia Taubitz)",
-      "Unsplash (National Institute of Allergy and Infectious Diseases)",
-      "Unsplash (gooner fn)",
-      "Wikimedia Commons"
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
     ],
     "passed": true,
     "score": 97,
     "reason": "Passed all 6 automated safety, copyright & media checks.",
-    "timestamp": "2026-12-23T16:21:28.788644+00:00"
+    "timestamp": "2026-12-23T16:47:26.528483+00:00"
   },
   {
     "title": "Mike Bobo's Offense vs. BYU",

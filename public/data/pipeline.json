@@ -343,26 +343,24 @@
     "format": "Shorts",
     "stage": "QC & Copyright Gate",
     "progress": 100,
-    "time": "Cloud · Dec 23 16:21 UTC",
+    "time": "Cloud · Dec 23 16:47 UTC",
     "score": 97,
     "tag": "CLOUD READY",
     "color": "#34d399",
     "youtube_url": "",
-    "hook": "The $200B gaming market just changed its core rules.",
-    "writer_ai": "groq:qwen/qwen3.8-27b",
-    "auditor_ai": "gemini:gemini-3.5-flash-lite",
-    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "hook": "Villanova thought they secured Ohio State's star for a championship run.",
+    "writer_ai": "gemini:gemini-3.6-flash",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=1); Groq & OpenRouter backups",
     "media_providers": [
+      "AetherStudio",
       "AetherStudio Synth",
-      "Coverr",
       "Kokoro-82M (ONNX)",
-      "Unsplash (Florian Olivo)",
-      "Unsplash (Julia Taubitz)",
-      "Unsplash (National Institute of Allergy and Infectious Diseases)",
-      "Unsplash (gooner fn)",
-      "Wikimedia Commons"
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
     ],
-    "vision_verified_cuts": 5,
+    "vision_verified_cuts": 0,
     "licenses": [
       {
         "type": "Voiceover",
@@ -383,156 +381,137 @@
         "rights_verified": true
       },
       {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/BUualSUsgd",
-        "vision_verified": true
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
+      },
+      {
+        "type": "Visual Background",
+        "query": "dark-motion-fallback",
+        "provider": "AetherStudio",
+        "license": "Original Procedural Visual",
+        "source_url": "local"
       },
       {
         "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/nVeomjBiRm",
-        "vision_verified": true
+        "query": "ohio state buckeyes",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_Honors_the_2015_College_Football_Playoff_National_Champion_Ohio_State_Buckeyes.webm"
       },
       {
         "type": "Video Clip",
-        "query": "reused:video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/nVeomjBiRm",
-        "vision_verified": true
-      },
-      {
-        "type": "Video Clip",
-        "query": "reused:reused:video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/nVeomjBiRm",
-        "vision_verified": true
-      },
-      {
-        "type": "Video Clip",
-        "query": "moving market",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/5sW9DpGTXr"
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/1LMqxQ5eVl",
-        "vision_verified": true
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/79JVmW8DHo"
-      },
-      {
-        "type": "Video Clip",
-        "query": "reused:video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/79JVmW8DHo"
+        "query": "reused:ohio state buckeyes",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_Honors_the_2015_College_Football_Playoff_National_Champion_Ohio_State_Buckeyes.webm"
       },
       {
         "type": "Photo (Ken Burns)",
-        "query": "urban fantasy cityscape, occult ritual, six heroes, dark atmosphere",
-        "provider": "Unsplash (gooner fn)",
-        "license": "Unsplash License (Free Commercial)",
-        "source_url": "https://unsplash.com/photos/spider-man-swings-through-a-blurry-dark-cityscape-GYbsi9Mm_R8"
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/oihaLuXlMw"
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/ntEkqNCmdO"
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/JYsyk3il86"
+        "query": "basketball court",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/White_House_tennis_court"
       },
       {
         "type": "Photo (Ken Burns)",
-        "query": "microscopic view of a virus attacking cells, vibrant colors",
-        "provider": "Unsplash (National Institute of Allergy and Infectious Diseases)",
-        "license": "Unsplash License (Free Commercial)",
-        "source_url": "https://unsplash.com/photos/a-group-of-red-and-black-cells-on-a-blue-background-cxUtwHxNGmo"
+        "query": "reused:basketball court",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/White_House_tennis_court"
       },
       {
         "type": "Photo (Ken Burns)",
-        "query": "retro pixel art style, underground tunnel, character with pickaxe",
-        "provider": "Unsplash (Julia Taubitz)",
-        "license": "Unsplash License (Free Commercial)",
-        "source_url": "https://unsplash.com/photos/pixel-art-tiles-at-thorildsplan-station-z8VJP51oF_s"
+        "query": "basketball game",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/History_of_basketball"
       },
       {
         "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/HD3Tqf2ndH"
+        "query": "flashing",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Flashing_the_Lights.webm"
       },
       {
         "type": "Video Clip",
-        "query": "business meeting",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/E2fvLOD64u"
-      },
-      {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/8tTBIIMa4z"
+        "query": "flashing",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:HAWK_beacon_flashing_red.webm"
       },
       {
         "type": "Photo (Ken Burns)",
-        "query": "ars technica",
+        "query": "devin royal royal",
         "provider": "Wikimedia Commons",
         "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Veronica_Belmont_at_Ars_Technica_party.jpg"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Devin_Titus_of_Stellenbosch_FC_during_the_2022-23_DStv_Premiership_match_against_Royal_AM.jpg"
       },
       {
         "type": "Photo (Ken Burns)",
-        "query": "gaming setup",
-        "provider": "Unsplash (Florian Olivo)",
-        "license": "Unsplash License (Free Commercial)",
-        "source_url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"
+        "query": "devin royal royal",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Devin_Townsend_Project_-_live_at_the_Royal_Albert_Hall_2015.jpg"
       },
       {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/pB7bdoTygf"
+        "type": "Photo (Ken Burns)",
+        "query": "basketball game",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/List_of_NBA_single-game_scoring_leaders"
       },
       {
-        "type": "Video Clip",
-        "query": "video gaming",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/lg18iywndb"
+        "type": "Photo (Ken Burns)",
+        "query": "basketball court",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amplus_Basketball_Court_-_October_2023.jpg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "arena crowd",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Sydney_SuperDome"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "empty basketball arena",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/State_Farm_Arena"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:empty basketball arena",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/State_Farm_Arena"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:reused:empty basketball arena",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/State_Farm_Arena"
       }
     ]
   },
