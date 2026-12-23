@@ -1,5 +1,149 @@
 [
   {
+    "id": 1798055109800,
+    "title": "Clint Eastwood's Legend Remembered at 96",
+    "topic": "Clint Eastwood Dies at 96 Legendary Hollywood Actor and Director Legacy",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 23 19:45 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Hollywood just lost its toughest cinematic icon at ninety-six!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=1); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Wikimedia Commons Video"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/LKsFnrj3rv"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/elflID0VfU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Dg3sdTadUY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/yaoySdqbxT"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9N6dICm3cv"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/5q7Kr0q0Eu"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Qw9STh36QX"
+      },
+      {
+        "type": "Video Clip",
+        "query": "cinema film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pCnbFS5C92"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/tRT2H9mSaf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "carpet",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/allen_carpet"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage hollywood",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/yoCn2xQ4JA"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nH1DUsuM2Q"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/jnB9WswvNc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hollywood",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:45_Minutes_from_Hollywood_(1926).webm"
+      }
+    ]
+  },
+  {
     "id": 1798051697914,
     "title": "Why 1952's Secret UFO Files Just Surfaced",
     "topic": "Pentagon Declassified 1952 Project Blue Book UFO Files Released December 2026",
