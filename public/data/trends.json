@@ -1,17 +1,30 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-24T21:57:38.734307+00:00",
+  "updatedAt": "2026-12-24T22:18:10.917427+00:00",
   "count": 35,
   "items": [
+    {
+      "title": "dow jones industrial average",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 94,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Thu, 24 Dec 2026 13:50:00 -0800",
+      "cross_source_hits": 1
+    },
     {
       "title": "ksenia rakhmanchik",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 96,
+      "virality_score": 92,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
+      "format": "Short 9:16",
       "region": "US",
       "published": "Thu, 24 Dec 2026 13:40:00 -0800",
       "cross_source_hits": 1
@@ -21,23 +34,10 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 92,
+      "virality_score": 88,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
-      "region": "US",
-      "published": "Thu, 24 Dec 2026 13:20:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "martin short",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 90,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
       "region": "US",
       "published": "Thu, 24 Dec 2026 13:20:00 -0800",
       "cross_source_hits": 1
@@ -69,8 +69,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObDhWWVI3VGJ0QzBvc2ZJX0NjN3pOTXJrZlJ2Z3dBOEhNUHZ0b3FtZzFJMXhGd1NMaFlUSWgwWmtvRmJGcFZ5aXdleTJVVllJeVhHRWtyMHQ2YkJBRF9NMTdsVDNIUUZPMVo5Ni1Qekt0R2dBRWtBbk1aUzVULUo1R0NUU2JHZUNEYzFweW1GYzljY085ams5RHlIaXpVclFMOUFyUQ?oc=5",
+      "title": "Christmas Eve spacewalk disrupted by jammed connector in space station coolant system",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9uOUtKdDdPUG5ySDVIdWZVcGpIMXdnWG54aF9BeVVzYndyZ3d3UDdIYXRjOXRtb0RTT0E1UDlQSTZhc1ZBNlpOV2k5dFpsbHFBRl9iVEZpakppbkJfaVFqVWNDT0xkZkRDQ1dtNThFQ1NPcUlnd0c5dEkwZ2FuUm8?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 88,
@@ -78,7 +78,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 20:25:34 GMT",
+      "published": "Thu, 24 Dec 2026 13:19:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -95,16 +95,16 @@
       "cross_source_hits": 1
     },
     {
-      "title": "openai rogue ai story debunked",
+      "title": "martin short",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
-      "channel": "Tech Briefing",
+      "channel": "History, Unpacked",
       "virality_score": 86,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 13:10:00 -0800",
+      "published": "Thu, 24 Dec 2026 13:20:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -121,8 +121,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "OpenAI’s Altman warns AI has reached a turning point, urges stronger federal oversight",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1BLM09sNGI0NHVQaktWMGFlMXpjM1FWQnNZeDZud0tkZFZEWnh2WGlMR1piY0tEcVAwN0tpcUk5X0JjbjZJbHkzdUhPSHJsTmNNdTVSNndTOHlyYVpfajJ2VUJHODIyZmpsQk9jTUFPRkI1dF9nRWd5Y0xQbllsdkhqUkhhMHo4RWJ5RGNYQ19CdThWT2lLamdPMFE?oc=5",
+      "title": "Flights resume at NYC and NJ airports as holiday travelers slog through storm",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUEpFRGw1RlFqZzV0Wi1HZzZHMHFVZVRtY0ZWbDJzSzFWTlAtT3JSOE5uMk5MbFZ5Smlfb0VSRy1BUnVLM1NLc0RDVHhYWDA2Zk5JZTlvREwyQzQyS0pKQTVXZFlCTGxtMlFVZWZEVENQR1YxdDZoUzVhNUw1SnpUeXF0VzJkU1R1V2UydjFlQnV1aThuOS0wVTFIVVV0Q0FyZHdlaFF4WTI2dFVXY0g2cEhn?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 86,
@@ -130,7 +130,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 17:18:00 GMT",
+      "published": "Thu, 24 Dec 2026 19:18:45 GMT",
       "cross_source_hits": 1
     },
     {
@@ -173,8 +173,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NYk1EdTRmRU0tNXB5QXd6bkpHVFFydi1pR2Zkb2xvVXRIeVBNYUxXUU8zNkRYenhtaHBNdW1aSlJILXpEWlJqVm1iLU05NzI1WjhidDhmNXRNa3ZqTlQ3LXJFZ0RjcEt5WU5KejhzV1d3UDJNZ2pv0gF8QVVfeXFMTWhwN2hsQUZIR3BGeHJib3A2dWcwak0yV2pRM0hNMUpuc3ZIekE0LXhhTWJ6LVY1R0VCSlhKVXNGYkJrYmlLX2hUZTFOZzVmdlA5TGQyTUh1M2lhbTdaaGljN1hZM0FHYk9nX3hMZ29rZWRWQUFPdm5icFozeQ?oc=5",
+      "title": "OpenAI’s Altman warns AI has reached a turning point, urges stronger federal oversight",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV1BLM09sNGI0NHVQaktWMGFlMXpjM1FWQnNZeDZud0tkZFZEWnh2WGlMR1piY0tEcVAwN0tpcUk5X0JjbjZJbHkzdUhPSHJsTmNNdTVSNndTOHlyYVpfajJ2VUJHODIyZmpsQk9jTUFPRkI1dF9nRWd5Y0xQbllsdkhqUkhhMHo4RWJ5RGNYQ19CdThWT2lLamdPMFE?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 84,
@@ -182,7 +182,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 18:39:00 GMT",
+      "published": "Thu, 24 Dec 2026 17:18:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -212,7 +212,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "apple emergency iphone security update",
+      "title": "openai rogue ai story debunked",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "Tech Briefing",
@@ -221,7 +221,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 13:00:00 -0800",
+      "published": "Thu, 24 Dec 2026 13:10:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -290,8 +290,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "NYC Flights Disrupted as Holiday Storm Snarls Northeast Travel",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMGJhemV3N1cwRW4xUEk4Q1hIUVQxSGxUMk9Fa2VMOGFsdzFNSUE3cENsVV9ZeTY5b0JUZnJ4X3p2TzdOUTV0VXRHN3JTSEdwbGhMM3NYNWI0ZGxSYlBXUEo0ei1tMmZjd0d2NEpKVnRERi1UYy1rOEtVNDRGeWlLejVMeFd4MW1LM1ExU2ZRa0dVbXgxTjNtVmFmcFJqQzhFOGZ4VXd0QlB3VEVrdUc2QW9CZlo?oc=5",
+      "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NYk1EdTRmRU0tNXB5QXd6bkpHVFFydi1pR2Zkb2xvVXRIeVBNYUxXUU8zNkRYenhtaHBNdW1aSlJILXpEWlJqVm1iLU05NzI1WjhidDhmNXRNa3ZqTlQ3LXJFZ0RjcEt5WU5KejhzV1d3UDJNZ2pv0gF8QVVfeXFMTWhwN2hsQUZIR3BGeHJib3A2dWcwak0yV2pRM0hNMUpuc3ZIekE0LXhhTWJ6LVY1R0VCSlhKVXNGYkJrYmlLX2hUZTFOZzVmdlA5TGQyTUh1M2lhbTdaaGljN1hZM0FHYk9nX3hMZ29rZWRWQUFPdm5icFozeQ?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 80,
@@ -299,7 +299,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 19:38:40 GMT",
+      "published": "Thu, 24 Dec 2026 18:39:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -394,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "UAE official ditches stake in Trump family crypto company: Report",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORmY5UXk0MDFGYVdtVm9MMXl6MHhDTlF2YjV3QnZQSWNrV1BEUXpYeU9zNFJQbWljRERIOE1ER0lNbjhGbGVXQTZiYk5uaXk0enpOZldFZk1BNWNKbUNPbVRwZDB6Zm54WmJxNFNBQS1aNExtREpLanFXQnFHTnFaekhoQ2ROc2kwblZF0gGQAUFVX3lxTFBTRlZ1U1VZOFU1YUNBY1p0NXczWG9IN1NXUmt2M3RTYUlKdi15VFhqY0dYRmZIc0FIclk4eW5fYzRsMEtMaWU3bjZhUERDTGNoZzhmVTRyZDVIUUMyQUo1VGhLRmFGZV9abmw0V1BpYk5GUWV0UW4zNXJqcHN1ZnBOYVJZd244a2g5T0EzRTZOMQ?oc=5",
+      "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSXdueHdFZjEtZC1OS2psYmVrNktTOGZpbWtnNV9HSkoyR004VXJfTFpyVGw0Tk55a1JEcGNhNXhpWnZ4Nzlfakt5UEtnQzR3dlJINjAtRjR5eE5CT18wRnQzQ2V6MklKd0txM1pLd2RQVG5CZVQxSkVpTGRYRkJOc2pR?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -403,7 +403,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 15:30:00 GMT",
+      "published": "Thu, 24 Dec 2026 19:09:46 GMT",
       "cross_source_hits": 1
     },
     {
@@ -420,8 +420,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "The New ‘Harry Potter’ Trio Prepares to Stupefy Us All",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeEU5MHZYeXRoRXoxTnhvT0p3Um5BUFFjX2c1M2M3N1pPVG11cmZLTC0yQW5qZmU5aDM5SnRoX2swOVhwUko0MG9nTUlMbXNLS2VFYzVrTnFiblhQM1E3clc5eFJyaXd5V3Y1SXoyMk9IMlBnVXpiSXZmWFVLNzVlQlEtTjJMVVoyN1BzZWdabkZBaTg1dFdicGlKVW9OX1RqX2h6X1R2Y1RfNExJWkNrX1pXNWtIaW1FX3Jj?oc=5",
+      "title": "‘Married at First Sight’ stars Chris and Nicole Thielk announce death of 11-month-old son",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbE02NTVVVG9vTlkxbnpxSzVhdkpVSTNEejkxWUVDRFZVcmtQbWhnTlFQel9ZUDN2cS1Tb0J0SEd1anQzUHlGcUczYlQxc2tKQ21iWThkOGIzdG9uUnkyQ2N3cGxuWU83bEMxN00zbEFkeTZMa2wxVUl3YVhrYktKZ1JaYVV6V3QyTXRUc2lPOFNfVFVMN3c?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 76,
@@ -429,7 +429,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 16:38:19 GMT",
+      "published": "Thu, 24 Dec 2026 19:22:43 GMT",
       "cross_source_hits": 1
     },
     {
@@ -446,8 +446,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZk1fZXVzanMyQnI0aVVrMEIzTUwtVmE1VWpYVzVXdjBSQzFMd1NRQ0pRb0wyRUJaMlRlV3hneS14d0NEOUIwQTRvV3ZsamJBSTBSY0g1Tl96R0txZWJ0UHQ1akxUU0NIUlc3X1FrYmxTNjcxZzd4RlRkSkN2VmVwTGlfZ2g5cElfbTAw?oc=5",
+      "title": "Why investors are suddenly obsessed with 2 century-old analog brands",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMVJOZjZ5ZDdKUkFCNkNyeGJCdUJheUxxc3pLY1J6bERYemMzMlZsNkJvT0RKakxoZUlBdV9KT19udjJOM1FvNDRMZ3lHN004RHo4TkNweDZvVnZRZ280V0EyYzJrNmtMWkZDMV9NRWpRa3JjM0tlWndsRDV2WTBoQXdpbkdkbUNLenpvU3o3bFMwYXB1bGN1d19ubk1kaXPSAaQBQVVfeXFMT0lFSlIwOVFLY1VBaDZ0MTF1R1Nvb0ZaQ3B0VnYtSzNlQVo0TTVhMG5xcUxnS1dKb2hxSjNndlhNaVNPalhZR3BhWHUwcnE0ZzVzdG9lUTR4d3Jwa0pDRWhpdV8wMmRkOGdJUHhFMmVfelZPWlQ1TXB3c1NKWElQVFJ2V29sb3JjcFU5TWNFNzFNY01TYlR0dGFWcXFJNVpmdkdxWUo?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 74,
@@ -455,7 +455,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 12:27:24 GMT",
+      "published": "Thu, 24 Dec 2026 20:31:00 GMT",
       "cross_source_hits": 1
     }
   ]
