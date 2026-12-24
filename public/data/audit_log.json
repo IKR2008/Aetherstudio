@@ -1,5 +1,28 @@
 [
   {
+    "title": "The Best Tech of 2026 Wasn't the Stuff Companies Wanted Me to Buy",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Amal S)",
+      "Unsplash (BoliviaInteligente)",
+      "Unsplash (Mel Lituañas)",
+      "Unsplash (Towfiqu barbhuiya)",
+      "Unsplash (Wanttobuyleica Wong)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-24T22:00:29.353566+00:00"
+  },
+  {
     "title": "NASA's Christmas Eve Spacewalk 102 Crisis",
     "channel": "History, Unpacked",
     "format": "Shorts",

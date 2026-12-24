@@ -1,5 +1,175 @@
 [
   {
+    "id": 1798149629355,
+    "title": "The Best Tech of 2026 Wasn't the Stuff Companies Wanted Me to Buy",
+    "topic": "The best tech of 2026 wasn’t the stuff companies wanted me to buy",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 24 22:00 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Ars Technica just exposed the 2026 tech lie!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=1); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Amal S)",
+      "Unsplash (BoliviaInteligente)",
+      "Unsplash (Mel Lituañas)",
+      "Unsplash (Towfiqu barbhuiya)",
+      "Unsplash (Wanttobuyleica Wong)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "backfill:music stage",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/FHbyqqS1VM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "backfill:minimalist desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/M41e6wonu6"
+      },
+      {
+        "type": "Video Clip",
+        "query": "music stage",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/FHbyqqS1VM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "minimalist desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/M41e6wonu6"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Close up of Flipper Zero and Flipper One devices side by side",
+        "provider": "Unsplash (Amal S)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-small-electronic-devices-on-a-dark-surface-7gaxRnvdEAc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Close up of Flipper Zero and Flipper One devices side by side",
+        "provider": "Unsplash (Wanttobuyleica Wong)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-cell-phone-sitting-next-to-a-yellow-ring-bxCWNeHfCpo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "reused:Close up of Flipper Zero and Flipper One devices side by side",
+        "provider": "Unsplash (Wanttobuyleica Wong)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-cell-phone-sitting-next-to-a-yellow-ring-bxCWNeHfCpo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tech 2026 zdnet",
+        "provider": "Unsplash (BoliviaInteligente)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-cubes-with-red-numbers-2026-on-textured-surface-zquGd4MNJRk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PEbDfzKMdz"
+      },
+      {
+        "type": "Video Clip",
+        "query": "finance business",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/0FW9yIS3na"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Meets_with_the_Prime_Minister_of_the_United_Kingdom.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_and_Prime_Minister_of_Italy_Hold_a_Joint_Press_Conference.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "microchip",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zoom_Into_a_Microchip.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Business Insider logo with AI chip graphic",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Jensen_Huang"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "quiet clean workspace",
+        "provider": "Unsplash (Towfiqu barbhuiya)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/hands-cleaning-desk-with-spray-bottle--9gPKrsbGmc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person looking",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TgdecI1zik"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Person looking at camera with a questioning expression",
+        "provider": "Unsplash (Mel Lituañas)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/woman-wearing-black-and-white-shirt-looking-above-bpxgyD4YYt4"
+      }
+    ]
+  },
+  {
     "id": 1798126714631,
     "title": "NASA's Christmas Eve Spacewalk 102 Crisis",
     "topic": "NASA Christmas Eve Spacewalk 102 Astronauts Anil Menon and Joshua Kutryk Fix Failed ISS Cooling Pump December 24 2026",
