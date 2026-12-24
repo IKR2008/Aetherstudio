@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-24T03:03:53.183035+00:00",
+  "updatedAt": "2026-12-24T03:57:02.854151+00:00",
   "count": 35,
   "items": [
     {
-      "title": "mustafa ali",
+      "title": "demar derozan",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,11 +13,11 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:50:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:40:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "sonny cumbie",
+      "title": "nikola jokic",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -26,11 +26,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:50:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:40:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "celtics score",
+      "title": "walker kessler",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,24 +39,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:50:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:40:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "donald trump",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 90,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "Wed, 23 Dec 2026 18:40:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "warriors vs clippers",
+      "title": "chicago bulls vs miami heat",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -65,7 +52,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:30:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -82,8 +69,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Gasoline tempers monthly US PCE inflation, but price pressures remain elevated",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOHZ4Nmp6YmlIN29faEJFVHN4S2FMMzhiN0Y3YUQyeDUxdU5mNmFndjkzYmFTY1dsUEt6S052WW1LazloY3lsNlp5RzBMZmFQWmRzWG94ZGJiVXN1VkpRMzJrUTdvS1JiYzV6U01JS2dFXzhxTmFFUHBqOWd3RXoySWExZzdybW1kckxzMFpRdGZVdE0?oc=5",
+      "title": "SpaceX stock donations sparked 2.3 million Trump Account sign-ups. There's still time to claim yours.",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPemdQNVJ3Q2Z0M3VoaGZOS1NFMjRDZzJyRlQzc2dvX0VtYkR0VXhNSEs3cVVoVmY3aHZNWk5wY3ZOVmxGcWFwY01aOWprdE1FM3VrS3JCa2d1U0VyNzFEdS00RFRWS2x0c3BmeHBQZW1ndk81RlhuQW5aZUphSTFTLUpnUlA5WmdDQVp4NU5ueHVyNUgzV0xrR2lsSTNQc05ZbWVtY0ZnSk9GMjJTNG9RaDZiT3EzNHF0Skl3b0Q4ZVJpQm1WdlBOVW1Nd0pZelFkNGJLcGJQVlBPQ2pzOFVzMlVUamlxUmtFZXQ0ZTNB?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 88,
@@ -91,7 +78,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 23:39:48 GMT",
+      "published": "Wed, 23 Dec 2026 19:54:43 GMT",
       "cross_source_hits": 1
     },
     {
@@ -121,7 +108,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "vince vaughn",
+      "title": "jumanji open world",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -130,7 +117,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:20:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -147,8 +134,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "SpaceX stock donations sparked 2.3 million Trump Account sign-ups. There's still time to claim yours.",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPemdQNVJ3Q2Z0M3VoaGZOS1NFMjRDZzJyRlQzc2dvX0VtYkR0VXhNSEs3cVVoVmY3aHZNWk5wY3ZOVmxGcWFwY01aOWprdE1FM3VrS3JCa2d1U0VyNzFEdS00RFRWS2x0c3BmeHBQZW1ndk81RlhuQW5aZUphSTFTLUpnUlA5WmdDQVp4NU5ueHVyNUgzV0xrR2lsSTNQc05ZbWVtY0ZnSk9GMjJTNG9RaDZiT3EzNHF0Skl3b0Q4ZVJpQm1WdlBOVW1Nd0pZelFkNGJLcGJQVlBPQ2pzOFVzMlVUamlxUmtFZXQ0ZTNB?oc=5",
+      "title": "UAE investors are pulling stake in Trump family-linked crypto firm",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNLTBEakxYa0lBbE14S2dHeU5iY0ZOVnp6aFEwYWhMa0Y5S3AtY2MyLWFXdXl3aWVyeFpkdzJYdDJyUGttSkdzYXZpYTFOY0ZZZU1nTzR3Nnp1Q050MXRrQWc2NVF4ZV9fb2pia2lhR2hZa2dvRmxibjJoUEM1Y3pnWHR3?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 86,
@@ -156,7 +143,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 19:54:43 GMT",
+      "published": "Wed, 23 Dec 2026 21:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -186,7 +173,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "hugh grant",
+      "title": "rudy gobert",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -195,7 +182,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:20:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -212,8 +199,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Emirati-Backed Firm Pulls Trump Crypto Investment Amid Prospect of Probes",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbGdRSVhUWUhyeEN5SEFIbm5YVWVydDlNNkR4b09NWFdvbThVVGRndS12OUVCdnUwTWlubkhYMzNmc0g0NEFlN1Z2TnNDQUtBUjBJMERZMFBWMGEtZGxWLUVNbGZrR0JUdXpSWFJkZ2ZQcDJSWE55Nl9kMU44M3VlVm51NkJxeUZHcE9nXw?oc=5",
+      "title": "Gasoline tempers monthly US PCE inflation, but price pressures remain elevated",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOHZ4Nmp6YmlIN29faEJFVHN4S2FMMzhiN0Y3YUQyeDUxdU5mNmFndjkzYmFTY1dsUEt6S052WW1LazloY3lsNlp5RzBMZmFQWmRzWG94ZGJiVXN1VkpRMzJrUTdvS1JiYzV6U01JS2dFXzhxTmFFUHBqOWd3RXoySWExZzdybW1kckxzMFpRdGZVdE0?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 84,
@@ -221,7 +208,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 21:07:45 GMT",
+      "published": "Wed, 23 Dec 2026 23:39:48 GMT",
       "cross_source_hits": 1
     },
     {
@@ -238,8 +225,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Nick Cannon Allegedly Offered Kim Kardashian a House To ‘Have His Babies’",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaVYtSE5PWDRfLXNwWXhueGw2bnB2dThScVJPNmZ0NlhPaGRJREljOWNsZHB6N0FwNGJYb19WTmlGbTgwQW5jV0N1Rlc2SmE4ZzJUMjVSTGxtWnpfSFY5Q1JjVjg4MzRCWVF0cnBJVTl2ZTB4UWlLUGk5SzVKb3duekt6SlAwT2Z4cGpIc3MzZU5tdjFVUllURkxKcm5UU1EteXZ6VzhR?oc=5",
+      "title": "Married at First Sight Alums Nicole Thielk and Chris Thielk Share Death of 11-Month-Old Son Anthony",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVkRhaFVWYjRMYjF1NkplOXFZX3lpTTkyeW4yT3lCem9wc3RVMzExekRsVTl4T3BBUElOZ1lLWjhrSnhrZWphcXI0bVVUVHQ4RndCN2htc1NRQl9KWWpudnk4UE0xOUpPVWJmYWtham5DRU9QaHNjTGJjQ1FOSzIydjBVZFdBRGhxb3Z6bEU5ZjBoZGZfWlNfSWJmalpMUEI3QkdxQXdndWxSSndwcnc?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -247,11 +234,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 17:25:23 GMT",
+      "published": "Thu, 24 Dec 2026 00:58:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "mavericks vs kings",
+      "title": "martin sheen",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -260,12 +247,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 18:10:00 -0800",
+      "published": "Wed, 23 Dec 2026 19:30:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "Friend’s AI pendant is now $999 per month",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQkktVllRaVQ4ZFdNZjBObll2QzZQd1VrUS1pT0VEU2piVzdISGlUclNna3RwTmFTbnVydHQ2SGNJUDkzT1QwVWV5MW55TElTcm5QaF9qWGZjSlB4YW9BZzFORXp3b2pPeUhlX2RsOUduVXRzb2N3UFhZRXQxWWZlWjFvVUpSc3p2?oc=5",
+      "title": "AirPods 4 Pro Are Likely Coming in 2027. Here Are All the Upgrades I’m Expecting",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE41WTlOclpwVi1uUjVoMkhld2lJbHBDN1BxRFlQY05OSW1DYTNvT09uWTNfbUFyX0lWdXVUWVFRd0ZHbmFGeHQ5N2Y0enhvSVJMaE1TYkZJM2xwTnpSVnZCNUxMMEx4WWtvRlloMVpQSndIZEJPUkhF?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 82,
@@ -273,7 +260,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 14:03:21 GMT",
+      "published": "Wed, 23 Dec 2026 13:00:03 GMT",
       "cross_source_hits": 1
     },
     {
@@ -303,8 +290,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Elon Musk and Ashley St. Clair Reach Settlement in Custody Dispute",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRzdXZHlWU0pSQjhNYzIzRWNKVW1vRDRUQ2M1ejh1bmY5ckN1Q2dETWxndlNRTmdDOTBnYk5UWDNHa2pNeW43bGthM3BmcDMwTUpIbmplRTVnNDZEOG41LXdySHJFaGFDSFZwQ1JuTE1YcEdBRG1LTndPcVl6VW50UUJhSUFIcjJhR1RYdw?oc=5",
+      "title": "For new Harry Potter series, there is no magic spell to defeat now-loaded legacy",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd1ZEV1BORDFVSThiOGJfN3BmZmxuT1MxS2doUlVQSkNHM1M5S3cwajQzQ18tbTRqZkNDMlJBeURRRUFzeU1maW5Zc3pNRVRydGhmRHNFbUFmbjExeUMxaFVpeXIyRUdXM3NkdW55WWppakp0Wlp3VFAzZHlEelJMTA?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -312,12 +299,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 22:47:47 GMT",
+      "published": "Wed, 23 Dec 2026 09:00:22 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "AirPods 4 Pro Are Likely Coming in 2027. Here Are All the Upgrades I’m Expecting",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE41WTlOclpwVi1uUjVoMkhld2lJbHBDN1BxRFlQY05OSW1DYTNvT09uWTNfbUFyX0lWdXVUWVFRd0ZHbmFGeHQ5N2Y0enhvSVJMaE1TYkZJM2xwTnpSVnZCNUxMMEx4WWtvRlloMVpQSndIZEJPUkhF?oc=5",
+      "title": "iOS 27.3.1: Apple Pushes Unprecedented Pre-Holiday iPhone Update With 3 Key Fixes",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZ1JuNXhqYkpTSGt6WFVsOEo2RFV1Y3R4WHQyajVMTWcwNHh6Uk1KMzhBOTQ0NVBsTVUwTV9rejlBSUJqcnU2N1JXTU8weWdia291cFFOSy1CV29udVNGZkJjS0lEdVEyOU9iYXBpZndXcTZHclQ2aHNPSjlEallmcjJSN05WZnowNDdYVEpTT3g1cGNXUEpzLWdHVnpiQUpVZUJhcjIwWDlxU0VSUHFOYk5tTzhaS2lVN1ZYb3ItOTE2c2hWdzk0X3gyWQ?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 80,
@@ -325,7 +312,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 13:00:03 GMT",
+      "published": "Wed, 23 Dec 2026 09:38:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -368,8 +355,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "‘Extremely Sophisticated Attack’: Apple Issues Warning as iPhone Users Targeted",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNDUzT3FOOXNteUNpaVp1N2ZjM014ZHFCcE5EZUM1X0Uxdnp2VUtmLXZnNFZmRHY1bTRURnVXeUdvNGJMdVFMdm0xWU4yTUJGcFBmUDFhQTQ0alg5Y3ltMnFlMzFDQmM4TDlfenp1UUF3b0dLNTNfSlY3N3dyV3NYTllhUFR5Y0REV0FqVDdoUlQ2bFczWF9nLW9VQUFyTHZNSm01UXhNOA?oc=5",
+      "title": "Friend’s AI pendant is now $999 per month",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQkktVllRaVQ4ZFdNZjBObll2QzZQd1VrUS1pT0VEU2piVzdISGlUclNna3RwTmFTbnVydHQ2SGNJUDkzT1QwVWV5MW55TElTcm5QaF9qWGZjSlB4YW9BZzFORXp3b2pPeUhlX2RsOUduVXRzb2N3UFhZRXQxWWZlWjFvVUpSc3p2?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 78,
@@ -377,7 +364,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 02:13:00 GMT",
+      "published": "Wed, 23 Dec 2026 14:03:21 GMT",
       "cross_source_hits": 1
     },
     {
@@ -407,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "For new Harry Potter series, there is no magic spell to defeat now-loaded legacy",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd1ZEV1BORDFVSThiOGJfN3BmZmxuT1MxS2doUlVQSkNHM1M5S3cwajQzQ18tbTRqZkNDMlJBeURRRUFzeU1maW5Zc3pNRVRydGhmRHNFbUFmbjExeUMxaFVpeXIyRUdXM3NkdW55WWppakp0Wlp3VFAzZHlEelJMTA?oc=5",
+      "title": "'RHOBH' PK Kemsley Claims Dorit Won't Sign Deal Allowing Kids to Travel With Him",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBMbGpMcUgtVUtpUmc1cXlIeE80dm5OOWk2aVZ5WFVjMU1LdTJTRS1ZQWtsT0o4Tk5vLWFtT1d5bG5xTTZfX0Zkc0dwOENtNTVyMmxkS1BBbWViRzBOSTh2UF83SUFvdEx4a1lDV2xPbm9kSGZCOHc1cFU2eVM?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 78,
@@ -416,7 +403,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 23 Dec 2026 09:00:22 GMT",
+      "published": "Thu, 24 Dec 2026 00:30:35 GMT",
       "cross_source_hits": 1
     },
     {
@@ -456,6 +443,19 @@
       "format": "Long-Form 16:9",
       "region": "US",
       "published": "Sat, 19 Dec 2026 20:00:02 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Nick Cannon Allegedly Offered Kim Kardashian a House To ‘Have His Babies’",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaVYtSE5PWDRfLXNwWXhueGw2bnB2dThScVJPNmZ0NlhPaGRJREljOWNsZHB6N0FwNGJYb19WTmlGbTgwQW5jV0N1Rlc2SmE4ZzJUMjVSTGxtWnpfSFY5Q1JjVjg4MzRCWVF0cnBJVTl2ZTB4UWlLUGk5SzVKb3duekt6SlAwT2Z4cGpIc3MzZU5tdjFVUllURkxKcm5UU1EteXZ6VzhR?oc=5",
+      "source": "Google News US · Entertainment",
+      "channel": "Pixel Lore",
+      "virality_score": 76,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Wed, 23 Dec 2026 17:25:23 GMT",
       "cross_source_hits": 1
     }
   ]
