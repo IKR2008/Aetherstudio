@@ -1,5 +1,151 @@
 [
   {
+    "id": 1798126714631,
+    "title": "NASA's Christmas Eve Spacewalk 102 Crisis",
+    "topic": "NASA Christmas Eve Spacewalk 102 Astronauts Anil Menon and Joshua Kutryk Fix Failed ISS Cooling Pump December 24 2026",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 24 15:38 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "NASA just ordered a Christmas Eve spacewalk!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=4); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "Unsplash (NASA)",
+      "Unsplash (Sara Artemisa RS)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa christmas",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/54Zi9rEFJz"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas international space station interior thermal control panels",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "international space station interior thermal control panels",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Axiom_Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "NASA astronauts portrait suited up",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/NASA_Astronaut_Corps"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas astronauts",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Pete_Conrad"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "NASA live broadcast spacewalk mission control",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apollo_11"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas december",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Christmas_and_holiday_season"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas december 2026",
+        "provider": "Unsplash (Sara Artemisa RS)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nasa-uniform-gjXJYslM-e4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas astronaut handling hardware outside international space station",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Artemis_II"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut handling hardware outside international space station",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Joseph_M._Acaba"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas earth horizon sunrise from space station",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/international-space-station-orbits-earth-wAkLQnT2TC0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "earth horizon sunrise from space station",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/iss066e172499"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa christmas astronaut helmet reflection earth orbit",
+        "provider": "Unsplash (NASA)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/astronaut-in-spacesuit-floating-in-space-Yj1M5riCKk4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut helmet reflection earth orbit",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Sunita_Williams"
+      }
+    ]
+  },
+  {
     "id": 1798081570620,
     "title": "iPhone Duo 2 Camera Leak Exposed",
     "topic": "Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes",

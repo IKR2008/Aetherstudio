@@ -1,5 +1,25 @@
 [
   {
+    "title": "NASA's Christmas Eve Spacewalk 102 Crisis",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "Unsplash (NASA)",
+      "Unsplash (Sara Artemisa RS)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-24T15:38:34.629756+00:00"
+  },
+  {
     "title": "iPhone Duo 2 Camera Leak Exposed",
     "channel": "Tech Briefing",
     "format": "Shorts",
