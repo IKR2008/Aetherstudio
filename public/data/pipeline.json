@@ -1,5 +1,175 @@
 [
   {
+    "id": 1798081570620,
+    "title": "iPhone Duo 2 Camera Leak Exposed",
+    "topic": "Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 24 03:06 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "iPhone Duo 2 just stole the 18 Pro look!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=3); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Igor Omilaev)",
+      "Unsplash (James McDonald)",
+      "Unsplash (Kevin Ache)",
+      "Unsplash (Zana Latif)",
+      "Unsplash (Zeesha)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone pro",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/GiGXfTS1OU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "microchip",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zoom_Into_a_Microchip.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Data_center"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person holding phone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/bATZMigYEo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person holding phone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/QSQk84ZESV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apple logo minimal desk setup",
+        "provider": "Unsplash (James McDonald)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-desktop-computer-sitting-on-top-of-a-white-desk--iJpP8AmRSE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iPhone 20 Pro concept design",
+        "provider": "Unsplash (Zana Latif)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/blue-iphone-case-on-persons-hand-Ltro6Kc37S0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mars_syn-synchronous_data_centers.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moving tech",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/uD1Cd5fZcg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "fast moving",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZJ8rHRgKKU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Kevin Ache)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "leaks reveal iphone",
+        "provider": "Unsplash (Igor Omilaev)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-rose-gold-iphones-on-an-orange-background-3EYu6B86yWk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple park",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/szZmSnxFCc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "leaks reveal iPhone Duo 2 and iPhone 20 Pro side by side",
+        "provider": "Unsplash (Zeesha)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-blue-and-white-iphones-sitting-next-to-each-other-SUGIhq_GrIs"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Green_data_center"
+      }
+    ]
+  },
+  {
     "id": 1798062903905,
     "title": "Dylan Bakalar's Top 10 Games of 2026",
     "topic": "Dylan Bakalar's Top 10 Games of 2026",
