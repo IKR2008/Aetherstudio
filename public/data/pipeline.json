@@ -1,5 +1,161 @@
 [
   {
+    "id": 1798220593225,
+    "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
+    "topic": "The 6 Lost US Nuclear Bombs (Broken Arrow) That Are Still Missing Today",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 17:43 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "The US military permanently lost six nuclear bombs!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Andrés Dallimonti)",
+      "Unsplash (Bernd 📷 Dittrich)",
+      "Unsplash (Hongru Wang)",
+      "Unsplash (Mihai Neagu)",
+      "Unsplash (Shawn)",
+      "Unsplash (Tom Donders)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "cold war nuclear weapon historical photo dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nuclear_warfare"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lost nuclear military dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nuclear_and_radiation_accidents_and_incidents"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "vintage military aircraft flight night",
+        "provider": "Unsplash (Mihai Neagu)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/vintage-airplane-with-maj-kit-carson-text-5RrKAapFeUw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lost nuclear during",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/USS_Thresher_(SSN-593)"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "historic military airplane wreckage snow",
+        "provider": "Unsplash (Shawn)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/wrecked-airplane-2gkxhOMA5ts"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "historic military airplane wreckage snow",
+        "provider": "Unsplash (Andrés Dallimonti)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/gray-and-black-airplane-under-blue-sky-during-daytime-8KTlYc197AE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "rural farmland aerial drone shot",
+        "provider": "Unsplash (Bernd 📷 Dittrich)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-aerial-view-of-a-green-field-and-a-yellow-field-n31EwPuuaxo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "rural farmland aerial drone shot",
+        "provider": "Unsplash (Bernd 📷 Dittrich)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-aerial-view-of-a-green-field-with-trees-uNeGfZEKj78"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lost nuclear one",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dark military command room radar screen",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Cheyenne_Mountain_Complex"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dark military command room radar screen",
+        "provider": "Unsplash (Tom Donders)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-control-room-filled-with-lots-of-monitors-qgJCTooDMns"
+      },
+      {
+        "type": "Video Clip",
+        "query": "power plant",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/N7tWVwe752"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lost nuclear there",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nuclear_weapon"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "lost nuclear empty green field countryside road",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apocalyptic_and_post-apocalyptic_fiction"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "empty green field countryside road",
+        "provider": "Unsplash (Hongru Wang)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/green-grass-field-under-blue-sky-during-daytime-6F2k0tqNuG4"
+      }
+    ]
+  },
+  {
     "id": 1798219330611,
     "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
     "topic": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War and Still Cannot Find Them",

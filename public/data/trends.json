@@ -1,10 +1,23 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-25T17:20:24.847137+00:00",
+  "updatedAt": "2026-12-25T17:41:10.329992+00:00",
   "count": 35,
   "items": [
     {
-      "title": "og anunoby",
+      "title": "michael irvin",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 96,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 09:20:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "weather chicago",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,33 +26,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 09:00:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "seth rollins",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 92,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Fri, 25 Dec 2026 09:00:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "quinta brunson",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 90,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "Fri, 25 Dec 2026 09:00:00 -0800",
+      "published": "Fri, 25 Dec 2026 09:20:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -69,8 +56,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Astronauts conduct 6 hour spacewalk in bid to repair critical space station cooling system",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOGJBRGJvVVQ0YXRpX2p1Umo4UFdDMkRMZlI4aTJiMDdpX2tiLW9yNEhPcVBHSm1oMlAwdlM5alR5NUZhZXdHYTJxMzNFZlpDQWg1UTlEWHc3NUg3UHVxLW8zbm1QNURtSkV4bHppTzJFTDZ2RXhHNTRQQ0ZLbDMtWl91Z3NuNVVxMkxZZXdzOHlhMENybWYwUmJrSkxvY3dEVDg4N2tvNEhaNGFDS2M3Y3RDRmdxYmIxZ29uT2Vn?oc=5",
+      "title": "5 years of the James Webb Space Telescope! 5 gifts NASA space telescope has given astronomers",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTjd4N2twM0l0SHNiZXY2dUNIRHY4aUhuZG5MNUM3a1JFdTcycVF3XzdIZ0gtYWJwWHJ5VnF6a29kSnpqdVRaRjFEQXdYWHY1Mm1JRXBUaWVFcFI1cTR1RVE4cHVER0kwQlozQXAwMlZOYm9uYWdwT0Frd1BKWXkyWmpsZnNVanM5SksxX0ZqVzRaMFVTems1OFJzTU13WVNyRGRfOUZBTkxSZ2hhQU1EVlZxQjdHeHFHX0FuVlc0U2RoRFY2OXF0SkJiVllpM0FKcXRSVktXWU5DUGVjLVhFRjJrNjRLM2VPTnliWjNrakhhai1aSDNJdTlGa0VobW92V3c?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 88,
@@ -78,7 +65,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 08:17:08 GMT",
+      "published": "Fri, 25 Dec 2026 13:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -92,6 +79,19 @@
       "format": "Long-Form 16:9",
       "region": "US",
       "published": "Fri, 25 Dec 2026 09:35:28 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "seth rollins",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 86,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 09:00:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -121,8 +121,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the sky",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZTZEc3lmUDZENGdJMzl0UGpuYjVsdUxLdEp2OUJmZmxvV082Z0VUQnMzZlBsUGRZeloyWUdxUVIweUU0ZDctd0VlMUVzTVdGeW14YlBqemctZnFXN196RnZNNTBqb2FqaDUxOGFDS0NyRDE5cHVmbTlKMWNPUmlXdE05bHZlZ18ycDNldjZ5VnZaejZyME1NR1I3U0x1b1pWRENtd2Vxb1RHM3lKODZJZnpyYnBGcHpVRlVJalBDcGk3bnBTYmJBSk9CMk5lZw?oc=5",
+      "title": "Astronauts conduct 6 hour spacewalk in bid to repair critical space station cooling system",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOGJBRGJvVVQ0YXRpX2p1Umo4UFdDMkRMZlI4aTJiMDdpX2tiLW9yNEhPcVBHSm1oMlAwdlM5alR5NUZhZXdHYTJxMzNFZlpDQWg1UTlEWHc3NUg3UHVxLW8zbm1QNURtSkV4bHppTzJFTDZ2RXhHNTRQQ0ZLbDMtWl91Z3NuNVVxMkxZZXdzOHlhMENybWYwUmJrSkxvY3dEVDg4N2tvNEhaNGFDS2M3Y3RDRmdxYmIxZ29uT2Vn?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 86,
@@ -130,7 +130,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 11:30:37 GMT",
+      "published": "Fri, 25 Dec 2026 08:17:08 GMT",
       "cross_source_hits": 1
     },
     {
@@ -144,19 +144,6 @@
       "format": "Short 9:16",
       "region": "US",
       "published": "Fri, 25 Dec 2026 11:00:00 GMT",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "knicks game today",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "Pixel Lore",
-      "virality_score": 84,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "Fri, 25 Dec 2026 08:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -186,8 +173,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTjBDSmtPMnhnZmtkcG5UZTBWZmJxZkc5cTlZMWwxVWk3SU50UWh3QVNDWUkyVmlMWlJoUk9NRTExQ2d6eXc3RWRoN3JNWUYyaER6cVhGa2E5dTlJTWNBTk1DZkVKbjNBN1JVb1FRRjB5d2ZmdGRUQVdjeDBIMk5DWWs4SWhLR0lVeFRJTmhCU1JBeGtud2ZHcDdfdnItdGRSUG80dGlQUEg?oc=5",
+      "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the sky",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQazlmSU1EbVhTSU4zcnYxT3ZoZXZpblk2bWdaV1JUT1RWZ2xWSHJyVzBVb2dJamNWdVktQnR3SktudjNfVnZPYVdVTF9DUlJTYU1NbEhEUVQ4S3BHdmxheWZIdmI1bm1iS04ySEVQNEZwT3ZYRVcxeVZieldYNTRyZE1GWkxtcXJiYUo1RDlqNDBSc3BvWjE0cm5NcFRVdw?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 84,
@@ -195,12 +182,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 12:00:10 GMT",
+      "published": "Thu, 24 Dec 2026 11:30:37 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Queen Camilla misses British royal family's Christmas Day service due to flu",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMEZMVjlnWU5QakY4TFd1eXVQWUZrRjdUSmdaLU9EV2VMc2dJeWE4ZEFJZU01X1RKdXJtaEtwTnluUWhmU0tVTFk0YU8wQ3pBdDlvVHp1Y28xZ0VfQ19Wb0JXc0daZ2dvYVpIRDJzT3piUlBnTm9FQU9tcTk3YVdOZ3ZMQmhIcTRzMHZCVDB6YXo3YlNk?oc=5",
+      "title": "U.K. royals arrive for Christmas service but Queen absent with flu",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPR1RlZG5NZElReXhSZjJCTlYtcngzLTVwV01iRGhnX1gzaTZzOFhKWnU3RGNXMmh4U2xpNXptaU5FLTBvbjBPYWFhMkloSF9lbl90SnRmTFNSS2U0bGJaWlhYSUpnTTA4RWNuYnRoWklSREZjSENZdkJtWGJsdXc0Y0FjLXZjWW5VSHBtSjdLQWJEZW5JcUVJRQ?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -208,7 +195,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:31:00 GMT",
+      "published": "Fri, 25 Dec 2026 13:57:38 GMT",
       "cross_source_hits": 1
     },
     {
@@ -238,8 +225,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "APOD: 2026 December 24 - A Christmas Tree Star Cluster in X-Rays",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbGZQN08xejk1eGc1VVYyQTFSUG9ULWlWVGtscTRFZEVBWEVheG5lZE81bjg3cDA3NjlvdDJ1MVRpcmMyaHlJS2hXSGZPdkNXY3BfdjNEM3llN2RQbU1QaGhzWUstWVh3S0tXWmVRd3hENXNwSGZBcVVmdThzcjhnVC1BNm8yd0QzMEwxS3R6OExWRVNLbHVORXBHMkFCcFdCOGlZ?oc=5",
+      "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTjBDSmtPMnhnZmtkcG5UZTBWZmJxZkc5cTlZMWwxVWk3SU50UWh3QVNDWUkyVmlMWlJoUk9NRTExQ2d6eXc3RWRoN3JNWUYyaER6cVhGa2E5dTlJTWNBTk1DZkVKbjNBN1JVb1FRRjB5d2ZmdGRUQVdjeDBIMk5DWWs4SWhLR0lVeFRJTmhCU1JBeGtud2ZHcDdfdnItdGRSUG80dGlQUEg?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 82,
@@ -247,12 +234,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 05:05:00 GMT",
+      "published": "Thu, 24 Dec 2026 12:00:10 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "‘Jumanji: Open World’ to Lead New Christmas Box Office Options as ‘Doomsday’ Eyes Repeat Win",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQ2Z0ZkhxTWpRY0RfYmpqNVozOWxQSEt5eFczM0xjWmVCenliSjVRSzdNdGJJVmRPdl9yZXoyZzZyTzZQa3RlUzF3N25uZjAyNW9hUU9Kd25ZWnN4SmFLMW9MOFRPM2IzVjRRVzJ1eFZYQ1JwTWh2VU5sdEVFVjlKSDJJUmFmRjdSYVZvUzFJWkdSb2N4TDFCSXdFTEgxRWhLU1FoT1Y1azROQ3ZxNW5HM1llLWs0Z2dZZEtWSw?oc=5",
+      "title": "King Charles, in Christmas speech, says technology must not eclipse humanity or compassion",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMEZMVjlnWU5QakY4TFd1eXVQWUZrRjdUSmdaLU9EV2VMc2dJeWE4ZEFJZU01X1RKdXJtaEtwTnluUWhmU0tVTFk0YU8wQ3pBdDlvVHp1Y28xZ0VfQ19Wb0JXc0daZ2dvYVpIRDJzT3piUlBnTm9FQU9tcTk3YVdOZ3ZMQmhIcTRzMHZCVDB6YXo3YlNk?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -260,7 +247,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 21:27:53 GMT",
+      "published": "Fri, 25 Dec 2026 11:31:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -290,8 +277,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "China unveils plans for key 2027 moon missions, including lander’s first flight",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSXZCMnE4dkxoZHB3SE92aU1HaHFmblFzb0NNa3V1TDdSaDFrOEt5OUlraV8zdWZZQWpyV3hJOTZGTTg1Qkl1dUQ0LTQ2TEE2SldwMFZDSUVzOFIzenJENHpwcENpbTRNUkEzMHlzRHZyNEF4X2UxdHJ0ZW5IY2ZXSW5XT0VPR2JBMy05cFlXUVhuNU0xVGloOGk1MlhWdnVTc2gtV19XZkQ0Y0p0RjJNR2VXQmNUVFgtdjRDZ2FjSEI4Q1ZkbUp0ZtIByAFBVV95cUxPMFJJYUdsSk5melFaMEhLRHQ4blRvLUZ6aWxkXzQwN3hjV3ZMVXNtM25BbjF2cDFMZ3RSWHBSU3NmQkpDSVA3OHh1M1VtRE45TjFKX1ZSQnYtb1VRYXFMT2ZwaHBTc0JyTXhrNmJfRHVZNlVfeHFjQzdvWjVwTDZfdjJhbkZxSkxpV3BsNmFZRW40MDA2MGFwa3h0bnh2NjFsTVZiUUpBdHh6UWFabWpSTnFXcmtXQ0hTZUtNY3FDcTZYYnRuWWxnXw?oc=5",
+      "title": "NASA Shares 'Christmas Tree' Image From Deep Space",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPandseVNlZU1acGFtM3pPMi1RVkRMQjlxTmgwX1JYVzU3UjNBWm1rTlc3ZE1LZ1BBc3Z5NUF0MFc3dU5MVGd0S1N5SmFkX1RmQ3RZVWdGTWdOd0xoVFpTaXE3UW5ucUE1N3RxdmFBOTVYMURBRDBWd05wdTFBYWt1ZjBhUDdiZXdRZlpNQkI4NnludlU?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 80,
@@ -299,12 +286,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 13:09:16 GMT",
+      "published": "Thu, 24 Dec 2026 21:30:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "King Charles delivers Christmas message from his home for the first time",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNUVlZlVHUVhKaEUyWnJsY09KNl9nMzAtUkl0bmd3RWRRcXlIVFVVc3YzQ21VcWZON1NnZGUxeWgwNEV3Vm1xQ21oakRjLU1udkZkblJFdkV5S0x6X0s5VmdOcHNMZkhLU21DMzFTZlVOdUgyWFo3VXlXMWxoM252RWRScFliamFicU43MF9wVDNCUkYtWXNiMnYyanZDNEJCR1RoVVFSM21GYUFlcmc?oc=5",
+      "title": "‘Jumanji: Open World’ to Lead New Christmas Box Office Options as ‘Doomsday’ Eyes Repeat Win",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQ2Z0ZkhxTWpRY0RfYmpqNVozOWxQSEt5eFczM0xjWmVCenliSjVRSzdNdGJJVmRPdl9yZXoyZzZyTzZQa3RlUzF3N25uZjAyNW9hUU9Kd25ZWnN4SmFLMW9MOFRPM2IzVjRRVzJ1eFZYQ1JwTWh2VU5sdEVFVjlKSDJJUmFmRjdSYVZvUzFJWkdSb2N4TDFCSXdFTEgxRWhLU1FoT1Y1azROQ3ZxNW5HM1llLWs0Z2dZZEtWSw?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 80,
@@ -312,7 +299,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 15:01:40 GMT",
+      "published": "Thu, 24 Dec 2026 21:27:53 GMT",
       "cross_source_hits": 1
     },
     {
@@ -342,8 +329,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80LVRsbkR6Q2R1Q1FLaFhCc2xzQ21nYzBjdFJFZXlXSVN5Yno1dFpZOGxaYWV1OUJGZ1RoZHFaMWxXbDVLbzBheWlmN085WGpXZnlaNGlkenZldFAzWjFNOXZIbXM2VEZ4TEZNYVFpdFU?oc=5",
+      "title": "China unveils plans for key 2027 moon missions, including lander’s first flight",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSXZCMnE4dkxoZHB3SE92aU1HaHFmblFzb0NNa3V1TDdSaDFrOEt5OUlraV8zdWZZQWpyV3hJOTZGTTg1Qkl1dUQ0LTQ2TEE2SldwMFZDSUVzOFIzenJENHpwcENpbTRNUkEzMHlzRHZyNEF4X2UxdHJ0ZW5IY2ZXSW5XT0VPR2JBMy05cFlXUVhuNU0xVGloOGk1MlhWdnVTc2gtV19XZkQ0Y0p0RjJNR2VXQmNUVFgtdjRDZ2FjSEI4Q1ZkbUp0ZtIByAFBVV95cUxPMFJJYUdsSk5melFaMEhLRHQ4blRvLUZ6aWxkXzQwN3hjV3ZMVXNtM25BbjF2cDFMZ3RSWHBSU3NmQkpDSVA3OHh1M1VtRE45TjFKX1ZSQnYtb1VRYXFMT2ZwaHBTc0JyTXhrNmJfRHVZNlVfeHFjQzdvWjVwTDZfdjJhbkZxSkxpV3BsNmFZRW40MDA2MGFwa3h0bnh2NjFsTVZiUUpBdHh6UWFabWpSTnFXcmtXQ0hTZUtNY3FDcTZYYnRuWWxnXw?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 78,
@@ -351,12 +338,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:00:00 GMT",
+      "published": "Thu, 24 Dec 2026 13:09:16 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Netflix Quietly Scrubs Widely Mocked AI Scene From Its New David Fincher Film",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSFZuRUFaVUFqcHlxOElOSkVxSzgxbDBQNXZKaE5IVkhqbFJfUDRtWUVpVjFScEZlNnE4aFU5cDF1TkZPc1JESF9LLVpuUElsNjVLM3I1RTBGTnRUejBqVWl6Mk84RUVpOGNPY0UwMDB3NmNqcFl5bTBtcTkwRmZwclhsYjctMGNf?oc=5",
+      "title": "Avengers: Doomsday Co-Director Joe Russo Thinks Fans Forget Marvel Makes Movies For Kids",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUnJTMzlUajl1TTNhdWNObjdLemFiazV1eDh0aVNyTDFQV0xqcHZHaGVXMkZTdWdkNm14U0JRa1pUMEk4RHlhcGl5ODEwNU1LOFd0VWk1ZDlkeDBBMUk1SUs0T3RFN25QeVluVU1SZkhncDdNUDRpeUpKU01KRmg4R2t2enBCZHY5dzdn?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 78,
@@ -364,7 +351,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 12:01:00 GMT",
+      "published": "Thu, 24 Dec 2026 17:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -381,8 +368,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Prediction: A $10,000 Investment in SpaceX Made Now Would Be Worth This Much by the End of 2027 if It Adds 20 Gigawatts of Compute Capacity",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPQ2VwSUJQX3hjZnZrNWZNSXRfYWtkZW4xTXQ2ak9rZ0Q4SDRlb2UzM0pPM0N1MDNJY3RiXzJlYktZRHU4WTBOYjFydE9yS0VfVkJBbmptOTVTUTR6N3ZkbFZidEt2bTIxd2k4TGpOd2R5MnV0YnNVaFI2M0pMOWZZZ3o1TndYaE1LeHZNQWVEU3NOeEZNeVlzc3FGNGZjcnV4UUo5M0dxSTJtS3FxNVdjU29Tak41dFI3cXZaQlR4QXE5QVk3LUJJLWlNLXQ4TE1YbzhHUVozM2NCd2NiNTJTNzNWenBPSU52NS14dFNwSU1ZSEstUmxnNGpYc1g1X3EtMk1oZmFHTQ?oc=5",
+      "title": "Rocket Lab: Bail Out Before Impact (NASDAQ:RKLB)",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GcWprM28tUDNLeG41Y0JFV3JlcUk3SzJnUEpqYUhXUmo0TTRDNlREWEktb1YwZnpjaXVIT1p5WnpWaGEwTUNJckdJaWFSOVB6UkJiakFMLXR3WnYwNmdQOWd2TFppMkl2Q0ZUWW16Z0xFWWVoU016alFuOEhnOEE?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -390,12 +377,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 20:45:02 GMT",
+      "published": "Thu, 24 Dec 2026 17:36:17 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbldmZmtBSXl4eXlQeVBvTzVGRkVWQkR0VDNMZ28zZ285Q0ZQanhrSjF5ZnhyU2ltdTRhUTBpc1o5NHJlY1BqN3Z0VnQ2LVd5bmstSENna3JqVDV6ZnVHODUzVWVsdXdEbEhPRWYxdU9nLUpVNXBnaEdVTEZ3YzI0TmhJY0RCVFRiRVV0aC1xT3VUV3Yya0tkUWxBSXNVWU5IZjI4N1BncEJWaF9yRHU0eEx5VVNScVAwTTZZQWg1bjJoUFg1RU5uMnVKMmFxb0ZvQ25sdlNjR3didw?oc=5",
+      "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80LVRsbkR6Q2R1Q1FLaFhCc2xzQ21nYzBjdFJFZXlXSVN5Yno1dFpZOGxaYWV1OUJGZ1RoZHFaMWxXbDVLbzBheWlmN085WGpXZnlaNGlkenZldFAzWjFNOXZIbXM2VEZ4TEZNYVFpdFU?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 76,
@@ -403,12 +390,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "published": "Fri, 25 Dec 2026 13:00:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Avengers: Doomsday Co-Director Joe Russo Thinks Fans Forget Marvel Makes Movies For Kids",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUnJTMzlUajl1TTNhdWNObjdLemFiazV1eDh0aVNyTDFQV0xqcHZHaGVXMkZTdWdkNm14U0JRa1pUMEk4RHlhcGl5ODEwNU1LOFd0VWk1ZDlkeDBBMUk1SUs0T3RFN25QeVluVU1SZkhncDdNUDRpeUpKU01KRmg4R2t2enBCZHY5dzdn?oc=5",
+      "title": "Netflix Quietly Scrubs Widely Mocked AI Scene From Its New David Fincher Film",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSFZuRUFaVUFqcHlxOElOSkVxSzgxbDBQNXZKaE5IVkhqbFJfUDRtWUVpVjFScEZlNnE4aFU5cDF1TkZPc1JESF9LLVpuUElsNjVLM3I1RTBGTnRUejBqVWl6Mk84RUVpOGNPY0UwMDB3NmNqcFl5bTBtcTkwRmZwclhsYjctMGNf?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 76,
@@ -416,12 +403,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 17:00:00 GMT",
+      "published": "Fri, 25 Dec 2026 12:01:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "I changed these hidden settings on my old $200 Android; now it feels brand new",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeDhIbU9YNGh3ckFWTWdwbi0xZUNzX2k1eXZuVGRSdEZuT0lublJGNFRVS2R4M1UzODNSa1g2R2pkd1Z1dmxwcnp1a0s5cXhiN3otWjhhTjUyZm13UkxLb1ZIZmxJbzhneGxJVFJTSGtodmcwODFQREF6ZU5LVGN5OGRWSVFnNmI4RFgwNlF4TTFmX0U4?oc=5",
+      "title": "Leaked Pokemon Winds & Waves battle gameplay surfaces on Christmas Day",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSnFKVmlaaDgtbkdNRWViejROQWlYeEtRemNTN0NfTXJrMk5wTEFlMWFmSXFpUzJPLVM0VXMxOGJVNlNaaV8xLTZMc1AwTDFid2ZnREE5YXhILTZydGpLZGFuT2RPUGNobjNVN1h6MDZwRGJYcG1BWjgtRjE3anhxWWZVcUZndWlRS2QzNlZiMndXelBVVTNYZEx4VUJPMS0tLW1WTg?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 74,
@@ -429,12 +416,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:00:10 GMT",
+      "published": "Fri, 25 Dec 2026 10:21:50 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Rocket Lab: Bail Out Before Impact (NASDAQ:RKLB)",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GcWprM28tUDNLeG41Y0JFV3JlcUk3SzJnUEpqYUhXUmo0TTRDNlREWEktb1YwZnpjaXVIT1p5WnpWaGEwTUNJckdJaWFSOVB6UkJiakFMLXR3WnYwNmdQOWd2TFppMkl2Q0ZUWW16Z0xFWWVoU016alFuOEhnOEE?oc=5",
+      "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 74,
@@ -442,12 +429,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 17:36:17 GMT",
+      "published": "Thu, 24 Dec 2026 21:39:47 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "The angelic galaxies of ‘It’s a Wonderful Life’",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1UckhVZ3JjWXV3bmlmOGJEcG5fNFJScVNGYy1jWmk0OWRDQ3VGMmdYYTM3bE5FSlVXRFJyUnlQMjdlNVZ3R3hfWDNMMU44QTgxM1lSa25rZUVaZWVuU196dkpaQnFuTWdDV2dZWGtR?oc=5",
+      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbldmZmtBSXl4eXlQeVBvTzVGRkVWQkR0VDNMZ28zZ285Q0ZQanhrSjF5ZnhyU2ltdTRhUTBpc1o5NHJlY1BqN3Z0VnQ2LVd5bmstSENna3JqVDV6ZnVHODUzVWVsdXdEbEhPRWYxdU9nLUpVNXBnaEdVTEZ3YzI0TmhJY0RCVFRiRVV0aC1xT3VUV3Yya0tkUWxBSXNVWU5IZjI4N1BncEJWaF9yRHU0eEx5VVNScVAwTTZZQWg1bjJoUFg1RU5uMnVKMmFxb0ZvQ25sdlNjR3didw?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 74,
@@ -455,7 +442,20 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 14:22:11 GMT",
+      "published": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Horoscope for Friday, December 25, 2026 - Chicago Sun-Times",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNN181RklrcGdSQ1c0TERiUHlCdTlzaUg5UF94ZWF6dHRkcUpaTXdHT1pfZHhIVi04QWl5Tk9lWXhEUW44RVFwYzRCSmRQMUEyWTF4UFMxdEJCQTJibHkwS0VOMjRkTF9SVWJCOHpJZUhMTGR2S01nR0JxNmJUNWhmYXdqRmNlN2UtUE1RQnVoaUcwcFZtZFE?oc=5",
+      "source": "Google News US · Entertainment",
+      "channel": "Pixel Lore",
+      "virality_score": 74,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 06:01:00 GMT",
       "cross_source_hits": 1
     }
   ]
