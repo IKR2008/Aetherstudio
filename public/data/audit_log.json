@@ -1,5 +1,28 @@
 [
   {
+    "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alexandr Popadin)",
+      "Unsplash (Andrzej Kryszpiniuk)",
+      "Unsplash (Jakob Owens)",
+      "Unsplash (Jonathan Borba)",
+      "Unsplash (Valentin Karisch)",
+      "Unsplash (katsuma tanaka)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-25T17:22:10.609118+00:00"
+  },
+  {
     "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
     "channel": "Tech Briefing",
     "format": "Shorts",

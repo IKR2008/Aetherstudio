@@ -1,5 +1,140 @@
 [
   {
+    "id": 1798219330611,
+    "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
+    "topic": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War and Still Cannot Find Them",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 17:22 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "The US military lost 6 real nuclear bombs during the Cold War!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alexandr Popadin)",
+      "Unsplash (Andrzej Kryszpiniuk)",
+      "Unsplash (Jakob Owens)",
+      "Unsplash (Jonathan Borba)",
+      "Unsplash (Valentin Karisch)",
+      "Unsplash (katsuma tanaka)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_onyx",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military cold war us air force bomber aircraft dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Vietnam_War"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "cold war us air force bomber aircraft dramatic action",
+        "provider": "Unsplash (Valentin Karisch)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-large-bomber-aircraft-flying-in-the-sky-_xC1GTLktgw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military stormy ocean waves aerial view",
+        "provider": "Unsplash (Jakob Owens)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/turbulent-blue-ocean-wave-with-foam-8tyCOqTqdqg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "stormy ocean waves aerial view",
+        "provider": "Unsplash (Andrzej Kryszpiniuk)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/birds-eye-view-of-sea-waves-4wFqHZ1ONnM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "historic military control room cold war",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Diefenbunker"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military task",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Joint_task_force"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military deep sea sonar scan radar",
+        "provider": "Unsplash (Alexandr Popadin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-research-ship-and-green-tower-hRa2oQxu3D8"
+      },
+      {
+        "type": "Video Clip",
+        "query": "deep sea",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/c99O874FL0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "washington dc",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/u3FCCXV9gS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage film",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/yOEnde2cQD"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military dark ocean depths underwater mystery",
+        "provider": "Unsplash (katsuma tanaka)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/dark-ocean-waves-with-golden-light-reflections-BT6AXIbfIYo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "dark ocean depths underwater mystery",
+        "provider": "Unsplash (Jonathan Borba)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/shimmering-sunlight-on-deep-ocean-floor-3o5oUjrD90w"
+      }
+    ]
+  },
+  {
     "id": 1798167525095,
     "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
     "topic": "Nothing officially teases cheaper Phone (4c), says it ‘won’t be for everyone’",
