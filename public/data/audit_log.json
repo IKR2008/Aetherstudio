@@ -1,5 +1,30 @@
 [
   {
+    "title": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Barth Bailey)",
+      "Unsplash (Bermix Studio)",
+      "Unsplash (Daniel Silva)",
+      "Unsplash (Digital Reach)",
+      "Unsplash (Hans)",
+      "Unsplash (Joao)",
+      "Unsplash (Ruth Bourke)",
+      "Unsplash (Samarth Kulkarni)",
+      "Unsplash (Valentin Karisch)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-25T20:01:31.176926+00:00"
+  },
+  {
     "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
     "channel": "Tech Briefing",
     "format": "Shorts",

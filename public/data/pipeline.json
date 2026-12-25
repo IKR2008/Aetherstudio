@@ -1,5 +1,163 @@
 [
   {
+    "id": 1798228891178,
+    "title": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War",
+    "topic": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War and Still Cannot Find Them",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 20:01 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "The US military permanently lost six nuclear bombs!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=3); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Barth Bailey)",
+      "Unsplash (Bermix Studio)",
+      "Unsplash (Daniel Silva)",
+      "Unsplash (Digital Reach)",
+      "Unsplash (Hans)",
+      "Unsplash (Joao)",
+      "Unsplash (Ruth Bourke)",
+      "Unsplash (Samarth Kulkarni)",
+      "Unsplash (Valentin Karisch)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_onyx",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Cold War US military bomber aircraft dramatic action",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Vietnam_War"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Cold War US military bomber aircraft",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Strategic_bomber"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "vintage military aircraft cockpit flight",
+        "provider": "Unsplash (Joao)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/the-cockpit-of-an-airplane-with-many-controls-yb7JPsqRxaY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military during",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Military_production_during_World_War_II"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military during height",
+        "provider": "Unsplash (Daniel Silva)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-group-of-military-men-standing-next-to-each-other-xIrlPx0GmBA"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "1960s US strategic bomber historical photo",
+        "provider": "Unsplash (Samarth Kulkarni)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-vintage-bomber-aircraft-with-a-gun-turret-and-propeller-2sOUqzLeriw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "1960s US strategic bomber historical photo",
+        "provider": "Unsplash (Valentin Karisch)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-large-bomber-aircraft-flying-in-the-sky-_xC1GTLktgw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military deep ocean dark water underwater sonar",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Remotely_operated_underwater_vehicle"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "deep ocean dark water underwater sonar",
+        "provider": "Unsplash (Digital Reach)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/underwater-view-with-sunlight-filtering-through-water-ZwcCisqoAv4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military task",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Joint_task_force"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military task",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Military_grade"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ominous stormy ocean waves horizon",
+        "provider": "Unsplash (Barth Bailey)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/scenery-of-ocean-UyfuXn4vu_4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ominous stormy ocean waves horizon",
+        "provider": "Unsplash (Hans)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/ocean-waves-under-gray-sky-6s7PHnBj8Gk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "person looking out at dark stormy sea",
+        "provider": "Unsplash (Ruth Bourke)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/ocean-waves-crashing-against-rocky-outcrops-vi-JxnRe0PI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "why military you",
+        "provider": "Unsplash (Bermix Studio)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-woman-in-a-military-uniform-hugging-a-little-girl-qSVbB9A5TwU"
+      }
+    ]
+  },
+  {
     "id": 1798167525095,
     "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
     "topic": "Nothing officially teases cheaper Phone (4c), says it ‘won’t be for everyone’",
