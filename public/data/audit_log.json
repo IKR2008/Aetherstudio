@@ -1,5 +1,35 @@
 [
   {
+    "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Abubakar Isa)",
+      "Unsplash (Asterfolio)",
+      "Unsplash (Brett Jordan)",
+      "Unsplash (Gavin Phillips)",
+      "Unsplash (Girl with red hat)",
+      "Unsplash (Hillary Black)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Joseph)",
+      "Unsplash (Konstantin Shmatov)",
+      "Unsplash (Marija Zaric)",
+      "Unsplash (Masakaze Kawakami)",
+      "Unsplash (Rifki Kurniawan)",
+      "Unsplash (Sai Madhav)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-25T02:58:45.094016+00:00"
+  },
+  {
     "title": "The Best Tech of 2026 Wasn't the Stuff Companies Wanted Me to Buy",
     "channel": "Tech Briefing",
     "format": "Shorts",

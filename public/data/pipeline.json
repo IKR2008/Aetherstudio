@@ -1,5 +1,189 @@
 [
   {
+    "id": 1798167525095,
+    "title": "Nothing Is Ditching Its Signature Look for the Cheaper Phone (4c)",
+    "topic": "Nothing officially teases cheaper Phone (4c), says it ‘won’t be for everyone’",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 02:58 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Nothing is ditching its signature look!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=1); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Abubakar Isa)",
+      "Unsplash (Asterfolio)",
+      "Unsplash (Brett Jordan)",
+      "Unsplash (Gavin Phillips)",
+      "Unsplash (Girl with red hat)",
+      "Unsplash (Hillary Black)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Joseph)",
+      "Unsplash (Konstantin Shmatov)",
+      "Unsplash (Marija Zaric)",
+      "Unsplash (Masakaze Kawakami)",
+      "Unsplash (Rifki Kurniawan)",
+      "Unsplash (Sai Madhav)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Nothing Phone 3 back panel close up dramatic action",
+        "provider": "Unsplash (Gavin Phillips)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-silver-cell-phone-YyYi1RXCEDI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially nothing dramatic action",
+        "provider": "Unsplash (Marija Zaric)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nothing-is-impossible-sign-9Eb12CEC5rw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially 9to5google",
+        "provider": "Unsplash (Brett Jordan)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/scrabble-tiles-spelling-nothing-new-under-the-sun-xrtx70qafOE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially 9to5google",
+        "provider": "Unsplash (Marija Zaric)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nothing-is-impossible-signage-QMwkGYFDjiE"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially person looking disappointed at smartphone screen",
+        "provider": "Unsplash (Konstantin Shmatov)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-person-holding-a-cell-phone-x70p5Zau7sY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "person looking disappointed at smartphone screen",
+        "provider": "Unsplash (Jonas Leupe)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-wearing-black-sweater-using-smartphone-WargGLQW_Yk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "minimalist white desk with single smartphone",
+        "provider": "Unsplash (Hillary Black)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-keyboard-mouse-and-cell-phone-on-a-desk-Xu5v_WFBxII"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nothing officially but",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_Hegseth_Appoints_Dakota_Meyer_as_Senior_Advisor_for_Barracks_Task_Force.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially crowd of people waiting in line",
+        "provider": "Unsplash (Joseph)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-crowd-of-people-walking-Vw47XjfPFfs"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "crowd of people waiting in line",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Seoul_Halloween_crowd_crush"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Nothing Phone 2 camera module detail",
+        "provider": "Unsplash (Sai Madhav)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-close-up-of-a-cell-phone-near-a-flower-KoAXXBD6W7E"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially nothing",
+        "provider": "Unsplash (Marija Zaric)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/blue-nothing-is-impossible-neon-sign-ez7LoaI6jcM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tech enthusiast holding phone with excitement",
+        "provider": "Unsplash (Rifki Kurniawan)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-woman-in-a-yellow-jacket-holding-a-cell-phone-8h26V4Z2vIk"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "tech enthusiast holding phone with excitement",
+        "provider": "Unsplash (Abubakar Isa)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-man-holding-a-cell-phone-in-his-right-hand-PSN90K1agDs"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Nothing Phone 4c vs Phone 3 side by side",
+        "provider": "Unsplash (Masakaze Kawakami)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-cell-phones-side-by-side-on-a-white-surface-aD6mY43V_QQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially cheaper phone",
+        "provider": "Unsplash (Girl with red hat)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/translucent-blue-mobile-phones-pattern-ma2ur_ld0ko"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nothing officially person typing comment on smartphone",
+        "provider": "Unsplash (Asterfolio)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-holding-black-iphone-4-PjoJga8EovQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "person typing comment on smartphone",
+        "provider": "Unsplash (Jonas Leupe)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-holding-black-android-smartphone-wK-elt11pF0"
+      }
+    ]
+  },
+  {
     "id": 1798149629355,
     "title": "The Best Tech of 2026 Wasn't the Stuff Companies Wanted Me to Buy",
     "topic": "The best tech of 2026 wasn’t the stuff companies wanted me to buy",
