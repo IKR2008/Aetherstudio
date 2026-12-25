@@ -1,5 +1,28 @@
 [
   {
+    "title": "iPhone 20 Pro's Glass Just Broke Physics",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alexandru Ant)",
+      "Unsplash (Bruno BD)",
+      "Unsplash (Faraaz Zuberi)",
+      "Unsplash (Rohan Krishnan)",
+      "Unsplash (The Average Tech Guy)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-25T21:54:31.932918+00:00"
+  },
+  {
     "title": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War",
     "channel": "History, Unpacked",
     "format": "Shorts",

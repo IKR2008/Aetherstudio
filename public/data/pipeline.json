@@ -1,5 +1,168 @@
 [
   {
+    "id": 1798235671935,
+    "title": "iPhone 20 Pro's Glass Just Broke Physics",
+    "topic": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 21:54 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Apple's anniversary iPhone just leaked with a new glass design!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=3); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Alexandru Ant)",
+      "Unsplash (Bruno BD)",
+      "Unsplash (Faraaz Zuberi)",
+      "Unsplash (Rohan Krishnan)",
+      "Unsplash (The Average Tech Guy)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone pro",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/GiGXfTS1OU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Meets_with_the_Prime_Minister_of_the_United_Kingdom.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iphone pro anniversary",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Nintendo_Switch_Pro_Controller"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/j4QKugY5DI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "smartphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/QOJF6k5Ba0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_and_Prime_Minister_of_Italy_Hold_a_Joint_Press_Conference.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone glass",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/OZBPz8VwL1"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone glass",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/6YboHw6kBi"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mars_syn-synchronous_data_centers.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "modern minimalist smartphone on desk dark background",
+        "provider": "Unsplash (Faraaz Zuberi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-desk-with-a-lamp-and-some-pens-and-pencils-U9hJZrEl4cg"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iphone pro crowd holding up smartphones lights night",
+        "provider": "Unsplash (Rohan Krishnan)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-person-holding-a-purple-iphone-in-their-hand-2T4mgmpZtX0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "crowd holding up smartphones lights night",
+        "provider": "Unsplash (Bruno BD)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/crowd-holding-torches-and-phones-at-night-GMW8HaXn4ek"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "comparison flat vs curved smartphone screen",
+        "provider": "Unsplash (The Average Tech Guy)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-android-smartphone-displaying-home-screen-DsmDqiYduaU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "comparison flat vs curved smartphone screen",
+        "provider": "Unsplash (Alexandru Ant)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/close-up-of-a-curved-glass-edge-with-colorful-light-reflections-w3GNltMdZVg"
+      }
+    ]
+  },
+  {
     "id": 1798228891178,
     "title": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War",
     "topic": "Why the US Military Lost 6 Real Nuclear Bombs During the Cold War and Still Cannot Find Them",

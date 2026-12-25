@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-25T19:59:41.499170+00:00",
+  "updatedAt": "2026-12-25T21:52:12.010621+00:00",
   "count": 35,
   "items": [
     {
-      "title": "ollie gordon",
+      "title": "friday night lights",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,11 +13,37 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:40:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "manti te'o",
+      "title": "sam leavitt",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 94,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "hailee steinfeld",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 92,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "melanie collins",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -26,11 +52,11 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "ryan clark",
+      "title": "gary trent jr",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,7 +65,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -56,8 +82,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Trump set to sign bill seeking AI chip curbs on China: What we know",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbmZKNGFPOWNSZ19ZMEFLZHozR00xNjF6dlBCR29DZkNWN1VHZmp4NWcwQ3YyTDNsSHFPWEE0bGxudVlRVWdJMFo0Y2wzTWVGRWJSdThJNjJVbkc0cDdHSUxBR2JFRHhld3J1WlRMeDQ3VzNpT1A1OGRFVlRuYnZXU2M1X3E0TzREcG9OeWpzaTNMMVFIM3UwcFhEcmUtQTNXOEpQWkswSXBneFhm0gGyAUFVX3lxTE5vLS1mU3J4Z3dKOG9TeUN5Ul8xS0RqNE5MVjh2YkpoNW00S1ZoUXFkcEFZamJqQmNjY1czNjZMa3pUenVabk9xbzkwTFkzWVV4QWkyYUNlS1prSENMb0gxOTB0VGZaOFJ3NHRxYU15V3RuTkpvbTY0RGx6OU9YY0NaZHplUW9meVlvSzZMWGZMMF9mY01OTFNlZm13QklFenJPQVhUc0lxeUZqdkgyZVc5ZGc?oc=5",
+      "title": "China warns of global supply chain chaos if Trump implements chip export control bill",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX0VkUUJIRUJVSThTOGl6XzlqOEs1bloyZTVIWGVOcnNERW5fZXdwNHZiT1hIRDhYSDZEQlg4aXFHVFMyRFBRZnJoSFMzblhRSWxaQ0RXYWZUV2hua3QzTjJWUmhweHVjUmQ5aFdRTl9yNFVfZnBabFljbHZIOWZPOVhRT1BBY2txbnFhWERGdE54eXV6UGtWckg0MUNxMTh3Si1nMkJ6WWNRc29JSVIzUF96VU92YXhTTFBQd1FCWDMxdXAybS0ydmFYU05sY1R6Vk1GX0tRRnPSAdgBQVVfeXFMTV9rcXNlNkltcWdyNS1TdVRGU0JQZWZrVEw1RVZydy0wc0VGV3RxVzh1UFNxUDlDT2sxbV9JdUF4eFZ0YTVCVEZLNnFtQy0wVW1Hdm9GUjlKTmpudEJ6VTFpMWdEeGRkRVU1MTZjSlFMV3RkQXdxcDlLQ2FrVUdvRnkta1dUOHhvbFRmNEdqYWNFc3JHa2MxUUEzNGpibDRtNWxCZTczdUdmeHF0dk05Z0JuRTFac1RoZ24tamsydDhYNlB0RUp4TWZDVzE4NzdUcHpfakxhRkZ6?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 88,
@@ -65,7 +91,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 09:03:34 GMT",
+      "published": "Fri, 25 Dec 2026 13:30:10 GMT",
       "cross_source_hits": 1
     },
     {
@@ -82,8 +108,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "‘Harry Potter’ Premiere Adds Flashback to Voldemort Killing Harry’s Parents, Ron and Hermione’s Home Lives and More New Scenes",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdXFVMVpCREg1Y3VCWVZqR0VsczRxM2pBcE05dmhpQy1FT3J4VXFNbWcyY2JwVEFyUVlYbnJMeFFKT09XUnZWaVQ3S3ktNkFFLWVyU1NXNzlfcmdMVkJycE80MXd2Vm9SMUtwVFdiMXlUWVRxNktKb2h3ZkhpSV9SSGNyUzl1S0k2VVpQcDhZN3BRaklCcW9iNWVCTGJHZGhjU3dyQUpR?oc=5",
+      "title": "HBO’s ‘Harry Potter’ TV Series Distinguishes Itself With Key Changes In Premiere Episode",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdzhhaFJORnNDc3daVGZKRFlUcDBobXo0cUN3T3oxVnBnbHl2M292SVNsU0RBMjVBUnpnN09oTmlGMVh3T1ZSMGxjZTg0UkNqaEtweTRmVlpncEd4Z19Qb2U0c3FMREJwUDVVZnVRaV9WUmR6Nmc0WS1qQUg5d2VEcklPcUh6RXNNdkhpTUZKdzZuMkE0U1pvdVM2OTM?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 88,
@@ -91,20 +117,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:00:00 GMT",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "chad ochocinco",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 86,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Fri, 25 Dec 2026 11:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 16:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -121,8 +134,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "OpenAI Shares Images From Its AI Agents’ Big Polyamorous Wedding, Where 71 Couples Got Hitched",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUnAwWnpTV3NJX1hibVVCeHdFdUpuTlp0V1FBdTJGUGVScHFkOW5aNDFuMG9pVk15N0lITmI1Z29GWVdybWxWbG1Qb3lkTnU1S1hwczdVbjJrQnd5azNZcGJsNE9lamJ0Mk5pUWxZQ3hpNE9RUk5yR0hVZHNPUTVEamVaSGYtalhBam5ILXpuR2ZuOWtsaDFlVVVCQmFvRUEwcTY2R0QxR0F0SmhGa0xFQVN3d0d5OEppY2Vab1psVEY?oc=5",
+      "title": "Young and Old Are Cohabiting and Splitting the Mortgage",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMzhGdzNaLV9OOFZxbmNHNFp1MkhhV2p3NzZpNGs1U0tWYmFfTHo0WDRKUnJ6cUx5MDBIYlF5R3BiYkc0cFRJRFJuVEpwN0N4UjVaVDV3MkViVVU0X1dRaGxpckNCOS1xN3dpZE0xUjdXVUlFaEM4UXRaNDJkQ1RqamtuQQ?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 86,
@@ -130,7 +143,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 06:46:39 GMT",
+      "published": "Fri, 25 Dec 2026 14:52:59 GMT",
       "cross_source_hits": 1
     },
     {
@@ -147,8 +160,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFRmZ2FSZ1pfczZENU9RSjVJX3hkX0ZzOVRQSG82Qzg1OXYzcldmUUlUU05SbTdnMUlOc3BrNGtmOFY2LWxKSnVYR0lScnRYVGhlcFFzelhmT1B6UXFCTUtVVVd1OThwRzFkWVRWWWlXYTc2UVBid003ZVhMeXUwMGtMV1F5aEJ4REloS3oyVFpZck10UEVRYm5TOFBYMUlvTl91SG1KaFpoVWNzb2pQQ29uLUh1Y2JPc2U0?oc=5",
+      "title": "Hilary Swank, 52, gives birth to baby No. 3",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUHJoYTRoclY2V0VIWnZiU09pRE13VFBaUFk3R21RMFljeUxtMUZNdVlBSWdOVEMzZVFkMW92bFVHOTllSnIxU0hrV1pCOUREakpTd2w5TXhFaU5rN3NPWmIzWUpHT1ZjQW5iZUJiVHhXcGtYQ2FNdVFSa2k0aFVJX193eXRkcmc?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 86,
@@ -156,11 +169,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 16:43:38 GMT",
+      "published": "Fri, 25 Dec 2026 19:25:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "wednesday season 3",
+      "title": "denver colorado weather",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -169,7 +182,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -186,8 +199,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "What's open and closed on Christmas Day 2026? Today's hours for restaurants, post offices, banks and more.",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44a3VQRS0zQ2E0TW5rQ2lIZWdQTm5haXNjX0I5cmdrc2FuT3RYQVhWeU1fRnExd3FJYVU1ak4tX0tTSTBjbUlUaXJoeVZUTERXVDEyeFdPaDBGTHY2anY3WF9WckR1SWxxbnNGM2JrUGc3STQy?oc=5",
+      "title": "OpenAI Shares Images From Its AI Agents’ Big Polyamorous Wedding, Where 71 Couples Got Hitched",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUnAwWnpTV3NJX1hibVVCeHdFdUpuTlp0V1FBdTJGUGVScHFkOW5aNDFuMG9pVk15N0lITmI1Z29GWVdybWxWbG1Qb3lkTnU1S1hwczdVbjJrQnd5azNZcGJsNE9lamJ0Mk5pUWxZQ3hpNE9RUk5yR0hVZHNPUTVEamVaSGYtalhBam5ILXpuR2ZuOWtsaDFlVVVCQmFvRUEwcTY2R0QxR0F0SmhGa0xFQVN3d0d5OEppY2Vab1psVEY?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 84,
@@ -195,7 +208,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 10:00:12 GMT",
+      "published": "Fri, 25 Dec 2026 06:46:39 GMT",
       "cross_source_hits": 1
     },
     {
@@ -212,8 +225,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Hilary Swank Shares Rare Photo of Twins Ahead of Baby No. 3",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQWNIZ2hxZWJGMXdxLWU2RmlabEVFMDc0M2QybFd5NWphQzNwYlVLNklSV2NYVTB3UlNFd2JyVmpISk1KVkJmeVBkRFBoS1EtdllFbGJZWXZ4YnhRNjhIbnM2QjBsekxGMTdCX3NQQ2hYbzlfbmZYRkZ6QXZ6LTBBV2ZqLXdHeXNhbnotZ1pLNUJrNUxtM3RieXN4d1J5NWU4U2c?oc=5",
+      "title": "Christmas Eve Box Office: 'Avengers: Doomsday' Leads Over 'Jumanji 3'",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOd0VFYlA4RGl6MFlyM1dBRy1fUUtMZXFXdThMcHNjVFZPaE5fSlFCalYtRWdFOUhjRXZ5V2stdXA4aVF3SDVvV294LS12ODUyUEt4Z2FGWXU4ejdmTzdEVERGZzlRd3JKSHhlcF95cHJjVEdvT2ZQVFgyVFJmSUFURkVhTFdVSGpzMUdWYjVTT2dMSnRsWEtTNHZNdTUtZl8zUnlORU1BcWk1aHF2SXNjVmhyY1g?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -221,11 +234,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 16:23:22 GMT",
+      "published": "Fri, 25 Dec 2026 18:37:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "mr. irrelevant",
+      "title": "mile high stadium",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -234,7 +247,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 11:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -251,8 +264,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Japan Approves Record Draft Defense Budget with VLS Submarine Plans",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWDRuVnpSakdDMXhKdjBjWG9aLXREUm14TlpjLS1FWm5xQ0p3MHVDdlFaOUVFcEkwcnpBOThMYmdOYU1FNkF6MlRfcURiakkxNlRFc3Y2R2RUX21vNmt5WGxWdFFRZHh2SDd0alN3WGNxdEZfOEp3TmJNcTVFZDdpem1YQlZWMDZhdTFXS1FLMk1MenIzTHZNQg?oc=5",
+      "title": "What's open and closed on Christmas Day 2026? Today's hours for restaurants, post offices, banks and more.",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44a3VQRS0zQ2E0TW5rQ2lIZWdQTm5haXNjX0I5cmdrc2FuT3RYQVhWeU1fRnExd3FJYVU1ak4tX0tTSTBjbUlUaXJoeVZUTERXVDEyeFdPaDBGTHY2anY3WF9WckR1SWxxbnNGM2JrUGc3STQy?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 82,
@@ -260,7 +273,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 10:38:12 GMT",
+      "published": "Fri, 25 Dec 2026 10:00:12 GMT",
       "cross_source_hits": 1
     },
     {
@@ -277,8 +290,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Box Office: 'Doomsday' Ties With 'Brand New Day' As Fastest To $500M",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQkxJbG51M1h1T3B2dm5GSlFJOFA2eDh5UnVjd0RZa2JjbWVjeHhrSmtQZTZ6YUprNE0yNkVrR0hNQUw2SFQwTXR2RWlGQlZsWlhwZjFhUEY5TjhSYmtza3E1RENrX0lhMExZS3dPeVBSM2h2YkxDeXJweWZTMVFCZkhaWS1LV3BQOTMxQWE2eWNET041SzBR?oc=5",
+      "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFRmZ2FSZ1pfczZENU9RSjVJX3hkX0ZzOVRQSG82Qzg1OXYzcldmUUlUU05SbTdnMUlOc3BrNGtmOFY2LWxKSnVYR0lScnRYVGhlcFFzelhmT1B6UXFCTUtVVVd1OThwRzFkWVRWWWlXYTc2UVBid003ZVhMeXUwMGtMV1F5aEJ4REloS3oyVFpZck10UEVRYm5TOFBYMUlvTl91SG1KaFpoVWNzb2pQQ29uLUh1Y2JPc2U0?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -286,12 +299,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 16:38:00 GMT",
+      "published": "Fri, 25 Dec 2026 16:43:38 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "This Disturbing PS5 Horror Wants to Make You Feel ILL for the Holidays",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLVJyM2g2Y3M2UV9uM3dUNGxKTEdrbWtZUWZmSmhya0JESUZrN1dFWnpoVGM5d25nSVlhaTBEaUlBQTBqWnppb3hXeTJ5Q1hJYU5VWEthMndEbWVhVDUzS0FBT3ZCWC1FczZZUjVSUG9SMUVCTlVvN0JsN2Rtc3VFYkQ1ajNpN2RIODRIQ09VQVAtT2s3LVozMUlDRGJKUDMtbkF2YWdxNUh6aXNNQWtB?oc=5",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9sN2ZUVTdKZkRkYlhVZXBUN0ROSWU4Si1aRHVWSDdPaW5uTFRaR1F4OTVLdGVfVXpLbEdOaDVnWndrVmo5QjR1cWZ2LTRCNEtxTTlBemxZbHloWmdHcWdESTc2X0pQdkNUR3pnc3RRXzVnVWZBX2VieVhVQmYwVWc?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 80,
@@ -299,12 +312,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 GMT",
+      "published": "Fri, 25 Dec 2026 06:53:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Merry Christmas from TopGear.com! Here are 25 images that defined our 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQN1FOcUJySkZRbEo1X1dQNmFGbXJZZGNydXZkNnRvWWRXb1RHUkFidW15SlQ1RnZmaFQzbEVDTUNRSG80dm9JMUpuUWtEWks4YUplR01uQ2pqaXFSQzkxOXBDc2JJLXZQQk94OHZxb2Y1Qm82ZzZVekFBS21NRU13d3hjR0JRZnlndmF6U2lkbkQxSlVKRGJReVZTTTNnWFRZM1VMajdMWEc?oc=5",
+      "title": "Ford sued over Bronco Sport carbon monoxide deaths after 704K recall",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVEpPcDdpaU04d0JhTEZNQWViRG13SzIxb01jMXZjNEIzSEJsRFR5SWdoblB2U2RkYzBsTWFsblV0Z1ExNzRvb0lFM0VSRnNjX05IZjZMaUd2d3pBS1VpbzFuYWt0aWR6aUhjQzNtU3NZSHRvbVFXRkhFR2VIbDRoM3BERkc2OWk0SG1OcnNfOXpXTDB0M1JhMWpnQ3lXR2NDVk9HWDVFekd5UdIBrwFBVV95cUxQR25tSC1nV2VQZnFKRVR2STNaYkZjY0FuSFpuX29aNW9WcUtOUnlxdXMtdTZZVEV2eWlYU0d3cDZsTUtzWVF4OVlodTBWY1R1WExEdVFzTWpvaFhZT1pDQjhTcXRfYUdlLVJJejVvTXdYbEZxOWtENS14aGszOUgtR3RaWDR5NE1VbGRVSjhqdFlYTWZpM00yejd4S19aRC1Gb1ZsTEV1T1NKRXpaa2s4?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 80,
@@ -312,7 +325,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 05:03:21 GMT",
+      "published": "Fri, 25 Dec 2026 20:44:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -330,7 +343,7 @@
     },
     {
       "title": "‘NSync Were Planning a Stadium Tour Reunion, But Justin Timberlake ‘Never Committed’",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQjhfUjVnVzVaUlY5eXYteDh2eE54ZS1kRVdWY3JjQUVndmVaVUt6YWhROU5PVzJlaXdMaVYtM2gyVlN1UTJrUEVUeXBIZmRQVHU4Q0tQakg1SXNoeC14NGZtRUJMY0cyTVFZLXh1bWpRQV9xM2h3MUFMclBfZ21lVFVPS3BGbkFReDQ1MDJrajZCaTR3bWx1NUZkTHFfbWc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWFdpTEJmMFJDVU85dlVWX2pVbVQyeGNjR0UxTmJyV20yemszeUNDemVHeTJvbDBGZmJsWXMyM25Wakh2bGw5b0VzRnBMc2p0RFcyLTJ1OVhSaFlnLVBTVTFUdnpXQno2a0tOc2JFbzlscXdkMEVhblVvVTI3UkEyNk9zM1QzM2ppT3hHaVpZVTlLR2FhWmpKcWUxZkhfeDY0X1E0WHRMS2JlUTdkQWFwZ25fdkQ?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 80,
@@ -338,12 +351,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 17:44:57 GMT",
+      "published": "Fri, 25 Dec 2026 17:46:18 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9sN2ZUVTdKZkRkYlhVZXBUN0ROSWU4Si1aRHVWSDdPaW5uTFRaR1F4OTVLdGVfVXpLbEdOaDVnWndrVmo5QjR1cWZ2LTRCNEtxTTlBemxZbHloWmdHcWdESTc2X0pQdkNUR3pnc3RRXzVnVWZBX2VieVhVQmYwVWc?oc=5",
+      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5LYm1scHNOOG5Lbkc3eXVnWDR1MG0wbncxTWRkUGY3YzJOWjZDZGwyd3ZIOUtnRTUyY0dLSlhJRndoZTRmZG5DTndlTlR5TGRydi1qTmJYWkh1b1BSR1lZOUFjdk9NcHZtNEdrMjRfRE9pNUE?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 78,
@@ -351,12 +364,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 06:53:00 GMT",
+      "published": "Thu, 24 Dec 2026 11:02:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Diesel Prices Dip Below $5 for First Time in Months",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB2a1FzSU43RUpPQnlWbjFUX2htRlBpUU1Nd25ZUXJ0UFNjR1BuWC1jMjV4U2RsNE9GR3FvS0NLbFItTmFVQ2tZaUNiOWpDS2tnc1FWU1Z6S3Byb092N21UaWd5NTJ1R2wzV2s1SzFfNmZlTnZTaVhhMDU1X1c?oc=5",
+      "title": "Japan Approves Record Draft Defense Budget with VLS Submarine Plans",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWDRuVnpSakdDMXhKdjBjWG9aLXREUm14TlpjLS1FWm5xQ0p3MHVDdlFaOUVFcEkwcnpBOThMYmdOYU1FNkF6MlRfcURiakkxNlRFc3Y2R2RUX21vNmt5WGxWdFFRZHh2SDd0alN3WGNxdEZfOEp3TmJNcTVFZDdpem1YQlZWMDZhdTFXS1FLMk1MenIzTHZNQg?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 78,
@@ -364,7 +377,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 19:05:33 GMT",
+      "published": "Fri, 25 Dec 2026 10:38:12 GMT",
       "cross_source_hits": 1
     },
     {
@@ -381,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Inside the Kardashian-Jenner family’s lavish annual Christmas bash: Toy station, Starbucks café and more",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQTFFSzFBSng3ZkRUV2VkVTNoSDRHYnlvRUNSNkg4QVg5ZXVfMTBnRFlTZm1zMWRGZDRlcW90VENVNF90VlhBaTJMWWlzaUtlWk1GYk4tSUVQdk9FUEwzaExwTGtHREZTdzdNZDR1Znk0X0VQWlNZT2NDQU05OV9DV1YzWWZPcXBhY1JlRjhXaFpSaF9MeFYyTm51UTFNTGE5Ujl4ZGczV1Q0SEdIdGdJVQ?oc=5",
+      "title": "Elizabeth Hurley sparks backlash for posing in nothing but a Christmas stocking in ‘weird’ tribute to her ‘daddy’",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZWZTTmVIUTdTcXZOMjNBTFJkbzRfUDktdTZxUUpubnllTkxrWVItSmFPZTRWOWd1M0lEOTZmOGtKLUNrSko2SFRvMUR2b2ZuTkt3M1dTQ3BEdEdDZ05JWkpPYXFlMm5VM0xjdnFoSktJdWFGRWd6d0M2dmFMS20tWHkyNlFYZms5YXVIOXY3ZWV3ZWJUdjR1MElIWnZNWGtPQ21zX2VPSmxMV1RiY2Y2dkdISlJVZFhXLTdyUE1JcWhvUVNTUXhEbFBKSnZKN0NRYm5qMHY4SUpleHpzbFk3VW5SdTl3eDJqOFFGNA?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 78,
@@ -390,12 +403,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:36:00 GMT",
+      "published": "Fri, 25 Dec 2026 16:26:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5LYm1scHNOOG5Lbkc3eXVnWDR1MG0wbncxTWRkUGY3YzJOWjZDZGwyd3ZIOUtnRTUyY0dLSlhJRndoZTRmZG5DTndlTlR5TGRydi1qTmJYWkh1b1BSR1lZOUFjdk9NcHZtNEdrMjRfRE9pNUE?oc=5",
+      "title": "Update | 10th Epic Games Store mystery free game for Christmas Day 2026 may be an AAA hit",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRlZ1VDN1SGIzcnVwQUZHQlZNcTRwTHJCQlhGZ245aDhEVXBSWmI2dy1GdUpSbDdpSFNjdTdLYWhlblNaZy1xVjJsY054YjNHRGRxVHQtU1VzM1ZiNEJjSFVlb3d2R002czFTQlJ5TkVHTmtIRVd1RXVKYlpybi1laW1icEUzemZRQ3FQWmIwU3VQZ3BBQkd0ZkdtT29rVzB5R0l6MUNyT1ZUaDdmWmotUFhLS0YwZlA5ZkpJdThXdzRJbkU?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 76,
@@ -403,12 +416,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 11:02:00 GMT",
+      "published": "Thu, 24 Dec 2026 23:57:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Prediction: A $10,000 Investment in SpaceX Made Now Would Be Worth This Much by the End of 2027 if It Adds 20 Gigawatts of Compute Capacity",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWnRKemdXQ09LX0lXWDkxNE9lcnlBNFF5c2N6ejdjUjJ3bGxnWHhOaWp0NjVCUEh6OHdHNGlJWm91TjlIeExPV0RoUzZXNV9TeXVaOGg1S1UxcmhRZzRxQ2VhM3k1NXJka3VsVWttVDR6VmRmamhGSTZiUHBpRi1NenJOR0VUOWNlS2pTUWxjdWVvQXJ2Z004bm9ucUsyYWtNMlE?oc=5",
+      "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -416,12 +429,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 21:05:02 GMT",
+      "published": "Thu, 24 Dec 2026 21:39:47 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Earth glows like Christmas lights photo of the day for Dec. 24, 2026",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPanRiQ3AyY3UzSUNPVTdhaEM3YlIzNUdndXFObE9DN29WYWU4TldJYzVoVlRpS3hSN3JLSENBNGJCNVhJY0p3UXJZSWExdXk4SXgwRVNfN1FmamptVnVPUjFrMWVDVmxuYXZEWGt2Vy1HVlp5eDZLQUNlRjVXNzRrZnV1MGhZNDZiWkY4NHJWZk5ZdlY2SlVaaHBzVldGVzV3M2RJbUdSblFLMzVJbkxR?oc=5",
+      "title": "China unveils plans for key 2027 moon missions, including lander’s first flight",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSXZCMnE4dkxoZHB3SE92aU1HaHFmblFzb0NNa3V1TDdSaDFrOEt5OUlraV8zdWZZQWpyV3hJOTZGTTg1Qkl1dUQ0LTQ2TEE2SldwMFZDSUVzOFIzenJENHpwcENpbTRNUkEzMHlzRHZyNEF4X2UxdHJ0ZW5IY2ZXSW5XT0VPR2JBMy05cFlXUVhuNU0xVGloOGk1MlhWdnVTc2gtV19XZkQ0Y0p0RjJNR2VXQmNUVFgtdjRDZ2FjSEI4Q1ZkbUp0ZtIByAFBVV95cUxPMFJJYUdsSk5melFaMEhLRHQ4blRvLUZ6aWxkXzQwN3hjV3ZMVXNtM25BbjF2cDFMZ3RSWHBSU3NmQkpDSVA3OHh1M1VtRE45TjFKX1ZSQnYtb1VRYXFMT2ZwaHBTc0JyTXhrNmJfRHVZNlVfeHFjQzdvWjVwTDZfdjJhbkZxSkxpV3BsNmFZRW40MDA2MGFwa3h0bnh2NjFsTVZiUUpBdHh6UWFabWpSTnFXcmtXQ0hTZUtNY3FDcTZYYnRuWWxnXw?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 76,
@@ -429,12 +442,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 15:24:19 GMT",
+      "published": "Thu, 24 Dec 2026 13:09:16 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Netflix Quietly Scrubs Widely Mocked AI Scene From Its New David Fincher Film",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSFZuRUFaVUFqcHlxOElOSkVxSzgxbDBQNXZKaE5IVkhqbFJfUDRtWUVpVjFScEZlNnE4aFU5cDF1TkZPc1JESF9LLVpuUElsNjVLM3I1RTBGTnRUejBqVWl6Mk84RUVpOGNPY0UwMDB3NmNqcFl5bTBtcTkwRmZwclhsYjctMGNf?oc=5",
+      "title": "Green and Mean 60 Years On: How Dr. Seuss’ Animated Grinch Special Stole a Holiday and Hearts",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOVhYanR3ZjFnR3BtZ0o2b21QZW1Jb1hOdTdzUGhqd3p3VVBUVy1IWGc2NnhuZVhoRnhTNGtZNi10ODB3ZjY0dFR3aHpPZWZka0ZmV3NkZWVqTFdRZnA4Q1FIQjhjMTlHRmdoSW1TYm9neXdWM2lkMkc4dDdCbDlEaGF6R2ZmSVNVVmx5TWxMZlltaldMUkdmMmNWYmFwOFdiUlpqTkJVYlZQVjhRYjFwbzM0aTQ1czNqc25F?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 76,
@@ -442,20 +455,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 12:01:00 GMT",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "10th Epic Games Store mystery free game for Christmas Day 2026 may be an AAA hit",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRlZ1VDN1SGIzcnVwQUZHQlZNcTRwTHJCQlhGZ245aDhEVXBSWmI2dy1GdUpSbDdpSFNjdTdLYWhlblNaZy1xVjJsY054YjNHRGRxVHQtU1VzM1ZiNEJjSFVlb3d2R002czFTQlJ5TkVHTmtIRVd1RXVKYlpybi1laW1icEUzemZRQ3FQWmIwU3VQZ3BBQkd0ZkdtT29rVzB5R0l6MUNyT1ZUaDdmWmotUFhLS0YwZlA5ZkpJdThXdzRJbkU?oc=5",
-      "source": "Google News US · Tech",
-      "channel": "Tech Briefing",
-      "virality_score": 74,
-      "score_basis": "Google News feed order (not measured virality)",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Thu, 24 Dec 2026 23:57:00 GMT",
+      "published": "Fri, 25 Dec 2026 15:45:32 GMT",
       "cross_source_hits": 1
     }
   ]
