@@ -8,10 +8,10 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 94,
+      "virality_score": 96,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
+      "format": "Long-Form 16:9",
       "region": "US",
       "published": "Fri, 25 Dec 2026 11:40:00 -0800",
       "cross_source_hits": 1

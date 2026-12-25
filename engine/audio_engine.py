@@ -69,11 +69,11 @@ def map_kokoro_voice(voice_name: str) -> str:
 
 # Dynamic per-scene vocal prosody: breaks flat single-pitch TTS into energetic YouTube creator delivery
 SCENE_PROSODY = {
-    "hook":      {"speed": 1.22, "pitch": 1.035, "edge_rate": "+18%", "edge_pitch": "+4Hz", "tail_pad": 0.06},
-    "energetic": {"speed": 1.19, "pitch": 1.022, "edge_rate": "+16%", "edge_pitch": "+2Hz", "tail_pad": 0.055},
-    "rehook":    {"speed": 1.11, "pitch": 0.980, "edge_rate": "+8%",  "edge_pitch": "-3Hz", "tail_pad": 0.07},
-    "cta":       {"speed": 1.15, "pitch": 1.018, "edge_rate": "+12%", "edge_pitch": "+3Hz", "tail_pad": 0.35},
-    "body":      {"speed": 1.17, "pitch": 1.008, "edge_rate": "+14%", "edge_pitch": "+1Hz", "tail_pad": 0.055},
+    "hook":      {"speed": 1.24, "pitch": 1.060, "edge_rate": "+20%", "edge_pitch": "+6Hz", "lead_pad": 0.015, "tail_pad": 0.055},
+    "energetic": {"speed": 1.21, "pitch": 1.040, "edge_rate": "+17%", "edge_pitch": "+4Hz", "lead_pad": 0.018, "tail_pad": 0.05},
+    "rehook":    {"speed": 1.08, "pitch": 0.955, "edge_rate": "+6%",  "edge_pitch": "-5Hz", "lead_pad": 0.160, "tail_pad": 0.075},
+    "cta":       {"speed": 1.16, "pitch": 1.032, "edge_rate": "+13%", "edge_pitch": "+4Hz", "lead_pad": 0.020, "tail_pad": 0.34},
+    "body":      {"speed": 1.17, "pitch": 1.012, "edge_rate": "+14%", "edge_pitch": "+1Hz", "lead_pad": 0.018, "tail_pad": 0.05},
 }
 
 
@@ -94,6 +94,9 @@ def build_vocal_prosody_filter(scene_role: str = "body", sample_rate: int = 2400
         "equalizer=f=3200:t=q:w=1.2:g=3.2",
         "acompressor=threshold=-18dB:ratio=2.6:attack=8:release=90:makeup=1.5",
     ]
+    if scene_role == "rehook":
+        # 160ms dramatic silence beat right before the twist so tension snaps!
+        chain.insert(0, "adelay=160|160")
     if scene_role == "cta":
         chain.append("apad=pad_dur=0.32")
     return ",".join(chain)
@@ -250,14 +253,21 @@ def generate_ambient_bed_wav(out_wav: Path, duration: float, sample_rate: int = 
                 elif i > total_samples - fade_samples:
                     env = max(0.0, (total_samples - i) / max(1, fade_samples))
 
-                # Rhythmic 122 BPM pumping sub-pulse + soft kick thump on beats
+                # Thriller tension bed: double-beat heartbeat sub-thump + crisp ticking-clock pulse (builds urgency!)
                 beat_phase = (t * beat_hz) % 1.0
                 eighth_phase = (t * beat_hz * 2.0) % 1.0
-                pulse = 0.62 + 0.38 * math.exp(-eighth_phase * 5.0)
-                kick = 0.22 * math.exp(-beat_phase * 18.0) * math.sin(2.0 * math.pi * (95.0 * math.exp(-beat_phase * 6.0)) * beat_phase)
+                prog = min(1.0, t / max(1.0, duration))
+                tension_lift = 0.85 + 0.35 * prog
+                pulse = 0.56 + 0.44 * math.exp(-eighth_phase * 6.0)
+                # Lub-dub heartbeat thump
+                lub = 0.26 * math.exp(-beat_phase * 20.0) * math.sin(2.0 * math.pi * (88.0 * math.exp(-beat_phase * 6.0)) * beat_phase)
+                dub_t = (beat_phase - 0.24) % 1.0
+                dub = 0.16 * math.exp(-dub_t * 24.0) * math.sin(2.0 * math.pi * (72.0 * math.exp(-dub_t * 6.0)) * dub_t) if beat_phase >= 0.24 else 0.0
+                # Crisp clock tick every half-beat (subtle metallic click)
+                tick = 0.075 * tension_lift * math.exp(-eighth_phase * 85.0) * math.sin(2.0 * math.pi * 2400.0 * eighth_phase)
 
-                l_val = kick
-                r_val = kick
+                l_val = (lub + dub) * tension_lift + tick
+                r_val = (lub + dub) * tension_lift - tick * 0.6
                 for idx, (freq, amp, lfo_hz) in enumerate(tones):
                     breath = 0.78 + 0.22 * math.sin(2.0 * math.pi * lfo_hz * t + idx)
                     l_val += math.sin(2.0 * math.pi * freq * t) * amp * breath * pulse
