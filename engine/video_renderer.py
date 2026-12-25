@@ -77,6 +77,9 @@ OFF_TOPIC_VIDEO_WORDS = {
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
     "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence",
+    "ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery",
+    "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
+    "group portrait", "smiling", "cheyenne mountain",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +128,10 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence", "barack obama",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence",
+    "ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery",
+    "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
+    "group portrait", "smiling", "cheyenne mountain", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -468,6 +474,8 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
             cov_blob = f"{h.get('title', '')} {h.get('description', '')} {tags_text}".lower()
+            if any(bad in cov_blob for bad in ("ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery", "swimming", "swimmer", "bikini", "beach picnic")):
+                continue
             if any(fw in cov_blob for fw in ("american flag", "us flag", "usa flag", "flag waving", "stars and stripes")):
                 if "coverr:__flag_cap__" in used_ids:
                     continue
@@ -1064,31 +1072,33 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     frames = max(15, int(round(duration * 30)))
     mode = cut_index % 4
     if mode == 0:
-        # Fast thriller push-in
-        z_expr = "min(zoom+0.0055,1.22)"
-        x_expr = "iw/2-(iw/zoom/2)"
-        y_expr = "ih/2-(ih/zoom/2)"
+        # Fast CapCut-style kinetic push-in with subtle handheld micro-sway
+        z_expr = "min(1.02+0.0075*on,1.30)"
+        x_expr = "iw/2-(iw/zoom/2)+sin(on/9)*10"
+        y_expr = "ih/2-(ih/zoom/2)+cos(on/11)*6"
     elif mode == 1:
-        # Dynamic diagonal pan-in left-to-right
-        z_expr = "min(1.12+0.0025*on,1.22)"
+        # Fast diagonal pan-in left-to-right with vertical drift
+        z_expr = "min(1.16+0.0040*on,1.30)"
         x_expr = f"(iw-iw/zoom)*on/{frames}"
-        y_expr = "ih/2-(ih/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(0.25+0.5*on/{frames})"
     elif mode == 2:
-        # Dynamic diagonal pan-in right-to-left
-        z_expr = "min(1.12+0.0025*on,1.22)"
+        # Fast diagonal pan-in right-to-left with vertical drift
+        z_expr = "min(1.16+0.0040*on,1.30)"
         x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
-        y_expr = "ih/2-(ih/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(0.75-0.5*on/{frames})"
     else:
-        # Dramatic whip pull-out reveal
-        z_expr = "if(eq(on,1),1.22,max(1.0,zoom-0.0055))"
-        x_expr = "iw/2-(iw/zoom/2)"
-        y_expr = "ih/2-(ih/zoom/2)"
+        # Dramatic whip pull-out reveal with handheld micro-sway
+        z_expr = "max(1.04,1.30-0.0070*on)"
+        x_expr = "iw/2-(iw/zoom/2)+sin(on/8)*10"
+        y_expr = "ih/2-(ih/zoom/2)+cos(on/10)*6"
 
+    # Pre-scale 2x before zoompan for butter-smooth sub-pixel camera motion
     vf = (
+        f"scale={width * 2}:{height * 2}:flags=lanczos,"
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
         f"d={frames}:s={width}x{height}:fps=30,"
-        f"fade=t=in:st=0:d=0.14,"
-        f"unsharp=5:5:0.75:5:5:0.0,eq=contrast=1.06:saturation=1.10,format=yuv420p"
+        f"fade=t=in:st=0:d=0.12,"
+        f"unsharp=5:5:0.75:5:5:0.0,eq=contrast=1.07:saturation=1.10,format=yuv420p"
     )
     run_ffmpeg([
         "-loop", "1", "-i", str(prepared_png), "-t", f"{duration:.3f}", "-vf", vf, "-an",
@@ -1257,8 +1267,10 @@ def _resolve_smart_cut(
             "singer", "rapper", "ceo", "founder", "president", "coach", "athlete", "star",
             "billionaire", "hollywood", "oscar", "grammy", "biography", "tribute",
         )
-    ) or bool(re.search(r"\b[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,}\b", topic_hint or ""))
-    prefer_motion = (not is_history_or_mystery) and (not is_person_or_bio) and (is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa"))
+    )
+    prefer_motion = (not is_person_or_bio) and (
+        is_opening or (".1 " in label) or (".2 " in label and vtype != "space_nasa")
+    )
     if vtype == "space_nasa":
         order = (
             ["nasa_video", "nasa", "coverr", "unsplash", "wikimedia_video", "archive_video", "wikimedia"]
@@ -1277,15 +1289,17 @@ def _resolve_smart_cut(
             else ["wikimedia", "unsplash", "coverr", "cf_ai", "wikimedia_video"]
         )
     elif is_history_or_mystery:
-        # Alternate dramatic CF AI / Wikimedia stills with real historical/editorial motion clips (never all-still!)
-        is_motion_slot = (".2 " in label) or (not is_opening and int(re.search(r"Scene (\d+)", label).group(1)) % 2 == 0 if re.search(r"Scene (\d+)", label) else False)
+        # Motion-First History/Thriller: real archival/stock motion on 2/3 of cuts + kinetic archival photos on 1/3
+        sc_m = re.search(r"Scene (\d+)", label)
+        sc_num = int(sc_m.group(1)) if sc_m else 1
+        is_archival_still_slot = (not is_opening) and (".1 " in label) and (sc_num % 3 == 0)
         order = (
-            ["cf_ai", "wikimedia_video", "wikimedia", "archive_video", "unsplash", "coverr"]
+            ["wikimedia_video", "archive_video", "coverr", "cf_ai", "wikimedia", "unsplash"]
             if is_opening
             else (
-                ["wikimedia_video", "archive_video", "cf_ai", "wikimedia", "coverr", "unsplash"]
-                if is_motion_slot
-                else ["cf_ai", "wikimedia", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+                ["wikimedia", "cf_ai", "wikimedia_video", "archive_video", "coverr", "unsplash"]
+                if is_archival_still_slot
+                else ["wikimedia_video", "archive_video", "coverr", "wikimedia", "cf_ai", "unsplash"]
             )
         )
     elif vtype == "real_photo":
