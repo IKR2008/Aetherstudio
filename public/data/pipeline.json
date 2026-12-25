@@ -1,5 +1,176 @@
 [
   {
+    "id": 1798228355100,
+    "title": "The US Military's Nuclear Blind Spot",
+    "topic": "The 6 Lost US Nuclear Bombs (Broken Arrow) That Are Still Missing Today.   (In details and good hooks)",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 25 19:52 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Notable military accidents involving nuclear material exist.",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "power plant",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/N7tWVwe752"
+      },
+      {
+        "type": "Video Clip",
+        "query": "power plant",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4ba3iLxoox"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/R9JZ4fXbrd"
+      },
+      {
+        "type": "Video Clip",
+        "query": "storm clouds",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/xkxvtEEUGS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PEbDfzKMdz"
+      },
+      {
+        "type": "Video Clip",
+        "query": "foggy forest",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/RnmKPtSAaJ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "plant",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/FirstPri1957"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4CyK88LAZq"
+      },
+      {
+        "type": "Video Clip",
+        "query": "storm clouds",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BDCr85H9RT"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/11EOdx9qjO"
+      },
+      {
+        "type": "Video Clip",
+        "query": "plant",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/highland_park_ford_plant"
+      },
+      {
+        "type": "Video Clip",
+        "query": "plant",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/coca_cola_arabic"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/0Lb0JoIGvv"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/IZKB4qwfkp"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/YHI6C5bKcq"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/YlyJ0ooNmM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pqYvAcmiBx"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerial landscape",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/fPVTI1bUlP"
+      }
+    ]
+  },
+  {
     "id": 1798220593225,
     "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
     "topic": "The 6 Lost US Nuclear Bombs (Broken Arrow) That Are Still Missing Today",

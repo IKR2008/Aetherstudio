@@ -1,5 +1,22 @@
 [
   {
+    "title": "The US Military's Nuclear Blind Spot",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-25T19:52:35.098397+00:00"
+  },
+  {
     "title": "Why the US Military Still Can't Find 6 Lost Nuclear Bombs",
     "channel": "History, Unpacked",
     "format": "Shorts",
