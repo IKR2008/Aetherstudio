@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-25T21:52:12.010621+00:00",
+  "updatedAt": "2026-12-25T22:16:24.440466+00:00",
   "count": 35,
   "items": [
     {
-      "title": "friday night lights",
+      "title": "damar hamlin",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,24 +13,24 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
+      "published": "Fri, 25 Dec 2026 14:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "sam leavitt",
+      "title": "sr-71 parts hunt nasa response",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
-      "channel": "History, Unpacked",
+      "channel": "Tech Briefing",
       "virality_score": 94,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
+      "published": "Fri, 25 Dec 2026 14:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "hailee steinfeld",
+      "title": "bradley chubb",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,11 +39,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 14:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "melanie collins",
+      "title": "von miller",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -52,20 +52,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "gary trent jr",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 88,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 14:00:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -121,6 +108,19 @@
       "cross_source_hits": 1
     },
     {
+      "title": "home run inn pizza recall",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 86,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
       "title": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1lMDNENk9aSGdwV3JUMU0yMjNWX2tENjJ6TVE0MHJRcXl6Z2lWakFSUGVrVGNHX3hfZnpjbGVqclQtcjN5MVN5LVFkb0NyMWRHU1I0YjhObHRneTFESDNEMTU2M1NZYUtRa3dLTXBJUQ?oc=5",
       "source": "Google News US · Tech",
@@ -160,8 +160,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Hilary Swank, 52, gives birth to baby No. 3",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUHJoYTRoclY2V0VIWnZiU09pRE13VFBaUFk3R21RMFljeUxtMUZNdVlBSWdOVEMzZVFkMW92bFVHOTllSnIxU0hrV1pCOUREakpTd2w5TXhFaU5rN3NPWmIzWUpHT1ZjQW5iZUJiVHhXcGtYQ2FNdVFSa2k0aFVJX193eXRkcmc?oc=5",
+      "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFRmZ2FSZ1pfczZENU9RSjVJX3hkX0ZzOVRQSG82Qzg1OXYzcldmUUlUU05SbTdnMUlOc3BrNGtmOFY2LWxKSnVYR0lScnRYVGhlcFFzelhmT1B6UXFCTUtVVVd1OThwRzFkWVRWWWlXYTc2UVBid003ZVhMeXUwMGtMV1F5aEJ4REloS3oyVFpZck10UEVRYm5TOFBYMUlvTl91SG1KaFpoVWNzb2pQQ29uLUh1Y2JPc2U0?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 86,
@@ -169,11 +169,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 19:25:00 GMT",
+      "published": "Fri, 25 Dec 2026 16:43:38 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "denver colorado weather",
+      "title": "friday night lights",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -182,7 +182,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -225,8 +225,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Christmas Eve Box Office: 'Avengers: Doomsday' Leads Over 'Jumanji 3'",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOd0VFYlA4RGl6MFlyM1dBRy1fUUtMZXFXdThMcHNjVFZPaE5fSlFCalYtRWdFOUhjRXZ5V2stdXA4aVF3SDVvV294LS12ODUyUEt4Z2FGWXU4ejdmTzdEVERGZzlRd3JKSHhlcF95cHJjVEdvT2ZQVFgyVFJmSUFURkVhTFdVSGpzMUdWYjVTT2dMSnRsWEtTNHZNdTUtZl8zUnlORU1BcWk1aHF2SXNjVmhyY1g?oc=5",
+      "title": "Hilary Swank, 52, gives birth to baby No. 3",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUHJoYTRoclY2V0VIWnZiU09pRE13VFBaUFk3R21RMFljeUxtMUZNdVlBSWdOVEMzZVFkMW92bFVHOTllSnIxU0hrV1pCOUREakpTd2w5TXhFaU5rN3NPWmIzWUpHT1ZjQW5iZUJiVHhXcGtYQ2FNdVFSa2k0aFVJX193eXRkcmc?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -234,11 +234,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 18:37:00 GMT",
+      "published": "Fri, 25 Dec 2026 19:25:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "mile high stadium",
+      "title": "sean mcdermott",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -247,7 +247,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 13:30:00 -0800",
+      "published": "Fri, 25 Dec 2026 13:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -264,8 +264,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "What's open and closed on Christmas Day 2026? Today's hours for restaurants, post offices, banks and more.",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44a3VQRS0zQ2E0TW5rQ2lIZWdQTm5haXNjX0I5cmdrc2FuT3RYQVhWeU1fRnExd3FJYVU1ak4tX0tTSTBjbUlUaXJoeVZUTERXVDEyeFdPaDBGTHY2anY3WF9WckR1SWxxbnNGM2JrUGc3STQy?oc=5",
+      "title": "Ford sued over Bronco Sport carbon monoxide deaths after 704K recall",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVEpPcDdpaU04d0JhTEZNQWViRG13SzIxb01jMXZjNEIzSEJsRFR5SWdoblB2U2RkYzBsTWFsblV0Z1ExNzRvb0lFM0VSRnNjX05IZjZMaUd2d3pBS1VpbzFuYWt0aWR6aUhjQzNtU3NZSHRvbVFXRkhFR2VIbDRoM3BERkc2OWk0SG1OcnNfOXpXTDB0M1JhMWpnQ3lXR2NDVk9HWDVFekd5UdIBrwFBVV95cUxQR25tSC1nV2VQZnFKRVR2STNaYkZjY0FuSFpuX29aNW9WcUtOUnlxdXMtdTZZVEV2eWlYU0d3cDZsTUtzWVF4OVlodTBWY1R1WExEdVFzTWpvaFhZT1pDQjhTcXRfYUdlLVJJejVvTXdYbEZxOWtENS14aGszOUgtR3RaWDR5NE1VbGRVSjhqdFlYTWZpM00yejd4S19aRC1Gb1ZsTEV1T1NKRXpaa2s4?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 82,
@@ -273,7 +273,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 10:00:12 GMT",
+      "published": "Fri, 25 Dec 2026 20:44:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -290,8 +290,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFRmZ2FSZ1pfczZENU9RSjVJX3hkX0ZzOVRQSG82Qzg1OXYzcldmUUlUU05SbTdnMUlOc3BrNGtmOFY2LWxKSnVYR0lScnRYVGhlcFFzelhmT1B6UXFCTUtVVVd1OThwRzFkWVRWWWlXYTc2UVBid003ZVhMeXUwMGtMV1F5aEJ4REloS3oyVFpZck10UEVRYm5TOFBYMUlvTl91SG1KaFpoVWNzb2pQQ29uLUh1Y2JPc2U0?oc=5",
+      "title": "Christmas Eve Box Office: 'Avengers: Doomsday' Leads Over 'Jumanji 3'",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOd0VFYlA4RGl6MFlyM1dBRy1fUUtMZXFXdThMcHNjVFZPaE5fSlFCalYtRWdFOUhjRXZ5V2stdXA4aVF3SDVvV294LS12ODUyUEt4Z2FGWXU4ejdmTzdEVERGZzlRd3JKSHhlcF95cHJjVEdvT2ZQVFgyVFJmSUFURkVhTFdVSGpzMUdWYjVTT2dMSnRsWEtTNHZNdTUtZl8zUnlORU1BcWk1aHF2SXNjVmhyY1g?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -299,7 +299,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 16:43:38 GMT",
+      "published": "Fri, 25 Dec 2026 18:37:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -316,8 +316,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Ford sued over Bronco Sport carbon monoxide deaths after 704K recall",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVEpPcDdpaU04d0JhTEZNQWViRG13SzIxb01jMXZjNEIzSEJsRFR5SWdoblB2U2RkYzBsTWFsblV0Z1ExNzRvb0lFM0VSRnNjX05IZjZMaUd2d3pBS1VpbzFuYWt0aWR6aUhjQzNtU3NZSHRvbVFXRkhFR2VIbDRoM3BERkc2OWk0SG1OcnNfOXpXTDB0M1JhMWpnQ3lXR2NDVk9HWDVFekd5UdIBrwFBVV95cUxQR25tSC1nV2VQZnFKRVR2STNaYkZjY0FuSFpuX29aNW9WcUtOUnlxdXMtdTZZVEV2eWlYU0d3cDZsTUtzWVF4OVlodTBWY1R1WExEdVFzTWpvaFhZT1pDQjhTcXRfYUdlLVJJejVvTXdYbEZxOWtENS14aGszOUgtR3RaWDR5NE1VbGRVSjhqdFlYTWZpM00yejd4S19aRC1Gb1ZsTEV1T1NKRXpaa2s4?oc=5",
+      "title": "What's open and closed on Christmas Day 2026? Today's hours for restaurants, post offices, banks and more.",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44a3VQRS0zQ2E0TW5rQ2lIZWdQTm5haXNjX0I5cmdrc2FuT3RYQVhWeU1fRnExd3FJYVU1ak4tX0tTSTBjbUlUaXJoeVZUTERXVDEyeFdPaDBGTHY2anY3WF9WckR1SWxxbnNGM2JrUGc3STQy?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 80,
@@ -325,7 +325,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 20:44:00 GMT",
+      "published": "Fri, 25 Dec 2026 10:00:12 GMT",
       "cross_source_hits": 1
     },
     {
@@ -394,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Elizabeth Hurley sparks backlash for posing in nothing but a Christmas stocking in ‘weird’ tribute to her ‘daddy’",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZWZTTmVIUTdTcXZOMjNBTFJkbzRfUDktdTZxUUpubnllTkxrWVItSmFPZTRWOWd1M0lEOTZmOGtKLUNrSko2SFRvMUR2b2ZuTkt3M1dTQ3BEdEdDZ05JWkpPYXFlMm5VM0xjdnFoSktJdWFGRWd6d0M2dmFMS20tWHkyNlFYZms5YXVIOXY3ZWV3ZWJUdjR1MElIWnZNWGtPQ21zX2VPSmxMV1RiY2Y2dkdISlJVZFhXLTdyUE1JcWhvUVNTUXhEbFBKSnZKN0NRYm5qMHY4SUpleHpzbFk3VW5SdTl3eDJqOFFGNA?oc=5",
+      "title": "Green and Mean 60 Years On: How Dr. Seuss’ Animated Grinch Special Stole a Holiday and Hearts",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOVhYanR3ZjFnR3BtZ0o2b21QZW1Jb1hOdTdzUGhqd3p3VVBUVy1IWGc2NnhuZVhoRnhTNGtZNi10ODB3ZjY0dFR3aHpPZWZka0ZmV3NkZWVqTFdRZnA4Q1FIQjhjMTlHRmdoSW1TYm9neXdWM2lkMkc4dDdCbDlEaGF6R2ZmSVNVVmx5TWxMZlltaldMUkdmMmNWYmFwOFdiUlpqTkJVYlZQVjhRYjFwbzM0aTQ1czNqc25F?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 78,
@@ -403,7 +403,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 16:26:00 GMT",
+      "published": "Fri, 25 Dec 2026 15:45:32 GMT",
       "cross_source_hits": 1
     },
     {
@@ -420,8 +420,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5",
+      "title": "U.S. diesel prices below $5 per gallon for first time since July",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNclFXTzV5UUpVZnllQ1EwcklCZk1QT1NlZU85bFNsQ2ZOVlZvSVlXSGNwUTF1VVgycnJHSDRDcnRaWVhSdnlad3I1SUFYRFdfYVlPSWxwWTVqRzg2dG03cXNSbE90aW9yWUFWLWNXSFkyaVltSkM2UW5YbEhOX1lTLVFpeHNDME5qSVZ4V3E1a2_SAZYBQVVfeXFMTm84eExHdjNWLWxpNTFBODcwWjVFQ0pqbjBTZWlna09yN0pfZEJWUXVla2N0Ry1pSzVFUXVYaTZ0NDg0OUI5aUlBUk9LUFRjekNrOWpWRldTLXR0c2E1anhhbnNTeHJmVkEwSUxXR1ZRbVNWX25VYUZpeXFnalI1Ti1qNG1wNkVOQWUxN2FkVVZmVnZITDJR?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -429,7 +429,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 24 Dec 2026 21:39:47 GMT",
+      "published": "Thu, 24 Dec 2026 17:10:16 GMT",
       "cross_source_hits": 1
     },
     {
@@ -446,8 +446,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Green and Mean 60 Years On: How Dr. Seuss’ Animated Grinch Special Stole a Holiday and Hearts",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOVhYanR3ZjFnR3BtZ0o2b21QZW1Jb1hOdTdzUGhqd3p3VVBUVy1IWGc2NnhuZVhoRnhTNGtZNi10ODB3ZjY0dFR3aHpPZWZka0ZmV3NkZWVqTFdRZnA4Q1FIQjhjMTlHRmdoSW1TYm9neXdWM2lkMkc4dDdCbDlEaGF6R2ZmSVNVVmx5TWxMZlltaldMUkdmMmNWYmFwOFdiUlpqTkJVYlZQVjhRYjFwbzM0aTQ1czNqc25F?oc=5",
+      "title": "R&B star announces death of 4-year-old son on Christmas Eve: ‘Unimaginable loss’",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQajI3cVYxb3FVTTBSb0ZBVEhLckJoOGR1RHltNHVSdTl2SEhoaU9FMEcyeFgtMWVmTWVIdE96RHVSay14elBHZXFoMkw1eTdPQ2huN2RkeWVRTlZUV2ZuQzI3cVRoVnM4NzJOYnFpbGhFNU1tM2lxb080RGJiUXI1UmNJSFNIZk5rZzNrU0g3UU0wTldWQVJ6WHc0Q1cyMUM5bzlYaUliSHNyaThtaC02QURaOU5XdlNyems1SDVIbV9JLXoxaEhr0gHbAUFVX3lxTFBhWkVmTExJZkhOM1FDckpkRVRLWlg2X0F5QWxyX0pncEdKR0dFaHFNOGdTOTV1Mm5jaTdzQXZLa19ETnF4c2FXOENDVjhlb3lWc0NBUFB1TUxMdVE5VGYybElTTWZ6T1BsTXFrT0JDX0lQLWNKcUtYbXMtZWtGb2YzVTdJbktUQWpjRERVTW9NT19VczUxUW1LUG5mYUlYZEl5dmF1Zzh5YnRXS2huUGpUTUUwbkFBc2lwMThDVG5xWmxiWFNsWUR1cVItSHd0TFZ2MVJOaTlia0ZDcw?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 76,
@@ -455,7 +455,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Fri, 25 Dec 2026 15:45:32 GMT",
+      "published": "Fri, 25 Dec 2026 10:00:00 GMT",
       "cross_source_hits": 1
     }
   ]
