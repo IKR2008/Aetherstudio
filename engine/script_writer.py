@@ -182,37 +182,66 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
         print(f"[script_writer] Google News lookup failed: {exc}")
 
     try:
-        search_url = (
-            "https://en.wikipedia.org/w/api.php"
-            f"?action=query&list=search&srsearch={quote_plus(topic)}"
-            "&srlimit=2&format=json"
-        )
-        s_resp = requests.get(search_url, headers={"User-Agent": USER_AGENT}, timeout=10)
-        if s_resp.status_code == 200:
+        # Build a clean keyword-compressed Wikipedia query so long conversational topics still hit rich articles
+        wiki_stop = {
+            "why", "how", "what", "when", "where", "the", "and", "for", "with", "that", "this",
+            "from", "still", "cannot", "find", "them", "during", "real", "only", "ever", "most",
+            "hidden", "secret", "viral", "today", "2025", "2026", "2027", "explained", "about",
+        }
+        kw_tokens = [w for w in re.findall(r"[A-Za-z0-9]+", topic or "") if len(w) >= 3 and w.lower() not in wiki_stop]
+        wiki_queries = [topic]
+        if len(kw_tokens) >= 2:
+            compact_q = " ".join(kw_tokens[:5])
+            if compact_q.lower() != (topic or "").strip().lower():
+                wiki_queries.append(compact_q)
+
+        seen_pages: set[str] = set()
+        for wq in wiki_queries:
+            if len(seen_pages) >= 2:
+                break
+            search_url = (
+                "https://en.wikipedia.org/w/api.php"
+                f"?action=query&list=search&srsearch={quote_plus(wq)}"
+                "&srlimit=3&format=json"
+            )
+            s_resp = requests.get(search_url, headers={"User-Agent": USER_AGENT}, timeout=10)
+            if s_resp.status_code != 200:
+                continue
             hits = s_resp.json().get("query", {}).get("search", [])
             for hit in hits:
                 page_title = hit.get("title", "")
-                if not page_title:
+                if not page_title or page_title in seen_pages:
                     continue
-                sum_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{quote(page_title.replace(' ', '_'))}"
-                w_resp = requests.get(sum_url, headers={"User-Agent": USER_AGENT}, timeout=10)
-                if w_resp.status_code == 200:
-                    w_data = w_resp.json()
-                    extract = (w_data.get("extract") or "").strip()
-                    page_url = (
-                        w_data.get("content_urls", {}).get("desktop", {}).get("page", "")
-                    )
+                # Fetch rich multi-paragraph intro extract (up to 1,400 chars) for deep dates, places & twists
+                ext_url = (
+                    "https://en.wikipedia.org/w/api.php"
+                    f"?action=query&prop=extracts&exintro=1&explaintext=1&titles={quote(page_title)}&format=json"
+                )
+                w_resp = requests.get(ext_url, headers={"User-Agent": USER_AGENT}, timeout=10)
+                if w_resp.status_code != 200:
+                    continue
+                pages = w_resp.json().get("query", {}).get("pages", {})
+                extract = ""
+                for pdata in pages.values():
+                    extract = (pdata.get("extract") or "").strip()
                     if extract:
-                        topic_tokens = [
-                            w for w in re.findall(r"[a-z0-9]+", (topic or "").lower())
-                            if len(w) >= 4 and w not in {"2025", "2026", "2027", "news", "explained", "american", "america", "united", "states", "rare", "viral", "today", "this", "that", "with", "from"}
-                        ]
-                        hay = f"{page_title} {extract}".lower()
-                        if topic_tokens and not any(re.search(rf"\b{re.escape(t)}\b", hay) for t in topic_tokens):
-                            continue
-                        chunks.append(f"- [Wikipedia: {page_title}] {extract[:550]}")
-                        if page_url and len(source_urls) < 6:
-                            source_urls.append(f"Wikipedia ({page_title}): {page_url}")
+                        break
+                if not extract:
+                    continue
+                topic_tokens = [
+                    w for w in re.findall(r"[a-z0-9]+", (topic or "").lower())
+                    if len(w) >= 4 and w not in {"2025", "2026", "2027", "news", "explained", "american", "america", "united", "states", "rare", "viral", "today", "this", "that", "with", "from"}
+                ]
+                hay = f"{page_title} {extract}".lower()
+                if topic_tokens and not any(re.search(rf"\b{re.escape(t)}\b", hay) for t in topic_tokens):
+                    continue
+                seen_pages.add(page_title)
+                chunks.append(f"- [Wikipedia: {page_title}] {extract[:1400]}")
+                page_url = f"https://en.wikipedia.org/wiki/{quote(page_title.replace(' ', '_'))}"
+                if len(source_urls) < 6:
+                    source_urls.append(f"Wikipedia ({page_title}): {page_url}")
+                if len(seen_pages) >= 2:
+                    break
     except Exception as exc:
         print(f"[script_writer] Wikipedia lookup failed: {exc}")
 
@@ -783,7 +812,8 @@ HOOK RULES (TARGET 80%+ STAYED-TO-WATCH — ZERO REPETITIVE TEMPLATES):
 - Tone/structure inspiration ONLY (never copy wording): "{hook_strat["example"]}"
 - SCROLL-STOPPING SCENE 1 HOOK (CRITICAL): Scene 1 MUST be <= 10 spoken words, high-energy, active voice, and end with "!" or "?" (e.g. "Clint Eastwood just died at 96!" or "The Pentagon just leaked 1952 UFO pilot audio!"). NEVER write slow, passive textbook hooks like "Freezing water challenged..." or "One massive file drop just exposed...".
 - MANDATORY NAME-IN-3-SECONDS RULE (CRITICAL): Scene 1 `narration` AND `hook_banner` MUST explicitly include the exact FULL NAME of the main person, brand, or subject from TOPIC (e.g. "Clint Eastwood", "NASA Apollo 8", "Texas A&M"). NEVER withhold the subject's name for mystery clickbait ("Hollywood lost an icon", "A legend died") — viewers scroll away if they don't know who the video is about in the first 3 seconds!
-- CONCRETE NAMED FACTS RULE: Every Short MUST mention at least 2 specific real names, movie/product titles, dates, or verified numbers from VERIFIED LIVE SOURCES (e.g. "Dirty Harry", "Unforgiven", "4 Oscars"). NEVER pad scenes with empty filler like "tributes flooded in", "generations mourned", or "shaped everything".
+- CONCRETE NAMED FACTS & ZERO NEWS-OUTLET FILLER RULE: Every Short MUST tell the actual gripping story using specific real locations, years, weights/counts, code names, or turning points from VERIFIED LIVE SOURCES (target 85-105 words / 32-38 seconds — NEVER a shallow 20-second summary!). STRICTLY BANNED: NEVER waste a scene saying "The BBC reported...", "Task and Purpose confirmed...", "CNN said...", "tributes flooded in", or "generations mourned". Deliver the suspense directly like a thriller narrator!
+- THRILLER TENSION ESCALATION: Scene 1 drops the shocking premise -> Scenes 2-4 zoom into ONE specific terrifying/jaw-dropping real incident (exact year + place + what went wrong) -> Scene 5 (`is_rehook: true`, `mood: "suspense"`) drops the chilling twist ("And here is the terrifying part...") -> Final Scene asks a sharp debate question.
 - ENERGETIC CREATOR CADENCE: Mix sharp exclamations ("!"), rhetorical punches ("?"), and short dramatic contrast lines (4-9 words) so the voice narrator sounds genuinely hyped, urgent, and conversational — NEVER flat period-only news paragraphs.
 - STRICTLY BANNED clichés (never use or paraphrase): {banned_str}, slow poetic intros, or biography openings.
 - In `hook_candidates`, brainstorm 5 genuinely DIFFERENT hook structures (mixing "{hook_strat["style_name"]}", "{hook_strat["alt_styles"]}", a specific-stat hook, and a contrarian angle) — then pick the single sharpest, most topic-native line as `selected_hook` and Scene 1.

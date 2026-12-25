@@ -76,7 +76,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "dutch", "netherlands", "wonen", "nos journaal", "rtve", "tagesschau",
     "france 24", "jornal", "prefeitura", "ministerio", "gouvernement", "bundestag",
     "coronavirus", "covid", "lockdown", "chicxulub", "dinosaur", "cartoon",
-    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook",
+    "anime", "gradient", "abstract background", "pink sky", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence",
 }
 
 HTTP_HEADERS = {
@@ -125,7 +125,7 @@ SKIP_IMG_WORDS = {
     "git push", "github", "terminal", "maze",
     "salad", "kitchen", "chef", "cooking", "banana", "leaf", "horse", "bridle",
     "shopping", "clothes", "manualpdf", "passaporte", "wonen", "coronavirus", "covid",
-    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "barack obama",
+    "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -1064,23 +1064,23 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
     frames = max(15, int(round(duration * 30)))
     mode = cut_index % 4
     if mode == 0:
-        # Punchy documentary push-in
-        z_expr = "min(zoom+0.0032,1.18)"
+        # Fast thriller push-in
+        z_expr = "min(zoom+0.0055,1.22)"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
     elif mode == 1:
-        # Smooth pan left-to-right at 1.14x
-        z_expr = "1.14"
+        # Dynamic diagonal pan-in left-to-right
+        z_expr = "min(1.12+0.0025*on,1.22)"
         x_expr = f"(iw-iw/zoom)*on/{frames}"
         y_expr = "ih/2-(ih/zoom/2)"
     elif mode == 2:
-        # Smooth pan right-to-left at 1.14x
-        z_expr = "1.14"
+        # Dynamic diagonal pan-in right-to-left
+        z_expr = "min(1.12+0.0025*on,1.22)"
         x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
         y_expr = "ih/2-(ih/zoom/2)"
     else:
-        # Punchy pull-out reveal
-        z_expr = "if(eq(on,1),1.18,max(1.0,zoom-0.0032))"
+        # Dramatic whip pull-out reveal
+        z_expr = "if(eq(on,1),1.22,max(1.0,zoom-0.0055))"
         x_expr = "iw/2-(iw/zoom/2)"
         y_expr = "ih/2-(ih/zoom/2)"
 
@@ -1277,11 +1277,16 @@ def _resolve_smart_cut(
             else ["wikimedia", "unsplash", "coverr", "cf_ai", "wikimedia_video"]
         )
     elif is_history_or_mystery:
-        # Dramatic visual hook on Scene 1 (CF AI / Wikimedia historical art first — zero generic Kyiv/flag clones!)
+        # Alternate dramatic CF AI / Wikimedia stills with real historical/editorial motion clips (never all-still!)
+        is_motion_slot = (".2 " in label) or (not is_opening and int(re.search(r"Scene (\d+)", label).group(1)) % 2 == 0 if re.search(r"Scene (\d+)", label) else False)
         order = (
-            ["cf_ai", "wikimedia", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+            ["cf_ai", "wikimedia_video", "wikimedia", "archive_video", "unsplash", "coverr"]
             if is_opening
-            else ["wikimedia", "cf_ai", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+            else (
+                ["wikimedia_video", "archive_video", "cf_ai", "wikimedia", "coverr", "unsplash"]
+                if is_motion_slot
+                else ["cf_ai", "wikimedia", "wikimedia_video", "archive_video", "unsplash", "coverr"]
+            )
         )
     elif vtype == "real_photo":
         order = (
@@ -1604,8 +1609,9 @@ def render_video(
             dur = probe_duration(audio_path)
 
             if not timings:
+                lead_s = 0.175 if scene_role == "rehook" else 0.018
                 tail_s = 0.34 if scene_role == "cta" else 0.05
-                timings = estimate_word_timings(narration, dur, lead_s=0.018, tail_s=tail_s)
+                timings = estimate_word_timings(narration, dur, lead_s=lead_s, tail_s=tail_s)
             for t in timings:
                 all_timings.append({
                     "word": t["word"],
