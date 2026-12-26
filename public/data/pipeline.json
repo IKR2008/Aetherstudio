@@ -1,5 +1,168 @@
 [
   {
+    "id": 1798284396496,
+    "title": "NASA's X-59 Jet Just Shattered Supersonic Limits",
+    "topic": "NASA's Lockheed Martin Skunk Works X-59 quiet supersonic jet just completed its 50th test flight at NASA Armstrong Flight Research Center in California (Dec 15, 2026) after breaking the sound barrier in June, hitting Mach 1.53 (over 1.5x the speed of sound), and setting a record of 6 test flights in one week — now heading into 2027 acoustic trials to measure its quiet shock waves and potentially bring back supersonic passenger flights over US cities without loud sonic booms",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 26 11:26 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "NASA's X-59 achieved a milestone in quiet supersonic flight.",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Hermeus)",
+      "Unsplash (Sergey Koznov)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa supersonic aircraft",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ20220915ARMD01"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Sts-135SolidRocketBoosterCameraVideoOfAtlantisLaunch"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Olympics on the International Space Station"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed lockheed",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GRC-2011-C-00663"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed lockheed martin",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GRC-2013-C-02220"
+      },
+      {
+        "type": "Video Clip",
+        "query": "nasa armstrong flight",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/AFRC-2019-12889-1-PilotBreathingAssessment-5-1-19"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed completed",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/LRC-2022-H1_P_X-59-47"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed completed its",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/AFRC2022-0146-63"
+      },
+      {
+        "type": "Video Clip",
+        "query": "astronaut space",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:NASA_Astronaut_Discusses_Life_In_Space_With_International_Space_University_Space_Studies_Program_(iss073m262051058).webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9gMOqhVnYS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "supersonic aircraft flight",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ20210803ARMD"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "supersonic aircraft flight test telemetry control room",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Lockheed_A-12"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ_2019_0322_NASA ASTRONAUTS WALK IN SPACE OUTSIDE THE SPACE STATION"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "advanced experimental supersonic jet design blueprint",
+        "provider": "Unsplash (Hermeus)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-jet-plane-on-the-runway-Bd6cX--U5DI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GSFC_20110617_LRO_m10794_Eclipse_closeup"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "futuristic supersonic passenger airliner concept art",
+        "provider": "Unsplash (Sergey Koznov)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-futuristic-fighter-jet-flying-through-the-air-NY_W689zKpk"
+      }
+    ]
+  },
+  {
     "id": 1798253500487,
     "title": "Apple's 2027 Hardware Bombshell",
     "topic": "Apple Stock: 2027 Will Be a Product-Heavy Year",

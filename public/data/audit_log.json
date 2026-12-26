@@ -1,5 +1,28 @@
 [
   {
+    "title": "NASA's X-59 Jet Just Shattered Supersonic Limits",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Hermeus)",
+      "Unsplash (Sergey Koznov)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-26T11:26:36.494856+00:00"
+  },
+  {
     "title": "Apple's 2027 Hardware Bombshell",
     "channel": "Tech Briefing",
     "format": "Shorts",
