@@ -1,5 +1,173 @@
 [
   {
+    "id": 1798253500487,
+    "title": "Apple's 2027 Hardware Bombshell",
+    "topic": "Apple Stock: 2027 Will Be a Product-Heavy Year",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 26 02:51 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Apple stock just crushed every rival!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Ján Vlačuha)",
+      "Unsplash (Nikolay)",
+      "Unsplash (Simon Kadula)",
+      "Unsplash (Tobi)",
+      "Wikimedia Commons Video"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Meets_with_the_Prime_Minister_of_the_United_Kingdom.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "microchip",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zoom_Into_a_Microchip.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "highway traffic",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/loktQYWf83"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple product",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZIXjyRhbFD"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mars_syn-synchronous_data_centers.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_and_Prime_Minister_of_Italy_Hold_a_Joint_Press_Conference.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Factory assembly line moving fast",
+        "provider": "Unsplash (Simon Kadula)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-factory-filled-with-lots-of-orange-machines-8gr6bObQLOI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Sy7WSCdh27"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone screen",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9DfpggkcyD"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple 2027 Minimalist desk with single smartphone",
+        "provider": "Unsplash (Ján Vlačuha)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-iphone-5-beside-white-apple-keyboard-on-brown-wooden-desk-Rns_A8bJ_dQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Minimalist desk with single smartphone",
+        "provider": "Unsplash (Nikolay)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/space-gray-iphone-x-on-desk-vBnTTx0P1Jo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone ipad",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4kiUg1OuPZ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone ipad",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/GiGXfTS1OU"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person looking",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TgdecI1zik"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "apple 2027 apple",
+        "provider": "Unsplash (Tobi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-on-white-surface-zLCR7RsxYGs"
+      }
+    ]
+  },
+  {
     "id": 1798235671935,
     "title": "iPhone 20 Pro's Glass Just Broke Physics",
     "topic": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass",

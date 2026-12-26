@@ -1,5 +1,26 @@
 [
   {
+    "title": "Apple's 2027 Hardware Bombshell",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Ján Vlačuha)",
+      "Unsplash (Nikolay)",
+      "Unsplash (Simon Kadula)",
+      "Unsplash (Tobi)",
+      "Wikimedia Commons Video"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-26T02:51:40.485543+00:00"
+  },
+  {
     "title": "iPhone 20 Pro's Glass Just Broke Physics",
     "channel": "Tech Briefing",
     "format": "Shorts",
