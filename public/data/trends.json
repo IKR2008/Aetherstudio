@@ -60,7 +60,7 @@
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
-      "virality_score": 88,
+      "virality_score": 86,
       "score_basis": "Google Trends feed order",
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
