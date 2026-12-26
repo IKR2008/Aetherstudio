@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-26T20:41:17.864929+00:00",
+  "updatedAt": "2026-12-26T21:10:53.332961+00:00",
   "count": 35,
   "items": [
     {
-      "title": "david braun",
+      "title": "seth mcgowan",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,11 +13,11 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:20:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:50:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "tornado warning",
+      "title": "billie jean king",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -26,11 +26,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:10:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:50:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "samaje perine",
+      "title": "donnarumma",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,11 +39,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:10:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:40:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "erling haaland",
+      "title": "dane eisenmenger",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -52,7 +52,20 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:10:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:40:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "jonathan taylor",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 88,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 12:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -69,6 +82,32 @@
       "cross_source_hits": 1
     },
     {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53TlV2c2x0YzNCZXIzc09UWEFOMVlPX1E3LTlKdGVlclM0NmwzY0R2R2VFMWRmUDE5ck0xVFdmeVBGaWJiSkZUNFFjMzRPdC0wbjY1UWFiVnROVG9adE5JM0FWS0tBRUh6NFo0MU9SbGdEd3pXY2thOVJqNkNldw?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 88,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 08:47:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Astronauts conduct 6 hour spacewalk in bid to repair critical space station cooling system",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOGJBRGJvVVQ0YXRpX2p1Umo4UFdDMkRMZlI4aTJiMDdpX2tiLW9yNEhPcVBHSm1oMlAwdlM5alR5NUZhZXdHYTJxMzNFZlpDQWg1UTlEWHc3NUg3UHVxLW8zbm1QNURtSkV4bHppTzJFTDZ2RXhHNTRQQ0ZLbDMtWl91Z3NuNVVxMkxZZXdzOHlhMENybWYwUmJrSkxvY3dEVDg4N2tvNEhaNGFDS2M3Y3RDRmdxYmIxZ29uT2Vn?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 88,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 08:17:08 GMT",
+      "cross_source_hits": 1
+    },
+    {
       "title": "Francesca Eastwood and Siblings Pay Tribute to Clint Eastwood After His Death: “The Best Dad in the World”",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdDZsNVl0WnlPUlNkQ3NkWkszMHFwTDRVT0lUMHBBWWVINmt1SlNuZnFsUHBXeDY1N3VKWW10TVdvc0l1RkI5TXZ4VTcxN1ZXTkNQZmxxYnlWdnhHbFhiZjlHal9sV2ctMVo1OUU5QnR2ZDI0REFTeG5kci0tNWdPdC02LUQ1OHlKeHpIbGpRWW8yU3JnRXhhYlREbjFYakRXMTBsS3VwMWRzNElBYXIzclQyS3FvNm00Yk5tZVpn?oc=5",
       "source": "Google News US · Entertainment",
@@ -82,7 +121,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "bengals injury report",
+      "title": "mina kimes",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -91,7 +130,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:00:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -108,6 +147,32 @@
       "cross_source_hits": 1
     },
     {
+      "title": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ3ZNTjBtLXgyd1RKaXhqY3ZsLXplbWpHQkFCYV94ZGZhb0VYV3FUNWNxUzVyWXVJSkZSQU9OMEFySTRhaTYtcGdKNmREWjFja1FzblNQclJXNEtSdWpWeXBjQ19mSjBtM0o3cU9lX1hTcVVfQ2RnbWFvR29hckpoYlJrYlBrNEstTDBuSFZmTjZNRDFkanZManJiTk4tZUw2TGFiYkdsdTRDRThpYXc?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 86,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 09:19:01 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTjBDSmtPMnhnZmtkcG5UZTBWZmJxZkc5cTlZMWwxVWk3SU50UWh3QVNDWUkyVmlMWlJoUk9NRTExQ2d6eXc3RWRoN3JNWUYyaER6cVhGa2E5dTlJTWNBTk1DZkVKbjNBN1JVb1FRRjB5d2ZmdGRUQVdjeDBIMk5DWWs4SWhLR0lVeFRJTmhCU1JBeGtud2ZHcDdfdnItdGRSUG80dGlQUEg?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 86,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Thu, 24 Dec 2026 12:00:10 GMT",
+      "cross_source_hits": 1
+    },
+    {
       "title": "J.K. Rowling Says Her Family Gave HBO’s ‘New Harry Potter’ Series a 10/10: ‘This Time, We Did It Right’",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNGc2OUxWMFdQNDYtbnVRLVNDV3NndXMtN3hUcEwta3RBYVRQbEdoNWRXb0dzREM0eHJES0psRlhLQ0pGT2diaXBPQnpqeWVFVEZwUkFaSEJ3dzJ2NEtJRUVHcHZSaDR0U3NFeDVycnNsT244VjNROFJ6bHZnT3JmNHkwV19UWVNrR0tKUnRicGdiY3VZNWpMYmt2VlRlWTZsTHVKMA?oc=5",
       "source": "Google News US · Entertainment",
@@ -121,7 +186,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "will riley",
+      "title": "pep guardiola",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -130,7 +195,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 12:00:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:40:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -147,8 +212,34 @@
       "cross_source_hits": 1
     },
     {
-      "title": "‘Avengers: Doomsday’ Rules Over Xmas Box Office With $122 Million 2nd Weekend",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQ0tsRGd6Y01ralYwQXRFejlIXzFKY1I2TGp5MTFiQ2hzRVBCS2xXUXB2TFNzVXZCM1cxYlpjQVNlUDNlcXlqOVJQX3FoMWpwaGJETl9oMHVaLXBtSncyd1dCWGJ2V3g0QU5jNXhZOFhUb2x4N2l0Z0N2YjJVTnh1XzAzbnVPWkN2NWxmeHcyZ1lCM0Q3YzJJdGgxdTc?oc=5",
+      "title": "Trump Says He’ll Sign Chip Export Bill. China Warns of ‘Countermeasures’",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVmp0Z1hOLVhVRkVpU3lGbkZNQTVvdUtWUXh3V0FUYmJNRUVJVVV4cGxJSC0zdzFmaXVxdk5fQ2Q0a1MySFBLRUVDeWFmOHNHQUczbHNsSmpyNjVkblBkUWFLSmlKSlIteHRtNWtkWHpOaXh6bEVEQ2JZVzlmbkdrNXJ6NDR1V0p1UFkxakl2RTFqOF9HNFdoQmdFYmpxa0RV?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 84,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 02:01:43 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZTZEc3lmUDZENGdJMzl0UGpuYjVsdUxLdEp2OUJmZmxvV082Z0VUQnMzZlBsUGRZeloyWUdxUVIweUU0ZDctd0VlMUVzTVdGeW14YlBqemctZnFXN196RnZNNTBqb2FqaDUxOGFDS0NyRDE5cHVmbTlKMWNPUmlXdE05bHZlZ18ycDNldjZ5VnZaejZyME1NR1I3U0x1b1pWRENtd2Vxb1RHM3lKODZJZnpyYnBGcHpVRlVJalBDcGk3bnBTYmJBSk9CMk5lZw?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 84,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Thu, 24 Dec 2026 11:30:37 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Box Office: 'Doomsday' Leads Near Record Christmas Weekend",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb21od0J5TlNyRGN6eWJOOTRvN3JnRTNvVzRjNVVIQkhXdERKR1QyaGxQQkhvdVRBMjd2Q1VrLXZyNm42cGN3SlRjbjhQZzN2N2RDRTlBdHIwOHRLNHFXbnpxRGhsVlhyWllEbm0yYjVaZ3lWbkZqYzIzaTVfSENOWkFNckU0blhPSnFTQTFqdw?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -156,11 +247,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 16:31:33 GMT",
+      "published": "Sat, 26 Dec 2026 16:16:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "khory spruill",
+      "title": "bengals schedule",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -169,7 +260,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 11:50:00 -0800",
+      "published": "Sat, 26 Dec 2026 12:30:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -186,8 +277,34 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Blueface's Ex Jaidyn Alexis Leaks Texts, Calls Him & His Mom 'Disgusting'",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaUlmWUpPYV9IbVMycE1PemNxa09JQUQ1TEYzWVR6VFJLbHF5T25iYlItR19lTGFDQk9PTmFmY1h1M0ptRTZldXJkdlVuOFVuRnBjLTlCdWJTOTVYY0F0aThBM2w2LUlpR2g1YTN5YWRYWU11bmlabjBFS2JpNEJCelptNFJZOXdLeTBGSE5JMTNpT2Faelh5LU40cms?oc=5",
+      "title": "Micron: Don't Believe The Pricing Projections (NASDAQ:MU)",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRGpHb0pDQlJFUXFSTXJtWEg4LVJRNlljUGpBZXlkYWxxNUE1X3QtVzFPdk1BVFVtWnowSFBVUklreGNFdlVOUHhwUkNyLTZHOGlRYS1VODBBRXRzd0V1aTF5QkpNVHI4UXd3MG0xUHJXN283SzVyVU1pZ1YwSW5mcWVXOW1GclJrVERBVQ?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 82,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 17:04:40 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "7 things the James Webb telescope taught us since its Christmas Day launch 5 years ago",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSThMLVlhYkJoVHltZkNwMXJWVHBEejAyV2FiaHdhLWZBQU1Ec2E4dmk2UXZZdEFaWkFwWDdCT0FjdWNoMmRlYnNTNUpSWjR0Ri1BZzFXNUpiUGtwRFJIQ0dOSGRpVWFjTlNmcGtOelhqaFJsZ1JvSXdFaTJzbExVUFJGS0tYX29oQlVqT2NlMlk4Tm1rX3ZodlRMWksxcGpKTGlwel8wRGFQdHlPc2QwYzhkMGQ5SUg5VnRrbngxRXY?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 82,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 13:00:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Blueface’s Christmas Livestream Gets Awkward As Daughter Makes Surprising Claim About Jaidyn Alexis",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOcGlxdW5hdGtjSGp0QUg4dmMtMWNZVnc0OURpeWM3Qmk2cDBZOURrTU9fcl9RbkpQSGUzcVI0RnhnUXBiUWVrRGxGSGsyXzRzcHVjZ2RDWVlRbTMxUlI1TFJqc3Bsd1hoTVV6QWFiZ3lWVjNSREdnaE44QUtMY05idTdTT1dMMnVMY0ZlX3hYcGZFdEhrMWVIeXFERG5VTjZXMkE3cWQ0WlNUQUp2LXpkZXpvXzREMmZQWnR2S3l2OEtjNmN1Z3ZsTWR5b0RuemtpUnUyUHNHRkJsM0pqVUw0RlZB?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -195,7 +312,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 18:26:44 GMT",
+      "published": "Sat, 26 Dec 2026 13:10:44 GMT",
       "cross_source_hits": 1
     },
     {
@@ -209,6 +326,32 @@
       "format": "Short 9:16",
       "region": "US",
       "published": "Sat, 26 Dec 2026 15:20:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Do We Really Need All Those Pickleball Courts?",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkw3Vl9pVDRwVV9ITEgwQzFIeWtJOFhiTWxvdmxXWmxSdGdxSmQ4VDB5U2ZFa3lFM2NweEpNVkZPb29PQnNzUmFINkR5QWhqQTR5Yjg1TU5XYVJYSTE0QTVSdVo2SUMxSWJCdmZYZTBvU1k0MzBsendERkZhUF9kYUlMb3dMcU9oa3hN?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 80,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 10:01:08 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOekRmN1RKMFJHSHBDcmJ0QngwTFlHdTl6dFZOTkpNN2Z5RE9YYUk0MEV4bV9yX2EzUHFtcDhkck9yQWlLV1pMbW5xZmRLU3B0NUNzREZpamg1RlpKZnRuWml6U2JSTnNlZEV5cXFEdnI2NEFrdzBFRmRjTVB5X3hvVmpmQkp1RHdKUEJxblJTS3BUTTZpN0NrcWw3bFZZUFBWbmdfenRSdVoxclJEVDdlZkFJckwxQ0xvX3c?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 80,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 11:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -238,6 +381,32 @@
       "cross_source_hits": 1
     },
     {
+      "title": "Corporate America Keeps Raising Prices—and Customers Are Paying",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRWxFaUgzNEJKcEItNWJEdTBxQUZuOTBfb0FUUEctc0RPTlZLTC1qbXlQUk12eFhwblVuSjZXb1hsQ2ItZ2swQUh6MThwRjRlSG5hM1B1ZG9wUXpTWWtPSjd0eXVDYzRsTnFlTnd2OFA3cHFFOWhfZlZNZWRBWldiQlE3VlpsV0tWLW1MemJXTGFmZEtkdEVqYTNoZ2UxQTF6elE?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
+      "virality_score": 78,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Sat, 26 Dec 2026 02:00:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Perspective: Stars of wonder",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTmJ0Vmw2NVdhRHJBLU1kOUQyOHltNUdLc0RvT2tBZHo5RW9qNUNucVhBZ3lON2Z0VS1ocmNQMFpWYk9OVmtmT3JsZ0Z6Vmx4ODlESW9YazhDZHpSc2d6T3loRGs4WWJQb0FPMXJvZVhHdExPWkpjeUNzTFBEUm0wWHJ2SkE4UUZHUzRJa0gyNU4zUQ?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 78,
+      "score_basis": "Google News feed order (not measured virality)",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Fri, 25 Dec 2026 03:56:00 GMT",
+      "cross_source_hits": 1
+    },
+    {
       "title": "Brandi Glanville rips ex Eddie Cibrian over alleged deathbed snub in furious Christmas rant",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWk1QTkM2cWx5cHJ4dVhlT0dPQndIYTFlWU9lN2J6cFJLNnRKRXpiWWFFMzdocFJ4STlaNmlrWm1ic1hrLUJNenp6Q1VURjRnU0F2c2tEVDh6SEhoUWh4Mi1JSkhtNlpheXB2YjBrZDktM01Fc2xRaW9iU0VNSXY4amFPMDBuRnlzN2FxTXdwV0toMU9YanMxc19jbTVEX1dWNjc4S0tmWQ?oc=5",
       "source": "Google News US · Entertainment",
@@ -251,8 +420,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Weekend PC Game Deals: Daily giveaways and more winter specials",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVFBmUVYxN0duRGJxcHpZZ3FLQWR2SWk4S3l4RWlxODVzYW5DMWVFY09LQXNLVkRPQU9ZR1BBbmJlYlhyOW9Wa2RtQ1RJaTVhbjQwanJoZlR1c3dPMUtkUXNUdjBMT2NHQ2g1MlptZmQwNGE4THJ1SVBLeFc0RVdKT2J2NTcya3JYeFlXOUlmX01GNGZaRmc?oc=5",
+      "title": "AMD Radeon VII owner finds protective film still on VRM thermal pads after seven years",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa0syaC1WU2NsZTBscjVlbkI0OTRwWThITXhxYm0taEJVSnZ0d0dIeHRJcU1aRzItTm1VR3kxcDNOMmdoRFJLWFpfcGVacktxZWRrdktmU2QzNjdad2hCVmk3YmxzM3dkWTdfV1JaVko0RlRWR1l0R0VZS3o1QXN0N082UkZUVWVPZFhBblA5WEUyNFQ5U2lrSUc2b2NiYzJqYUw4VHhvTGJLdnAyRENLM3NrME4?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 76,
@@ -260,202 +429,33 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 09:30:01 GMT",
+      "published": "Sat, 26 Dec 2026 16:07:06 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Nick Cannon Is the Ultimate Santa After Bringing Holiday Cheer to His 12 Kids",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMGJFS0tia2UzbjlnZExrWXNWWE0tOGhxUTAxZ2tURVZkRTR5RVMxTXBzUUpBNlFhTUFLOEk1QWFNR3RwY2cwdEJSTjlLTEF1dkh5WDlqOFVlVWxKcGliQVQ4TVBpWmVqUUZNZFhTblVjOEdSWVZneGkzbVhRcXFVUEJLQndYc0dlenZ1Yk85Vmg1TWppT0pXM2xTR3dPZDVqSzdv?oc=5",
-      "source": "Google News US · Entertainment",
-      "channel": "Pixel Lore",
+      "title": "Mega Millions jackpot hits $100M for Tuesday, Dec. 29",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdDdmeF9CZ2o2eGpYMHItVkg4LWZ4b1ZhME9IeFBBMjdyMlRhMUZXbHc5YXFGZ1VSNjZRZUt5MXhDVExNZWs1OWlNbzNqMHhvT000N3FZcFZDZlc1UjcyM2cwNFpiVlZURjZKYzVwQzZWaVFuVnNKS3ZRRVNBd2sxQ0JIaVBDbldrTkNCVDluaTVKSXhaN0E3YzNuZHVvOExJaHpkcDZiQlJyakVfd3E2RTltVQ?oc=5",
+      "source": "Google News US · Business",
+      "channel": "Money, Decoded",
       "virality_score": 76,
       "score_basis": "Google News feed order (not measured virality)",
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Sat, 26 Dec 2026 14:53:24 GMT",
+      "published": "Sat, 26 Dec 2026 14:43:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "007 First Light Underwent A Major Late-Development Overhaul After Disappointing Feedback",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JOEd5b0J4TERISmE3MWdaX0xaQ1RvcjF6V1pLdm9SNWNKNFMzMVNNTE5IS2JncmdPeFRIc0lfWTBjenFqVkZqS2dLRjhBMXY4ckdBYzA1Q3hnU1ppLUxSSDdwNTZZNTFFSjNKNEhR?oc=5",
-      "source": "Google News US · Tech",
-      "channel": "Tech Briefing",
-      "virality_score": 74,
+      "title": "Did AI Just Help Find a Chinese Nuclear Bomb Test in Apollo 8 Photos From 1968?",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSGZ5Ty1xenN3d25PazUzSEZsZTdsdFROM2VNLWhtbENpSkljeTBTMk5ZZUNSWndFUFNiWlAyYnZnbGF4aEJibHVVc2ZfZldtWjZ5cUU3TF80RmtrTkZDY3lLNDlBUUJ5ZGZZTG4zYVZRX3JzdUx5eWZEY2tobU5RTjBnTUdsTDBuTS10RlJXbGtVVjJjcEFadHJOVUszUUVPbEw4ajJNaFVsZHdnaWc?oc=5",
+      "source": "Google News US · Science",
+      "channel": "History, Unpacked",
+      "virality_score": 76,
       "score_basis": "Google News feed order (not measured virality)",
       "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Sat, 26 Dec 2026 16:36:33 GMT",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Bozoma Saint John Returns to Los Angeles After Three-Story Fall: “I’m Not the Same as When I Left”",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORklaZTZ0SnVFUEdYcXZ2dkltdEJnUWZrbzJmbUJEUXN5ZjdLV3BRdkZwUFAzWGFudnlTLWZHRy1EcUZiamVsOXg3YjA0MWhQQUt4bXdPaUpzcVl4VnRpN1JSaHZDM2FVWlhqMm9nbkR4UnpJTVJDQkFCM1YyLUF6aUNUZHI3Xzh5OExqQlEwRGN5eXdmRXRnUDFGNm9CX1ZqRlNVT2tkRGdVNnZNTUlUVFJMU0RNdw?oc=5",
-      "source": "Google News US · Entertainment",
-      "channel": "Pixel Lore",
-      "virality_score": 74,
-      "score_basis": "Google News feed order (not measured virality)",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Sat, 26 Dec 2026 04:25:33 GMT",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "If Your Cleaning Products Could Use A Major Upgrade, Here Are 32 Reviewer-Beloved Ones To Try",
-      "url": "https://www.buzzfeed.com/emmalord9/cleaning-products-upgrade-an",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 60,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "2026-12-26 20:31:02",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "The Sun Sentinel's prop bet predictions for Dolphins-Chargers include Malik Willis, Ladd ...",
-      "url": "https://www.facebook.com/sunsentinel/posts/the-sun-sentinels-prop-bet-predictions-for-dolphins-chargers-include-malik-willi/1660858149419289/",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 58,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 20:30:34",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Greg McElroy breaks down all the CFP quarterfinals and why Arch Manning is ‘such a hard study’",
-      "url": "https://nypost.com/2026/12/26/sports/greg-mcelroy-breaks-down-cfp-quarterfinals-and-why-arch-manning-is-such-a-hard-study/",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 56,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 20:28:27",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Wartsila (OTCMKTS:WRTBY) Sees Large Increase in Short Interest",
-      "url": "https://www.americanbankingnews.com/2026/12/26/wartsila-otcmktswrtby-sees-large-increase-in-short-interest.html",
-      "source": "NewsData.io · US",
-      "channel": "History, Unpacked",
-      "virality_score": 55,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 08:40:46",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Preventing Twitch Emote Rejections: Alpha Halos, 60-Frame GIF Caps, and Flash-Rate Checks in JS",
-      "url": "https://dev.to/ma_egnineer_90b1eb2aee297/preventing-twitch-emote-rejections-alpha-halos-60-frame-gif-caps-and-flash-rate-checks-in-js-32bc",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 54,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "2026-12-26 20:26:49",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "LY Corporation Unsponsored ADR (OTCMKTS:YAHOY) Stock Short Interest Falls 76.1%",
-      "url": "https://www.americanbankingnews.com/2026/12/26/ly-corporation-unsponsored-adr-otcmktsyahoy-stock-short-interest-falls-76-1.html",
-      "source": "NewsData.io · US",
-      "channel": "Money, Decoded",
-      "virality_score": 53,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "2026-12-26 08:40:46",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Self-Hosted n8n in Brazil with Pix: n8n Cloud vs BRL VPS",
-      "url": "https://dev.to/nuvits/self-hosted-n8n-in-brazil-with-pix-n8n-cloud-vs-brl-vps-1j2f",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 52,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 20:26:25",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Yara International ASA (OTCMKTS:YARIY) Stock Short Interest Climbs 3,561.2%",
-      "url": "https://www.americanbankingnews.com/2026/12/26/yara-international-asa-otcmktsyariy-stock-short-interest-climbs-3561-2.html",
-      "source": "NewsData.io · US",
-      "channel": "Money, Decoded",
-      "virality_score": 51,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 08:40:46",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "How to check whether a \"free PDF tool\" website uploads your file (2-minute DevTools test)",
-      "url": "https://dev.to/opendoctools/how-to-check-whether-a-free-pdf-tool-website-uploads-your-file-2-minute-devtools-test-3c3d",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 50,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 20:26:02",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Wal-Mart de Mexico SAB de CV (OTCMKTS:WMMVY) Sees Significant Decline in Short Interest",
-      "url": "https://www.americanbankingnews.com/2026/12/26/wal-mart-de-mexico-sab-de-cv-otcmktswmmvy-sees-significant-decline-in-short-interest.html",
-      "source": "NewsData.io · US",
-      "channel": "History, Unpacked",
-      "virality_score": 49,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "2026-12-26 08:40:46",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Why I Built an Anti-Doomscrolling PWA at 2 AM (Vanilla ES6, PHP 8.4 & 0.01 Geo-Privacy)",
-      "url": "https://dev.to/pisicaverde/why-i-built-an-anti-doomscrolling-pwa-at-2-am-vanilla-es6-php-84-001-geo-privacy-2ka3",
-      "source": "Currents API · US",
-      "channel": "History, Unpacked",
-      "virality_score": 48,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "2026-12-26 20:25:59",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Yangzijiang Financial Holding Ltd. (OTCMKTS:YNGFF) Sees Significant Decrease in Short Interest",
-      "url": "https://www.americanbankingnews.com/2026/12/26/yangzijiang-financial-holding-ltd-otcmktsyngff-sees-significant-decrease-in-short-interest.html",
-      "source": "NewsData.io · US",
-      "channel": "History, Unpacked",
-      "virality_score": 47,
-      "score_basis": "News API result order; not measured virality",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "2026-12-26 08:40:46",
+      "published": "Sat, 26 Dec 2026 03:29:07 GMT",
       "cross_source_hits": 1
     }
   ]
