@@ -81,6 +81,9 @@ OFF_TOPIC_VIDEO_WORDS = {
     "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
     "group portrait", "smiling", "cheyenne mountain",
     "recruiting", "pickup truck", "marines tent", "family hug", "mother child", "soldier child",
+    "rakete", "backpulver", "lernwerkstatt", "aachen", "mathe", "geschwindigkeit", "typ ssr",
+    "nasaconnect", "nasa connect", "surfboard", "surfing", "palm tree", "living room", "couch", "sofa",
+    "coworking", "office desk", "hallway", "jeans", "school experiment", "classroom",
 }
 
 HTTP_HEADERS = {
@@ -133,7 +136,10 @@ SKIP_IMG_WORDS = {
     "ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery",
     "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
     "group portrait", "smiling", "cheyenne mountain",
-    "recruiting", "pickup truck", "marines tent", "family hug", "mother child", "soldier child", "barack obama",
+    "recruiting", "pickup truck", "marines tent", "family hug", "mother child", "soldier child",
+    "rakete", "backpulver", "lernwerkstatt", "aachen", "mathe", "geschwindigkeit", "typ ssr",
+    "nasaconnect", "nasa connect", "surfboard", "surfing", "palm tree", "living room", "couch", "sofa",
+    "coworking", "office desk", "hallway", "jeans", "school experiment", "classroom", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -494,7 +500,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
     if not keywords:
         return None
 
-    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2]), keywords[0]]):
+    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2])]):
         if not q:
             continue
         key = f"coverr:{q.lower()}"
@@ -522,14 +528,16 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
             cov_blob = f"{h.get('title', '')} {h.get('description', '')} {tags_text}".lower()
-            if any(bad in cov_blob for bad in ("ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery", "swimming", "swimmer", "bikini", "beach picnic", "recruiting", "pickup truck", "family hug", "mother child", "hugging")):
+            topic_low_str = " ".join(topic_words or []).lower()
+            cov_bad = ("ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery", "swimming", "swimmer", "bikini", "beach picnic", "recruiting", "pickup truck", "family hug", "mother child", "hugging", "surfboard", "surfing", "palm tree", "living room", "couch", "sofa", "coworking", "office desk", "typing laptop", "woman working", "man walking", "jeans", "hallway")
+            if any(bad in cov_blob and bad not in topic_low_str for bad in cov_bad):
                 continue
             if any(fw in cov_blob for fw in ("american flag", "us flag", "usa flag", "flag waving", "stars and stripes")):
                 if "coverr:__flag_cap__" in used_ids:
                     continue
                 used_ids.add("coverr:__flag_cap__")
             rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words, topic_words)
-            if rel >= 4:
+            if rel >= 6:
                 scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
 
@@ -709,8 +717,11 @@ def fetch_wikimedia_video(query: str, anchor_words: list[str], out_path: Path, u
                     url = info.get("url") or ""
                     if not url:
                         continue
+                    wmv_blob = f"{title} {desc} {cats}".lower()
+                    if any(bad in wmv_blob for bad in ("rakete", "backpulver", "lernwerkstatt", "aachen", "mathe", "geschwindigkeit", "unterricht", "schule", "vortrag", "vorlesung", "typ ssr")):
+                        continue
                     rel = _clip_relevance_score(title, desc, cats, q_words, anchor_words)
-                    if rel >= 4:
+                    if rel >= 6:
                         hits.append({
                             "rel": rel, "url": url, "title": title,
                             "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
@@ -781,8 +792,11 @@ def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: 
             continue
         title = str(doc.get("title") or "")
         desc = str(doc.get("description") or "")
+        ia_blob = f"{ident} {title} {desc}".lower()
+        if any(bad in ia_blob for bad in ("nasaconnect", "nasa connect", "talk show", "home movie", "classroom", "lecture")):
+            continue
         rel = _clip_relevance_score(title, desc, "", q_words, anchor_words)
-        if rel < 4:
+        if rel < 5:
             continue
         try:
             mr = requests.get(f"{ARCHIVE_META_API}/{quote(ident)}", headers=HTTP_HEADERS, timeout=12)

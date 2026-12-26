@@ -155,8 +155,15 @@ def fetch_verified_sources(topic: str, max_news: int = 8) -> tuple[str, list[str
     source_urls: list[str] = []
 
     try:
+        # v10.1: Compress long pasted topic paragraphs (>8 words) into a crisp 6-word news search query
+        gnews_stop = {"the", "and", "for", "with", "that", "this", "from", "into", "over", "after", "just", "now", "about", "without", "potentially", "back", "loud", "their", "its"}
+        raw_words = re.findall(r"[A-Za-z0-9\-\.]+", topic or "")
+        if len(raw_words) > 8:
+            news_q = " ".join([w for w in raw_words if len(w) >= 2 and w.lower() not in gnews_stop][:7])
+        else:
+            news_q = topic
         url = (
-            f"https://news.google.com/rss/search?q={quote_plus(topic)}"
+            f"https://news.google.com/rss/search?q={quote_plus(news_q)}"
             "&hl=en-US&gl=US&ceid=US:en"
         )
         resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=12)
@@ -727,7 +734,8 @@ def validate_script_data(data: dict, video_format: str, source_count: int = 0) -
         raise ValueError("Script payload must contain at least one scene")
 
     clean_scenes: list[dict] = []
-    for idx, sc in enumerate(raw_scenes[:80], 1):
+    max_scenes = 10 if video_format == "shorts_9_16" else 80
+    for idx, sc in enumerate(raw_scenes[:max_scenes], 1):
         if not isinstance(sc, dict):
             raise ValueError(f"Scene {idx} must be an object")
         raw_narr = str(sc.get("narration") or "")
