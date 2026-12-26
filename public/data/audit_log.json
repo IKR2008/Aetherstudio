@@ -1,5 +1,30 @@
 [
   {
+    "title": "Lockheed Martin's Skunk Works and the SR-72 Son of Blackbird",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Aditya Vyas)",
+      "Unsplash (Jared Allen)",
+      "Unsplash (Josh Methven)",
+      "Unsplash (Sara Artemisa RS)",
+      "Unsplash (Yuzhe Dong)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 98,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-26T08:06:28.073182+00:00"
+  },
+  {
     "title": "Apple's 2027 Hardware Bombshell",
     "channel": "Tech Briefing",
     "format": "Shorts",

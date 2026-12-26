@@ -1,5 +1,275 @@
 [
   {
+    "id": 1798272388075,
+    "title": "Lockheed Martin's Skunk Works and the SR-72 Son of Blackbird",
+    "topic": "NASA's Lockheed Martin Skunk Works X-59 quiet supersonic jet just completed its 50th test flight at NASA Armstrong Flight Research Center in California (Dec 15, 2026) after breaking the sound barrier in June, hitting Mach 1.53 (over 1.5x the speed of sound), and setting a record of 6 test flights in one week — now heading into 2027 acoustic trials to measure its quiet shock waves and potentially bring back supersonic passenger flights over US cities without loud sonic booms",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 26 08:06 UTC",
+    "score": 98,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Lockheed Martin's Skunk Works is behind some of the most famous aircraft ever developed.",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Aditya Vyas)",
+      "Unsplash (Jared Allen)",
+      "Unsplash (Josh Methven)",
+      "Unsplash (Sara Artemisa RS)",
+      "Unsplash (Yuzhe Dong)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Sts-135SolidRocketBoosterCameraVideoOfAtlantisLaunch"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/NasaConnect-Fof-LaunchGravity"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/1Mdc4B0ufg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9gMOqhVnYS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/WTi8voysdM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed skunk works",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Skunk_Works"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Backpulver-Rakete_(Betankung_mit_Flug).webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/L5HoHbqFEn"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed its",
+        "provider": "Unsplash (Jared Allen)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-nasa-sign-is-shown-against-a-blue-sky-Y1WaBE_fuX0"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/zu1HATHkPo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "flying altitude",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/rriLA9DOaC"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed skunk",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin_X-59_Quesst"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed skunk works",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/Evoi4isSuf"
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Streichholzrakete_(Geschwindigkeit).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed program",
+        "provider": "Unsplash (Yuzhe Dong)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/the-nasa-vehicle-assembly-building-stands-tall-w-YKItrq0pk"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BfEYeIMiL1"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/E0Zj8lC3HQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/cTf5tzBJvw"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/lHBdr0HsrF"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed lockheed",
+        "provider": "Unsplash (Aditya Vyas)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nasa-building-0U1eAkJgXF0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed lockheed martin",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_Supersonic_Design_Concept.jpg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/uENJvel2vl"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/MsZyBam70M"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed was",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Lockheed_YF-12"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed was proposed",
+        "provider": "Wikimedia Commons",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lockheed_box_wing_aircraft_concept_2011.jpg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/vaaAPXSJOM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/xmNWFiRQQa"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed 2025",
+        "provider": "Unsplash (Josh Methven)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-nasa-airbus-on-runway-qz6IXJ7dIDM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa lockheed 2025 confirmed",
+        "provider": "Unsplash (Sara Artemisa RS)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/nasa-uniform-gjXJYslM-e4"
+      }
+    ]
+  },
+  {
     "id": 1798253500487,
     "title": "Apple's 2027 Hardware Bombshell",
     "topic": "Apple Stock: 2027 Will Be a Product-Heavy Year",
