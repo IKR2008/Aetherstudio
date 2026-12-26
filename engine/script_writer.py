@@ -458,6 +458,7 @@ STRICT AUDIT RULES:
 3. NEVER allow first-person corporate voice like "our internal benchmarks" or "we launched." Always write as an independent commentator.
 4. Make sure every scene's `narration` is a complete, clean sentence ending cleanly — NEVER cut off mid-sentence or repeat the opening hook abruptly.
 5. ALWAYS keep exact product names, brand names, company names, and concrete features that appear in VERIFIED SOURCES — never water them down into vague words like "a device" or "the product."
+5b. NEVER insert news-outlet attributions like "Task & Purpose reports", "The BBC confirmed", or "CNN said" — delete any outlet-name filler and state the verified fact directly.
 6. Keep the same scene count, `visual_query`, `visual_type`, and exact JSON schema. Return ONLY the audited valid JSON."""
 
     try:
@@ -733,7 +734,14 @@ def validate_script_data(data: dict, video_format: str, source_count: int = 0) -
         # Strip accidental Markdown bold/italic, stage-direction brackets & leading heading hashes
         raw_narr = re.sub(r"\*\*|__|\*|`|\[(?:pause|beat|music|sfx|visual|cut|b-roll)[^\]]*\]", " ", raw_narr, flags=re.IGNORECASE)
         raw_narr = re.sub(r"^\s*#+\s*", "", raw_narr)
+        # v10.0 Deterministic Scrubber: strip any leaked news-outlet filler prefixes
+        raw_narr = re.sub(
+            r"^(?:According to |The )?(?:Task\s*(?:&|and)\s*Purpose|BBC|CNN|Fox News|Reuters|Associated Press|NBC|CBS|ABC News)\s+"            r"(?:reports?|reported|confirms?|confirmed|says?|said|reveals?|revealed)\s+(?:that\s+)?",
+            "", raw_narr, flags=re.IGNORECASE
+        )
         narration = re.sub(r"\s+", " ", raw_narr).strip()
+        if narration and narration[0].islower():
+            narration = narration[0].upper() + narration[1:]
         if not narration:
             raise ValueError(f"Scene {idx} is missing narration")
         vtype = str(sc.get("visual_type") or "stock_video").strip().lower()
@@ -810,7 +818,7 @@ HOOK RULES (TARGET 80%+ STAYED-TO-WATCH — ZERO REPETITIVE TEMPLATES):
 - Detected Niche: {hook_strat["niche"]} | Primary Hook Archetype for THIS video: "{hook_strat["style_name"]}"
 - How to execute "{hook_strat["style_name"]}": {hook_strat["pattern"]}
 - Tone/structure inspiration ONLY (never copy wording): "{hook_strat["example"]}"
-- SCROLL-STOPPING SCENE 1 HOOK (CRITICAL): Scene 1 MUST be <= 10 spoken words, high-energy, active voice, and end with "!" or "?" (e.g. "Clint Eastwood just died at 96!" or "The Pentagon just leaked 1952 UFO pilot audio!"). NEVER write slow, passive textbook hooks like "Freezing water challenged..." or "One massive file drop just exposed...".
+- 0-SECOND PATTERN-INTERRUPT HOOK (TARGET 70%+ STAYED TO WATCH — CRITICAL): Scene 1 MUST be <= 9 spoken words, PRESENT-TENSE or immediate-stakes active voice, ending with "!" or "?" (e.g. "Six live US nukes are missing RIGHT NOW!" or "The US Army hid a nuclear city under Greenland!"). STRICTLY BANNED: flat past-tense Wikipedia summaries like "The US military permanently lost..." or "During the Cold War..." on Scene 1.
 - MANDATORY NAME-IN-3-SECONDS RULE (CRITICAL): Scene 1 `narration` AND `hook_banner` MUST explicitly include the exact FULL NAME of the main person, brand, or subject from TOPIC (e.g. "Clint Eastwood", "NASA Apollo 8", "Texas A&M"). NEVER withhold the subject's name for mystery clickbait ("Hollywood lost an icon", "A legend died") — viewers scroll away if they don't know who the video is about in the first 3 seconds!
 - CONCRETE NAMED FACTS & ZERO NEWS-OUTLET FILLER RULE: Every Short MUST tell the actual gripping story using specific real locations, years, weights/counts, code names, or turning points from VERIFIED LIVE SOURCES (target 85-105 words / 32-38 seconds — NEVER a shallow 20-second summary!). STRICTLY BANNED: NEVER waste a scene saying "The BBC reported...", "Task and Purpose confirmed...", "CNN said...", "tributes flooded in", or "generations mourned". Deliver the suspense directly like a thriller narrator!
 - THRILLER TENSION ESCALATION: Scene 1 drops the shocking premise -> Scenes 2-4 zoom into ONE specific terrifying/jaw-dropping real incident (exact year + place + what went wrong) -> Scene 5 (`is_rehook: true`, `mood: "suspense"`) drops the chilling twist ("And here is the terrifying part...") -> Final Scene asks a sharp debate question.

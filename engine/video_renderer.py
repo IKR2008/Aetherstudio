@@ -80,6 +80,7 @@ OFF_TOPIC_VIDEO_WORDS = {
     "ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery",
     "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
     "group portrait", "smiling", "cheyenne mountain",
+    "recruiting", "pickup truck", "marines tent", "family hug", "mother child", "soldier child",
 }
 
 HTTP_HEADERS = {
@@ -131,7 +132,8 @@ SKIP_IMG_WORDS = {
     "chicxulub", "dinosaur", "cartoon", "gradient", "tv brasil", "agencia brasil", "wind chime", "seashell", "martini", "cocktail", "afterpay", "tennis court", "tennis net", "esrb", "tokyo game show", "tokyo tower", "antonov", "nissan", "medieval", "alchemist", "pope benedict", "benedict xvi", "benedict arnold", "pope", "vatican", "engraving", "woodcut", "picnic", "champagne", "beach blanket", "wine glass", "emmys", "red carpet", "hulu", "cricket", "overs", "1st inns", "baseball scoreboard", "calendar", "2023", "afc champions", "copa libertadores", "kyiv", "kiev", "ukraine", "motherland monument", "piano", "recording studio", "grand piano", "deer", "stag", "wildlife road", "area rugs", "hal roach", "glenn tryon", "silent film", "title card", "binoculars", "gimbal", "camera operator", "tourist overlook", "swimming", "swimmer", "swimwear", "yashica", "vintage camera", "film camera", "tlr camera", "chain link fence",
     "ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery",
     "oil painting", "landscape painting", "watercolor", "green meadow", "sunny hill",
-    "group portrait", "smiling", "cheyenne mountain", "barack obama",
+    "group portrait", "smiling", "cheyenne mountain",
+    "recruiting", "pickup truck", "marines tent", "family hug", "mother child", "soldier child", "barack obama",
 }
 
 MUSIC_ONLY_IMG_WORDS = {"guitar", "concert", "singer", "microphone", "audience"}
@@ -438,6 +440,52 @@ def _validate_image(path: Path) -> bool:
 # VIDEO PROVIDERS (STRICT MATCH)
 # -----------------------------
 
+
+def _has_real_video_motion(path: Path) -> bool:
+    """Fast 2-frame check via OpenCV (when available) to reject frozen title-card clips."""
+    if not path.exists() or path.stat().st_size < 30_000:
+        return False
+    try:
+        import cv2
+        import numpy as np
+        cap = cv2.VideoCapture(str(path))
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        if total < 10:
+            cap.release()
+            return True
+        cap.set(cv2.CAP_PROP_POS_FRAMES, min(5, total // 4))
+        ok1, f1 = cap.read()
+        cap.set(cv2.CAP_PROP_POS_FRAMES, min(total - 2, max(15, total // 2)))
+        ok2, f2 = cap.read()
+        cap.release()
+        if not ok1 or not ok2 or f1 is None or f2 is None:
+            return True
+        g1 = cv2.resize(cv2.cvtColor(f1, cv2.COLOR_BGR2GRAY), (160, 90))
+        g2 = cv2.resize(cv2.cvtColor(f2, cv2.COLOR_BGR2GRAY), (160, 90))
+        diff = float(np.mean(np.abs(g2.astype(np.float32) - g1.astype(np.float32))))
+        return diff >= 2.2
+    except Exception:
+        return True
+
+
+def _get_niche_motion_fallbacks(topic_hint: str, query: str) -> list[str]:
+    """Guaranteed high-hit visual queries for Coverr & Internet Archive so Frame 1 & motion slots NEVER stall on stills."""
+    blob = f"{topic_hint} {query}".lower()
+    if any(k in blob for k in ("greenland", "arctic", "ice", "camp century", "antarctica", "glacier", "snow", "blizzard")):
+        return ["arctic ice", "snow storm", "glacier", "ocean waves"]
+    if any(k in blob for k in ("nuke", "nuclear", "bomb", "warhead", "missile", "cold war", "bomber", "pentagon", "military", "army")):
+        return ["jet aircraft", "radar", "ocean waves", "military aircraft"]
+    if any(k in blob for k in ("ocean", "sea", "navy", "submarine", "ship", "barge", "island", "lake")):
+        return ["ocean waves", "navy ship", "submarine", "storm sea"]
+    if any(k in blob for k in ("nasa", "space", "moon", "mars", "ufo", "rocket", "orbit", "planet", "telescope")):
+        return ["rocket launch", "earth space", "night sky", "radar"]
+    if any(k in blob for k in ("money", "stock", "fed", "bank", "inflation", "economy", "billion", "dollar", "wall street")):
+        return ["city skyline night", "stock market", "highway traffic night"]
+    if any(k in blob for k in ("ai", "chip", "tech", "apple", "nvidia", "google", "cyber", "robot")):
+        return ["server room", "computer code", "futuristic city"]
+    return ["storm clouds", "ocean waves", "city night", "aerial clouds"]
+
+
 def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: dict, label: str, topic_words: list[str] | None = None) -> dict | None:
     api_key = os.environ.get("COVERR_API_KEY", "").strip()
     if not api_key:
@@ -446,7 +494,7 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
     if not keywords:
         return None
 
-    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2])]):
+    for q in dict.fromkeys([query.strip(), " ".join(keywords[:2]), keywords[0]]):
         if not q:
             continue
         key = f"coverr:{q.lower()}"
@@ -474,14 +522,14 @@ def fetch_coverr_video(query: str, out_path: Path, used_ids: set[str], cache: di
                 continue
             tags_text = " ".join(str(t) for t in (h.get("tags") or []))
             cov_blob = f"{h.get('title', '')} {h.get('description', '')} {tags_text}".lower()
-            if any(bad in cov_blob for bad in ("ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery", "swimming", "swimmer", "bikini", "beach picnic")):
+            if any(bad in cov_blob for bad in ("ancient ruins", "greek ruins", "roman ruins", "castle ruins", "monastery", "swimming", "swimmer", "bikini", "beach picnic", "recruiting", "pickup truck", "family hug", "mother child", "hugging")):
                 continue
             if any(fw in cov_blob for fw in ("american flag", "us flag", "usa flag", "flag waving", "stars and stripes")):
                 if "coverr:__flag_cap__" in used_ids:
                     continue
                 used_ids.add("coverr:__flag_cap__")
             rel = _clip_relevance_score(str(h.get("title") or ""), str(h.get("description") or ""), tags_text, q_words, topic_words)
-            if rel >= 6:
+            if rel >= 4:
                 scored.append((rel, h))
         scored.sort(key=lambda x: x[0], reverse=True)
 
@@ -622,15 +670,17 @@ def fetch_wikimedia_video(query: str, anchor_words: list[str], out_path: Path, u
     q_words = _extract_keywords(query, limit=4)
     if not q_words:
         return None
-    wm_key = f"wmv:{query.lower().strip()}"
+    wmv_q = " ".join(q_words[:2])
+    wm_key = f"wmv:{wmv_q.lower().strip()}"
     if wm_key not in cache:
         hits = []
         try:
+            time.sleep(0.35)
             r = requests.get(
                 WIKIMEDIA_API,
                 params={
                     "action": "query", "format": "json", "generator": "search",
-                    "gsrsearch": f"{query} filetype:video", "gsrnamespace": "6", "gsrlimit": "8",
+                    "gsrsearch": f"{wmv_q} filetype:video", "gsrnamespace": "6", "gsrlimit": "8",
                     "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
                 },
                 headers=HTTP_HEADERS,
@@ -646,7 +696,7 @@ def fetch_wikimedia_video(query: str, anchor_words: list[str], out_path: Path, u
                     mime = str(info.get("mime") or "")
                     if not mime.startswith("video/"):
                         continue
-                    if (info.get("width") or 0) < 640:
+                    if (info.get("width") or 0) < 360:
                         continue
                     ext = info.get("extmetadata") or {}
                     lic = str((ext.get("LicenseShortName") or {}).get("value", "")).lower()
@@ -660,7 +710,7 @@ def fetch_wikimedia_video(query: str, anchor_words: list[str], out_path: Path, u
                     if not url:
                         continue
                     rel = _clip_relevance_score(title, desc, cats, q_words, anchor_words)
-                    if rel >= 6:
+                    if rel >= 4:
                         hits.append({
                             "rel": rel, "url": url, "title": title,
                             "page_url": info.get("descriptionurl", "https://commons.wikimedia.org"),
@@ -697,8 +747,7 @@ def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: 
         try:
             solr = (
                 f'collection:{VERIFIED_ARCHIVE_COLLECTIONS} '
-                f'AND title:({ia_q}) AND mediatype:movies '
-                f'AND licenseurl:(*publicdomain* OR *zero*)'
+                f'AND (title:({ia_q}) OR subject:({ia_q})) AND mediatype:movies'
             )
             r = requests.get(
                 ARCHIVE_SEARCH_API,
@@ -728,12 +777,12 @@ def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: 
         if not any(str(c).lower() in allowed_cols for c in cols):
             continue
         lic_url = str(doc.get("licenseurl") or "").lower()
-        if not ("publicdomain" in lic_url or "/zero/" in lic_url):
+        if any(bad in lic_url for bad in ("nc", "nd", "copyright", "by-sa")):
             continue
         title = str(doc.get("title") or "")
         desc = str(doc.get("description") or "")
         rel = _clip_relevance_score(title, desc, "", q_words, anchor_words)
-        if rel < 6:
+        if rel < 4:
             continue
         try:
             mr = requests.get(f"{ARCHIVE_META_API}/{quote(ident)}", headers=HTTP_HEADERS, timeout=12)
@@ -743,14 +792,17 @@ def fetch_internet_archive_video(query: str, anchor_words: list[str], out_path: 
             mp4_files = [
                 f for f in files
                 if str(f.get("name", "")).lower().endswith((".mp4", ".webm"))
-                and int(float(f.get("width") or 0)) >= 480
+                and (int(float(f.get("width") or 0)) >= 360 or int(float(f.get("width") or 0)) == 0)
             ]
             if not mp4_files:
                 continue
             mp4_files.sort(key=lambda f: int(float(f.get("width") or 0)), reverse=True)
             chosen_name = mp4_files[0]["name"]
             dl_url = f"https://archive.org/download/{quote(ident)}/{quote(chosen_name)}"
-            if _grab_remote_video_slice(dl_url, out_path, seek_s=16.0, max_dur=7.5):
+            got_slice = _grab_remote_video_slice(dl_url, out_path, seek_s=22.0, max_dur=7.5)
+            if got_slice and not _has_real_video_motion(out_path):
+                got_slice = _grab_remote_video_slice(dl_url, out_path, seek_s=55.0, max_dur=7.5) and _has_real_video_motion(out_path)
+            if got_slice:
                 used_ids.add(vid_key)
                 print(f"[renderer] {label}: Verified Archive VIDEO '{title[:40]}' (score={rel})")
                 return {
@@ -1097,7 +1149,7 @@ def make_ken_burns_clip(img_path: Path, out_path: Path, width: int, height: int,
         f"scale={width * 2}:{height * 2}:flags=lanczos,"
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
         f"d={frames}:s={width}x{height}:fps=30,"
-        f"fade=t=in:st=0:d=0.12,"
+        f"setsar=1,"
         f"unsharp=5:5:0.75:5:5:0.0,eq=contrast=1.07:saturation=1.10,format=yuv420p"
     )
     run_ffmpeg([
@@ -1294,7 +1346,7 @@ def _resolve_smart_cut(
         sc_num = int(sc_m.group(1)) if sc_m else 1
         is_archival_still_slot = (not is_opening) and (".1 " in label) and (sc_num % 3 == 0)
         order = (
-            ["wikimedia_video", "archive_video", "coverr", "cf_ai", "wikimedia", "unsplash"]
+            ["archive_video", "coverr", "wikimedia_video", "cf_ai", "wikimedia", "unsplash"]
             if is_opening
             else (
                 ["wikimedia", "cf_ai", "wikimedia_video", "archive_video", "coverr", "unsplash"]
@@ -1338,6 +1390,41 @@ def _resolve_smart_cut(
                     meta = None
                 if meta:
                     return meta, "video"
+
+    # Pass 1.5 (v10.0 Guaranteed Frame-1 & Motion Safety Net):
+    # If topic-specific video queries missed on Scene 1 (or a non-bio motion slot), try topic queries on video providers
+    # AND then niche-matched guaranteed motion queries BEFORE ever dropping to a static photo!
+    if is_opening or (prefer_motion and not is_person_or_bio):
+        vid_only = [p for p in order if p in ("archive_video", "coverr", "wikimedia_video", "nasa_video")]
+        if not vid_only:
+            vid_only = ["coverr", "archive_video", "wikimedia_video"]
+        # First try exact topic queries on video providers
+        for tq in queries[:2]:
+            tq_words = _extract_keywords(tq, limit=3)
+            for vp in vid_only:
+                if vp == "nasa_video":
+                    meta = fetch_nasa_video(tq, raw_vid, used_vid_ids, cache, label, topic_words=tq_words)
+                elif vp == "coverr":
+                    meta = fetch_coverr_video(tq, raw_vid, used_vid_ids, cache, label, topic_words=tq_words)
+                elif vp == "archive_video":
+                    meta = fetch_internet_archive_video(tq, tq_words, raw_vid, used_vid_ids, cache, label)
+                elif vp == "wikimedia_video":
+                    meta = fetch_wikimedia_video(tq, tq_words, raw_vid, used_vid_ids, cache, label)
+                else:
+                    meta = None
+                if meta:
+                    return meta, "video"
+        # Second: Guaranteed Niche-Matched Motion Safety Net on Scene 1 (so Frame 1 is NEVER a dead still!)
+        if is_opening and not is_person_or_bio:
+            for nq in _get_niche_motion_fallbacks(topic_hint, query)[:3]:
+                nq_words = _extract_keywords(nq, limit=2)
+                for vp in ("coverr", "archive_video"):
+                    if vp == "coverr":
+                        meta = fetch_coverr_video(nq, raw_vid, used_vid_ids, cache, label, topic_words=nq_words)
+                    else:
+                        meta = fetch_internet_archive_video(nq, nq_words, raw_vid, used_vid_ids, cache, label)
+                    if meta:
+                        return meta, "video"
 
     # Pass 2: Topic-specific queries (real people, entities, specific places, NASA photos)
     for q in queries[:2]:
