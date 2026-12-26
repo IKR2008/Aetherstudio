@@ -1,5 +1,152 @@
 [
   {
+    "id": 1798317813563,
+    "title": "Disrupt Startup Battlefield Just Exposed the Future of Defense Tech",
+    "topic": "The 17 top automotive, transportation, space, and defense tech startups from Disrupt Startup Battlefield",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 26 20:43 UTC",
+    "score": 94,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Seventeen elite startups just dominated Disrupt Startup Battlefield!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Miha Meglic)",
+      "Unsplash (SpaceX)",
+      "Unsplash (TSD Studio)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/YLoPqRP5oF"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/TUr5UT79LQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZGWUh3TQDh"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "futuristic autonomous vehicle test track",
+        "provider": "Unsplash (TSD Studio)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-futuristic-car-driving-on-a-bridge-over-a-body-of-water-urVaLM9mCrI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/euj8Brr0u1"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/SDDP3nYhXe"
+      },
+      {
+        "type": "Video Clip",
+        "query": "venture",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/DesertVe1958"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/cpJ082UyJS"
+      },
+      {
+        "type": "Video Clip",
+        "query": "aerospace engineering",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/NasaSciFiles-AerospaceEngineering"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "automotive transportation advanced satellite rocket launchpad",
+        "provider": "Unsplash (SpaceX)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/photo-of-network-satellite-taking-off-yJv97tE7GDM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "advanced satellite rocket launchpad",
+        "provider": "Unsplash (SpaceX)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/rocket-launch-light-trail-at-dusk--p-KCm6xB9I"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "automotive transportation space",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/REE_Automotive"
+      },
+      {
+        "type": "Video Clip",
+        "query": "automotive transportation",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZwyBj4PMyy"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "modern defense technology control room",
+        "provider": "Unsplash (Miha Meglic)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-control-room-with-a-desk-and-two-chairs-p7Bfwn_VKRQ"
+      }
+    ]
+  },
+  {
     "id": 1798284396496,
     "title": "NASA's X-59 Jet Just Shattered Supersonic Limits",
     "topic": "NASA's Lockheed Martin Skunk Works X-59 quiet supersonic jet just completed its 50th test flight at NASA Armstrong Flight Research Center in California (Dec 15, 2026) after breaking the sound barrier in June, hitting Mach 1.53 (over 1.5x the speed of sound), and setting a record of 6 test flights in one week — now heading into 2027 acoustic trials to measure its quiet shock waves and potentially bring back supersonic passenger flights over US cities without loud sonic booms",
