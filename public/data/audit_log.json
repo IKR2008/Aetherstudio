@@ -1,5 +1,27 @@
 [
   {
+    "title": "NASA's Use of Historical Archives in Deep Space Missions",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Brecht Corbeel)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-27T14:10:39.967028+00:00"
+  },
+  {
     "title": "Manufacturer Leak Exposes Bezel-Free iPhone 20 Pro",
     "channel": "Tech Briefing",
     "format": "Shorts",

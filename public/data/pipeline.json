@@ -1,5 +1,188 @@
 [
   {
+    "id": 1798380639968,
+    "title": "NASA's Use of Historical Archives in Deep Space Missions",
+    "topic": "NASA Voyager 1 Resumes Data Using 45 Year Old Document",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 27 14:10 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "NASA taps decades-old archives to support its deep space probes!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=1); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Internet Archive (Verified PD)",
+      "Kokoro-82M (ONNX)",
+      "NASA",
+      "NASA Video",
+      "Unsplash (Brecht Corbeel)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "rocket launch",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/Sts-135SolidRocketBoosterCameraVideoOfAtlantisLaunch"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Olympics on the International Space Station"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/NHQ_2019_0322_NASA ASTRONAUTS WALK IN SPACE OUTSIDE THE SPACE STATION"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "distant planet and star field space background",
+        "provider": "Unsplash (Brecht Corbeel)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/glowing-planets-and-a-wavy-grid-in-dark-space-0JKqi3u52CE"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GSFC_20110617_LRO_m10794_Eclipse_closeup"
+      },
+      {
+        "type": "Video Clip",
+        "query": "deep space satellite antenna signal transmission",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Built_to_Explore_NASA%27s_Deep-Space_Rocket,_the_Space_Launch_System_(740786151978).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa voyager occasionally",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Voyager_program"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/1Mdc4B0ufg"
+      },
+      {
+        "type": "Video Clip",
+        "query": "moon surface",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9gMOqhVnYS"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa voyager engineers often",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Jet_Propulsion_Laboratory"
+      },
+      {
+        "type": "Video Clip",
+        "query": "vintage nasa",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/1UjBcVOYYe"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "Internet Archive (Verified PD)",
+        "license": "Public Domain (Internet Archive - Verified)",
+        "source_url": "https://archive.org/details/OurWorldGravityInSpace"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "NASA Voyager 1 Resumes Data Using 45 Year Old Document",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+      },
+      {
+        "type": "Video Clip",
+        "query": "astronaut space",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/What Do Astronauts Eat In Space"
+      },
+      {
+        "type": "Video Clip",
+        "query": "Deep Space Network antenna dish pointing at stars",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:How_Will_Deep_Space_Travel_Affect_Artemis_Astronauts%E2%80%99_Health_and_Performance-_(jsc2026m000031).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa voyager using",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/PIA00142"
+      },
+      {
+        "type": "Video Clip",
+        "query": "space station",
+        "provider": "NASA Video",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/Space-247365"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "nasa voyager demonstrates",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/ARC-1979-AC79-7008"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "astronaut space",
+        "provider": "NASA",
+        "license": "Public Domain (NASA Media Guidelines)",
+        "source_url": "https://images.nasa.gov/details/GSFC_20180926_2018-28102_132"
+      }
+    ]
+  },
+  {
     "id": 1798338250917,
     "title": "Manufacturer Leak Exposes Bezel-Free iPhone 20 Pro",
     "topic": "Apple manufacturer leaks iPhone 20 Pro",
@@ -6693,113 +6876,6 @@
         "provider": "Coverr",
         "license": "Coverr License (Free Commercial)",
         "source_url": "https://coverr.co/videos/13SuVRtESA"
-      }
-    ]
-  },
-  {
-    "id": 1797854921188,
-    "title": "Google Antigravity Drops Custom UI & Free Remote Agents",
-    "channel": "Tech Briefing",
-    "format": "Shorts",
-    "stage": "QC & Copyright Gate",
-    "progress": 100,
-    "time": "Cloud · Dec 21 12:08 UTC",
-    "score": 96,
-    "tag": "CLOUD READY",
-    "color": "#34d399",
-    "youtube_url": "",
-    "hook": "Stop what you are doing because Google just flipped the script on coding.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "andrew",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Clean Dark Backdrop",
-        "query": "fallback",
-        "provider": "AetherStudio",
-        "license": "Original Procedural Visual",
-        "source_url": "local"
-      },
-      {
-        "type": "Clean Dark Backdrop",
-        "query": "fallback",
-        "provider": "AetherStudio",
-        "license": "Original Procedural Visual",
-        "source_url": "local"
-      },
-      {
-        "type": "Clean Dark Backdrop",
-        "query": "fallback",
-        "provider": "AetherStudio",
-        "license": "Original Procedural Visual",
-        "source_url": "local"
-      },
-      {
-        "type": "AI Cinema Visual",
-        "query": "futuristic software interface",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "server room lights",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "artificial intelligence data",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "stock market chart",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "modern office tech",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "fast typing hands",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "cyberpunk city lights",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "futuristic glowing tunnel",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
-      },
-      {
-        "type": "AI Cinema Visual (Pan)",
-        "query": "digital matrix code",
-        "provider": "Pollinations AI",
-        "license": "Original Procedural Visual",
-        "source_url": "pollinations.ai"
       }
     ]
   }
