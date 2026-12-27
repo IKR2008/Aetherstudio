@@ -1,5 +1,33 @@
 [
   {
+    "title": "Manufacturer Leak Exposes Bezel-Free iPhone 20 Pro",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "openrouter:openrouter/auto",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Daniel Romero)",
+      "Unsplash (Dr Failov)",
+      "Unsplash (Igor Omilaev)",
+      "Unsplash (Isaac Martin)",
+      "Unsplash (Laurenz Heymann)",
+      "Unsplash (Matt Wojtaś)",
+      "Unsplash (Ramal Wickramasinghe)",
+      "Unsplash (Thai Nguyen)",
+      "Unsplash (William Hook)",
+      "Wikimedia Commons",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-27T02:24:10.915067+00:00"
+  },
+  {
     "title": "Disrupt Startup Battlefield Just Exposed the Future of Defense Tech",
     "channel": "Tech Briefing",
     "format": "Shorts",
