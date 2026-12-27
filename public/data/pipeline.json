@@ -1,5 +1,163 @@
 [
   {
+    "id": 1798388766676,
+    "title": "Why Scientists Say Your Heart Can Never Heal Itself",
+    "topic": "Scientists Discover Why Your Heart Cannot Heal Itself",
+    "channel": "History, Unpacked",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 27 16:26 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Your beating heart blocks its own cells from dividing!",
+    "writer_ai": "gemini:gemini-3.5-flash-lite",
+    "auditor_ai": "groq:openai/gpt-oss-120b",
+    "brain_reason": "Gemini primary (deep research/long-context score=2); Groq & OpenRouter backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Amari Shutters)",
+      "Unsplash (CDC)",
+      "Unsplash (FlyD)",
+      "Unsplash (National Cancer Institute)",
+      "Unsplash (Umanoide)",
+      "Unsplash (Vitaly Gariev)",
+      "Unsplash (camilo jimenez)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "science laboratory",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/azy1Cd1ZeQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "science laboratory",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Science_Laboratory_Launch_1QCNsKricls.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "medical research",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Paying_for_Clinical_Trials.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "microscope",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Aeolosoma_under_the_microscope_video.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "emergency room heart",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:B-Roll-_US,_Senegal_medical_teams_collaborate_in_an_emergency_room_during_African_Lion_2026_(1005853).webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "scientists discover heart",
+        "provider": "Unsplash (camilo jimenez)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/human-heart-OermHGSUzhI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "microscope view of pulsing heart muscle cells",
+        "provider": "Unsplash (FlyD)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-and-white-heart-illustration-aef71KyW0JI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "scientists discover researchers",
+        "provider": "Unsplash (Amari Shutters)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-scientists-working-with-test-tubes-in-a-lab-_ldNP1tBteQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "scientists discover researchers",
+        "provider": "Unsplash (Vitaly Gariev)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/scientists-in-lab-coats-working-with-test-tubes-yEgqA9WydWU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "scientists discover human chest x ray pulsing heart glow",
+        "provider": "Unsplash (Umanoide)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/chest-x-ray-of-rib-cage-tHS9j3HWT1s"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "human chest x ray pulsing heart glow",
+        "provider": "Unsplash (CDC)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-x-ray-image-of-a-mans-chest-4U6qzwNu-Ns"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "modern biotechnology laboratory scientists working",
+        "provider": "Unsplash (National Cancer Institute)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/scientist-using-microscope-in-laboratory-JxoWb7wHqnA"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "biotechnology laboratory scientists",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Laboratory_manager"
+      },
+      {
+        "type": "Video Clip",
+        "query": "microscope",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Milk_under_the_microscope.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hospital",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/MtWY0KiQYi"
+      }
+    ]
+  },
+  {
     "id": 1798380639968,
     "title": "NASA's Use of Historical Archives in Deep Space Missions",
     "topic": "NASA Voyager 1 Resumes Data Using 45 Year Old Document",
@@ -6790,92 +6948,6 @@
         "provider": "Coverr",
         "license": "Coverr License (Free Commercial)",
         "source_url": "https://coverr.co/videos/TJTSl6AfEp"
-      }
-    ]
-  },
-  {
-    "id": 1797857009524,
-    "title": "How One Voice Changed Egyptian Pop Forever",
-    "channel": "History, Unpacked",
-    "format": "Shorts",
-    "stage": "Ideation & Scripting",
-    "progress": 100,
-    "time": "Cloud · Dec 21 12:43 UTC",
-    "score": 85,
-    "tag": "REJECTED",
-    "color": "#f87171",
-    "youtube_url": "",
-    "hook": "He was known simply as El King, but his real crown was musical.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "christopher",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Video Clip",
-        "query": "modern technology",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/jCjPoHwGx4"
-      },
-      {
-        "type": "Video Clip",
-        "query": "concert crowd lights",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/QTeHbzXw4l"
-      },
-      {
-        "type": "Video Clip",
-        "query": "river desert sunset",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/cEfykJDsQj"
-      },
-      {
-        "type": "Video Clip",
-        "query": "vinyl record player",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/5lNPxeOrz2"
-      },
-      {
-        "type": "Video Clip",
-        "query": "writing notebook pen",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/7jt4bL2nHq"
-      },
-      {
-        "type": "Video Clip",
-        "query": "golden crown glow",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/DcWRVGcmNU"
-      },
-      {
-        "type": "Video Clip",
-        "query": "city skyline reflection",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/Qo1RYsyfuX"
-      },
-      {
-        "type": "Video Clip",
-        "query": "laptop coding",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
-      },
-      {
-        "type": "Video Clip",
-        "query": "historic architecture sun",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/13SuVRtESA"
       }
     ]
   }
