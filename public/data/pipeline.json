@@ -1,5 +1,175 @@
 [
   {
+    "id": 1798505751920,
+    "title": "OpenAI Just Killed the Mac Requirement",
+    "topic": "Codex Cloud lets you preview iPhone apps without a Mac",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 29 00:55 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "OpenAI just deleted the Mac requirement!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Kevin Ache)",
+      "Unsplash (True Agency)",
+      "Unsplash (Tyler Prahm)",
+      "Unsplash (Zulfugar Karimov)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:President_Obama_Meets_with_the_Prime_Minister_of_the_United_Kingdom.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "server room",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_President_and_Prime_Minister_of_Italy_Hold_a_Joint_Press_Conference.webm"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "codex cloud Browser window showing mobile app interface",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Microsoft"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "codex cloud codex",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Codex_on_the_Flight_of_Birds"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/crGmQ4mJyY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/71TgHjtXAc"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Data_center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "codex cloud however",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Gospel_of_Judas"
+      },
+      {
+        "type": "Video Clip",
+        "query": "macbook pro desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/74XkkOkBgK"
+      },
+      {
+        "type": "Video Clip",
+        "query": "macbook pro desk",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/GiGXfTS1OU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Stock market chart rising sharply",
+        "provider": "Unsplash (Tyler Prahm)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/stock-market-ticker-with-green-trend-lmV3gJSAgbo"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Google_data_centers"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "server room",
+        "provider": "Unsplash (Kevin Ache)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ChatGPT logo on smartphone screen",
+        "provider": "Unsplash (Zulfugar Karimov)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/the-image-shows-the-chatgpt-app-on-a-phone-wl67wKt8hNI"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "ChatGPT logo on smartphone screen",
+        "provider": "Unsplash (Zulfugar Karimov)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/smartphone-screen-displaying-chatgpt-app-details-GDoqnkmuktM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Developer looking at phone with code",
+        "provider": "Unsplash (True Agency)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-wearing-headphones-while-using-computer-o4UhdLv5jbQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Developer looking at phone with code",
+        "provider": "Unsplash (Jonas Leupe)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/man-in-black-shirt-holding-black-iphone-5-o0A5BpHxziU"
+      }
+    ]
+  },
+  {
     "id": 1798388766676,
     "title": "Why Scientists Say Your Heart Can Never Heal Itself",
     "topic": "Scientists Discover Why Your Heart Cannot Heal Itself",
@@ -6862,92 +7032,6 @@
         "provider": "Coverr",
         "license": "Coverr License (Free Commercial)",
         "source_url": "https://coverr.co/videos/j4QKugY5DI"
-      }
-    ]
-  },
-  {
-    "id": 1797858442682,
-    "title": "This Screen-Free Digital Camera Prints Photos Instantly",
-    "channel": "Tech Briefing",
-    "format": "Shorts",
-    "stage": "Ideation & Scripting",
-    "progress": 100,
-    "time": "Cloud · Dec 21 13:07 UTC",
-    "score": 84,
-    "tag": "REJECTED",
-    "color": "#f87171",
-    "youtube_url": "",
-    "hook": "This new screen-free digital camera changes everything.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "andrew",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Video Clip",
-        "query": "digital camera",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/kFIWW2ZQ4U"
-      },
-      {
-        "type": "Video Clip",
-        "query": "smartphone screen",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/w1XyLRrNaf"
-      },
-      {
-        "type": "Video Clip",
-        "query": "laptop coding",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
-      },
-      {
-        "type": "Video Clip",
-        "query": "retro camera",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/faWTmnMnrN"
-      },
-      {
-        "type": "Video Clip",
-        "query": "person smiling",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/3SxoThMHTn"
-      },
-      {
-        "type": "Video Clip",
-        "query": "printing photo",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/j0XUr6Bumj"
-      },
-      {
-        "type": "Video Clip",
-        "query": "empty desk",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/dSQV92GiaN"
-      },
-      {
-        "type": "Video Clip",
-        "query": "holding photo",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/6cTgF47jhe"
-      },
-      {
-        "type": "Video Clip",
-        "query": "modern office",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/TJTSl6AfEp"
       }
     ]
   }

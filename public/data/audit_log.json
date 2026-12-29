@@ -1,5 +1,28 @@
 [
   {
+    "title": "OpenAI Just Killed the Mac Requirement",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Jonas Leupe)",
+      "Unsplash (Kevin Ache)",
+      "Unsplash (True Agency)",
+      "Unsplash (Tyler Prahm)",
+      "Unsplash (Zulfugar Karimov)",
+      "Wikimedia Commons Video",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-29T00:55:51.917863+00:00"
+  },
+  {
     "title": "Why Scientists Say Your Heart Can Never Heal Itself",
     "channel": "History, Unpacked",
     "format": "Shorts",
