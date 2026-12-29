@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2026-12-29T00:52:54.532441+00:00",
+  "updatedAt": "2026-12-29T01:20:29.716937+00:00",
   "count": 35,
   "items": [
     {
-      "title": "goliath on netflix",
+      "title": "jared goff",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,11 +13,11 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:20:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "alamo bowl",
+      "title": "laura rutledge",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -26,11 +26,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:20:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "jj mccarthy",
+      "title": "austin rivers",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,11 +39,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:10:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "dianna russini",
+      "title": "troy aikman joe buck",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -52,25 +52,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:10:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "notre dame vs pittsburgh",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 88,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Short 9:16",
-      "region": "US",
-      "published": "Mon, 28 Dec 2026 16:10:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
-      "title": "Codex Cloud lets you preview iPhone apps without a Mac",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE01NlhpTU9GNC1hMXBuZHgyWjI1cWM2c19rdlJFd01PZ0pGbEF6dG1ONncyZ2tsNGtCMXUzdjFOZU1YejdDRUlWUTg3ZGx6Z0NSUVNFSUVwaXdkMjZHRHlsSWEtNzBMbEFqWTJlWGt0QVQ5OV9xMTJF?oc=5",
+      "title": "Your AirPods Pro 3 Might Be Eating Your iPhone's Storage",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE52NDdHakJtUmNWOHNtRTEzQnVDZGVUakUtTUhmV2tDVDZTQWJTRFVJZDNpeGcwSy1tY0FBYkQ5SnMtVFZiallITW5qR2hlMVdpQjBmcjQzUUk1dW1GSDVFTXNISFlRMlF4WjY0ZFFrdXM?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 88,
@@ -78,12 +65,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 18:52:00 GMT",
+      "published": "Mon, 28 Dec 2026 21:43:44 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Stock Market Today: Dow, S&P 500 and Nasdaq close lower as bill to curb chip exports weighs on tech stocks; strikes on Cuba add to geopolitical risks.",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTy1vbFd1NWg2Ny13RnB2cWRfc0Y1UVVpWmVmN296ckRKRzhwR1o1aWFHSGVNRTJNaGwxdmdXYzRSdjNZMk01VWZKNHd4R0VTaWpleW5tZ0FoaFVEYWxuN3ZuWnp6VUFkcWtVWHdlTlA2eDlxclloRDQweF81UHZpU19Rd2RTcVNhNkFleWZfZHdIcFEyQUpwcGRiRmJwa25IY2xiNzhWM04xeDNGTzg4WnBGcUd2cmNGSXo5Zl9rcWFOVkhzcGNYVk9KalRlcXBX?oc=5",
+      "title": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSW9VWDRaVjBWaTlZeVZTd0tEaFJvaXVmdkI4X2hRenlaQzYzTHR2Z2IyYU5RaFN4N1RxanZmRUtUMkpGSzlVVXp1V2ZYV2syVXZJTEtZSFZVT0NYd3BWN2VlUGRLN2xqb3VyVGZ0ekhhR0Vha2tBTkNONUFYQnBfZHI4T2U2NzhWTkNkeW5rcW1wNFI2QVNhVmpUODHSAaIBQVVfeXFMTXprS1FCQUxHV0w4c2hjUkpvN2pDb0Q0UG93eVVSTEVPdDVMMG50OWQ1VC1GRVZWYk1mMlQyeUdKS0dVYm9kS3JZZVdoT20wVGpRUTZoUnJneFJYVV9yQ2hHUGFoQnJRek9fSHN0SlhZY3NWM1VoNEVRY0dNMmxiNE9OcFFjcndZWm82Y3dXbDVlOTJlUjh3N193THRRZzFtcTV3?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 88,
@@ -91,7 +78,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 23:05:00 GMT",
+      "published": "Mon, 28 Dec 2026 23:37:49 GMT",
       "cross_source_hits": 1
     },
     {
@@ -121,7 +108,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "cheesehead tv",
+      "title": "warriors vs suns",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -130,12 +117,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:10:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "AirPods Pro 3 firmware bug drains iPhone storage",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zMVJOc3Y5eXl1RXdHazF0dzBmQ0FKdGtEYWVydk10VWdaTFJnRkpkc1hzZVQ3dHZZQUhtVzNoWGRwWG9LUHZjb1NtcC04UjZzVWpzQ2JFVWk3ZTZ4UUptWW9JeEpFVXZHcXNISA?oc=5",
+      "title": "Talk softly and carry a smart ring? Six dictation gadgets for the new year",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTmg4anhqUUlCbm1QR0pKMUo2by02R2hKSFdQZ2tTZG0yUHZpUXFDQVQ3eTA5dEdaSHpsSnl4ZkRGWkE4VDFzdXBmYy1pbk9rOGpWNGhjeThJazNkb2M2aVZud0dGOEFKM0k5Q3VpU0hGVnlEMzZydVhobllNWHFpdU9YWW5udDNPb3lYX2lpaVY5U0R0XzdPdzJHNWgwNjk0MmVndEV2eUUzWHJO?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 86,
@@ -143,12 +130,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 15:34:48 GMT",
+      "published": "Mon, 28 Dec 2026 19:41:10 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSW9VWDRaVjBWaTlZeVZTd0tEaFJvaXVmdkI4X2hRenlaQzYzTHR2Z2IyYU5RaFN4N1RxanZmRUtUMkpGSzlVVXp1V2ZYV2syVXZJTEtZSFZVT0NYd3BWN2VlUGRLN2xqb3VyVGZ0ekhhR0Vha2tBTkNONUFYQnBfZHI4T2U2NzhWTkNkeW5rcW1wNFI2QVNhVmpUODHSAaIBQVVfeXFMTXprS1FCQUxHV0w4c2hjUkpvN2pDb0Q0UG93eVVSTEVPdDVMMG50OWQ1VC1GRVZWYk1mMlQyeUdKS0dVYm9kS3JZZVdoT20wVGpRUTZoUnJneFJYVV9yQ2hHUGFoQnJRek9fSHN0SlhZY3NWM1VoNEVRY0dNMmxiNE9OcFFjcndZWm82Y3dXbDVlOTJlUjh3N193THRRZzFtcTV3?oc=5",
+      "title": "Stock Market News, Dec. 28, 2026: Cuba Strike, Chip Bill Send Nasdaq Lower",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaVh3QmlWc2Q0ckthdkdGTzlkUGhFOGd2RV9aQnlDYjZ3SGJUcEpfLXhtNkdWSWdlOGgzMWZxUGhtY3ZGUDZXS3ZSYnZ4NjlOQUdpU25TelliMkhEbEdzaVVETVpNUER2Qk0tdFhIVGZSOFJ5b1VHdVhuUFdpdDVHNlR2SERFd0U?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 86,
@@ -156,7 +143,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 23:37:49 GMT",
+      "published": "Tue, 29 Dec 2026 00:56:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -186,8 +173,21 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Talk softly and carry a smart ring? Six dictation gadgets for the new year",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTmg4anhqUUlCbm1QR0pKMUo2by02R2hKSFdQZ2tTZG0yUHZpUXFDQVQ3eTA5dEdaSHpsSnl4ZkRGWkE4VDFzdXBmYy1pbk9rOGpWNGhjeThJazNkb2M2aVZud0dGOEFKM0k5Q3VpU0hGVnlEMzZydVhobllNWHFpdU9YWW5udDNPb3lYX2lpaVY5U0R0XzdPdzJHNWgwNjk0MmVndEV2eUUzWHJO?oc=5",
+      "title": "scott van pelt",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 84,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Long-Form 16:9",
+      "region": "US",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "Codex Cloud lets you preview iPhone apps without a Mac",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE01NlhpTU9GNC1hMXBuZHgyWjI1cWM2c19rdlJFd01PZ0pGbEF6dG1ONncyZ2tsNGtCMXUzdjFOZU1YejdDRUlWUTg3ZGx6Z0NSUVNFSUVwaXdkMjZHRHlsSWEtNzBMbEFqWTJlWGt0QVQ5OV9xMTJF?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 84,
@@ -195,12 +195,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 19:41:10 GMT",
+      "published": "Mon, 28 Dec 2026 18:52:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Elon Musk laughed at China's BYD in 2011. Now it outsells Tesla in EVs and has 15 times as many active patents",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdnpLMXFQcnBWZGJXc1VROG5faU5KMHh2bUF6S3k4STdjM3h4dEVqRFlLeEl2aVh0cGRiUEthVzM5NXhpcDRBSDVYWW1TQjhhUG4ydG1rYVhHczVPeDZyR2xKczg2NUVpRzVlcEZTd1pFdWxqZUdCR0RzcjhsSERwbQ?oc=5",
+      "title": "You can get the fast-food burger you crave just about anywhere, largely thanks to 2 Kansas men",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTTRiMk5qeDBrZ2JUek5VMm5qZXVISXhiRGE3eV9WUkRhcW8tNHRwYWQ4UmhIb181cTNSYWR6YjZ3WnFScHlzV181ajBVV3paZEcyX2VJMGJMVVRBQWY0cmVRZXlvM294bERYbWJCb0Q5YjNmR254NWpRWUdOc0NKdENYcEpTSldSeGkyZjdmNVJNbW5LanBxZ1A4MTdRNFpPVmxjaw?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 84,
@@ -208,7 +208,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:25:00 GMT",
+      "published": "Mon, 28 Dec 2026 19:06:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -238,7 +238,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "monday night raw",
+      "title": "john harbaugh",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -247,7 +247,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 16:10:00 -0800",
+      "published": "Mon, 28 Dec 2026 17:00:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -264,8 +264,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "You can get the fast-food burger you crave just about anywhere, largely thanks to 2 Kansas men",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTTRiMk5qeDBrZ2JUek5VMm5qZXVISXhiRGE3eV9WUkRhcW8tNHRwYWQ4UmhIb181cTNSYWR6YjZ3WnFScHlzV181ajBVV3paZEcyX2VJMGJMVVRBQWY0cmVRZXlvM294bERYbWJCb0Q5YjNmR254NWpRWUdOc0NKdENYcEpTSldSeGkyZjdmNVJNbW5LanBxZ1A4MTdRNFpPVmxjaw?oc=5",
+      "title": "Elon Musk laughed at China's BYD in 2011. Now it outsells Tesla in EVs and has 15 times as many active patents",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdnpLMXFQcnBWZGJXc1VROG5faU5KMHh2bUF6S3k4STdjM3h4dEVqRFlLeEl2aVh0cGRiUEthVzM5NXhpcDRBSDVYWW1TQjhhUG4ydG1rYVhHczVPeDZyR2xKczg2NUVpRzVlcEZTd1pFdWxqZUdCR0RzcjhsSERwbQ?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 82,
@@ -273,7 +273,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 19:06:00 GMT",
+      "published": "Mon, 28 Dec 2026 16:25:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -290,8 +290,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Sony Takes Down ‘Demon Slayer’ AI-Generated Fan Movie Due to Copyright Infringement",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM196SU0xTERVcTA3UUViLVVUS0lEb2gwZVVGRWNRWl9nWU1sbEw5VFhKdWZlU3hCaUVPd1hKZGc2N21LQ3Z4SDE1dGMtSmpwNlVaSGlQN19vb3B4LXUxcElIeUh6S0NlbmVaVmZqMDNDbFQ5TENnQy0tRWRLeUZCRTdYcDdqbWZCU081Mm81UFFzUQ?oc=5",
+      "title": "Frankie Valli’s brother shares heartbreaking new details about singer’s decline in days leading up to his death",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObThVWlo3aDM4OUNQNjJTUFpJZDIwbGo3VEp0LVlSem5OWFRjMktHTEVncnI1bXN6OGIzdUJaa18tZ3h4aUt5MXo2V0lwNEk4dURnSmtmTVBwYUhfOHJJYUtFQnVwVVF3YmJ6LUNwWFNpYWx3VXoxS3BydVdzSFNXY2JvTVRkZjQ2RU1nOUhqQUZ1d2YyWDN3Rk5JWGRtcF9abk5URlRWSmJIcXhJdHlHcU5fT2oydHhnbDFVOGhjWnNVTHJ5b2RWYWhR?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -299,12 +299,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 19:34:00 GMT",
+      "published": "Mon, 28 Dec 2026 20:27:49 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Hot new Galaxy XCover 8 leak provides thorough look at Samsung's next big rugged phone",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTGlvRzZ6bGhlQTFhUDcwbnNxZnByMkpZbW84dFI1ZnBya0NsSTRDR0dYTjNQOGpCVzN0bldzVDdTY2Y4djBkNmNJM2cyc2tYaGNjV0xkSVhmNi0wdWtFSU5PSVhVbzVUeDBvZ3poUndXaGtxM3FHZGRTTHBtbjhBNEZZbnVPeGlJaDhKb2phRzdaQ2s1OC0wTm5yTVA5WEMwQnpaWEFiVm0?oc=5",
+      "title": "AYANEO Pocket PLAY Rises From the Ashes, Coming to Kickstarter Next Month",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdHpMWWF3eUQ5NzBncXNEQTRzX0NNSXltb3o0cTBfSW5fOVg2Y2RQUUhpdjRsQmttZmtVVnYyRkoyVUNoSGpLM3UtdjVwU2xhdmhtLWhKbXdYMTh4X0ViYTF0T3FBY1o5Qkk2SmhXT01Cb2JnMEc3bFdRc0hPU1lfaWh1ZHVmcDR1X0JEYUNxZlJJYzlwZ3ZFOHhvSS12YnVN?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 80,
@@ -312,12 +312,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 11:37:23 GMT",
+      "published": "Mon, 28 Dec 2026 16:35:31 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Here are the amounts you need to save — by income level — in 2027 if you want to be wealthy",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSXRrSzFXOEU5ZXdIaFRTazdhbzgyaDRhRVRNcXQ0cVBnbWpxN3ZGbWRsNTZYT1pMdFZKUUNJNXZoZVd2dW0tQnBiaXc4LU9XUGgwOEJZRVdFN2gyZ1NVMXE5NVZoZnJqX25yczlEWE5RcEVrZXJ5RWNfR192cldJb1ZLa1dJeDVlblh2VGFTaTNPRmw5dExVQlpNRGdDUDZaMWYzU2JYenNqZkhKLTNnYndKMlYxSzk0WDY3dVZNdnpaSDZCVjZZUjRVX2dlRXhQeTdFTjhKV1JTZ0VS?oc=5",
+      "title": "Investors Finally Start to Question if OpenAI Is Worth Its Trillion Dollar Valuation",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSlFXeHR0SU1xdzZoaGk5MHJDbTBmMnNaSjZqRmZqd3NRR01kM1JMTTV1M2diZFpWRFRiNFpNeWR6Y0dKckFlVW8xVDBnR2xMZ201ajJwNVV4djRua0ljOTJYNERLNVdVY2Vfbml4TFBlMlBwVUFKOVZ6RTdrMEJqUnpxMEVfdkhzNUk5aDV6NmRHYzZpenJ5Ni1GcWwtYTlBUURZekYxLVRmWVpTYS03X05VSEdNUQ?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 80,
@@ -325,7 +325,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 15:00:00 GMT",
+      "published": "Mon, 28 Dec 2026 23:00:17 GMT",
       "cross_source_hits": 1
     },
     {
@@ -342,8 +342,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Kate Beckinsale says she 'used to be Queen of Christmas' as she shares her grief after losing her parents",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQLVBuX3dMdV9GTkNsUHlWN0c0LUtJODhCbkN6NHh6cDlySFNFekFXWFlQdzhfTUlSbFBZamVQSzBLNEppeklDNkVJTlNlWWFPa3ppMUtkZHA4M0NNSUllTGNON3RQTHJXWl9Eb0VQNTdaM0R0TnoxNjdtN01rZzVhNXFVbVZNYVlTRWhMR0VUVTBYeTQ1N2s4N19aekl6N2w1Qk9Nbktmbm1ITDB5?oc=5",
+      "title": "Sony Takes Down ‘Demon Slayer’ AI-Generated Fan Movie Due to Copyright Infringement",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM196SU0xTERVcTA3UUViLVVUS0lEb2gwZVVGRWNRWl9nWU1sbEw5VFhKdWZlU3hCaUVPd1hKZGc2N21LQ3Z4SDE1dGMtSmpwNlVaSGlQN19vb3B4LXUxcElIeUh6S0NlbmVaVmZqMDNDbFQ5TENnQy0tRWRLeUZCRTdYcDdqbWZCU081Mm81UFFzUQ?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 80,
@@ -351,7 +351,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 17:24:21 GMT",
+      "published": "Mon, 28 Dec 2026 19:34:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -368,8 +368,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Nvidia Stock Hobbles Into New Year on Perfect Storm of Bad Omens",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNc3V5Z1N6b2VCTVNOYzZQclpKcEdOUWcxQXdzR1c5cFRUSWVRUWx4TzNILXdMOU1uWkp4aXhuVFBkNDh2Z2hqNHNfd09QY0hkdS1wYTBXN0xjMFNmbVhCRFhtMGhZV0pMTEZCeVBwV1c1U3FobWpYMEFBdDAxUXc0VnNQbXBEZw?oc=5",
+      "title": "Here are the amounts you need to save — by income level — in 2027 if you want to be wealthy",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSXRrSzFXOEU5ZXdIaFRTazdhbzgyaDRhRVRNcXQ0cVBnbWpxN3ZGbWRsNTZYT1pMdFZKUUNJNXZoZVd2dW0tQnBiaXc4LU9XUGgwOEJZRVdFN2gyZ1NVMXE5NVZoZnJqX25yczlEWE5RcEVrZXJ5RWNfR192cldJb1ZLa1dJeDVlblh2VGFTaTNPRmw5dExVQlpNRGdDUDZaMWYzU2JYenNqZkhKLTNnYndKMlYxSzk0WDY3dVZNdnpaSDZCVjZZUjRVX2dlRXhQeTdFTjhKV1JTZ0VS?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 78,
@@ -377,7 +377,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 15:06:00 GMT",
+      "published": "Mon, 28 Dec 2026 15:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -407,8 +407,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Google is about to make it more difficult to sideload apps",
-      "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNcVBVaUhTZkRRVHJrTHZuSUpIWUZqUjRnY2RaZndEdmh6czRSaXRqcHJXNXFSYUpyZnJEQzcxYktCOVZQQVNMRDRWbkUwYktuYlU1U05QZm0wZGtTeEItS1RvWTZYa3lMS1g4c0kyVmEtNk1BS0hZelJtY1h5RXFTdU5xNDByeGU5VTBfaEZrU25iMDI2VXRMSFBUeVFjb2VNaDhRdG5CSjBZOTF3SVpWRTJKTVR6YXlIbS03VVNyenJBdmdQQzdKODFZODc4d3M1X1VSSDI3aVZRVUtDTFlQVGVKNzMyQVRmdjZMM3I3UUhQVWFpMnlOYzNsRGlOMEVTZEdfeC04ZnJjajRYZkd1YWNETTR1ZWVycjBMSnZuamJFOVBhMTRkdDFDc2pycFRrMkxwVHJhNU5tdWlzcnJiSnNMNVc3WlVoalpCdFZKS1luTGZqdGRTMFhlV2VfUlZPeFhBdmpRQVNGaGNYamc?oc=5",
+      "title": "iPhone 20 Pro Models Rumored to Be Wider With Bigger Batteries",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNU3R5ZDJwNE1mSnNfZG1rMkFPNHhkUTVmUWZXdzJBMC1oT1R2T3YwLUhXU05sbUwyc3FJa3dqVXN2UXpQLXphSzRTSENra1JidHBRTmZweTBLS1hqdm9iVjlwV0hFamdGTUJiYjRiQmNOOUJvUVZ1ZGRjREpkNTRVY2l5NkNEM0lWZEhn?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 76,
@@ -416,7 +416,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Mon, 28 Dec 2026 10:56:51 GMT",
+      "published": "Sun, 27 Dec 2026 21:24:00 GMT",
       "cross_source_hits": 1
     },
     {
