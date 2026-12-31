@@ -1,5 +1,180 @@
 [
   {
+    "id": 1798676276080,
+    "title": "Sony Is Training AI on Your PlayStation Data — With No Opt-Out",
+    "topic": "Sony can now use PlayStation players' personal data to train AI. Here's what you can do about it",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 31 00:17 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Sony is training AI on your PlayStation voice chats!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Mustafi Numann)",
+      "Unsplash (Nikita Kostrykin)",
+      "Unsplash (rur)",
+      "Wikimedia Commons Video"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power,_Data_and_Cooling_Infrastructure!.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_sun-synchronous_data_centers_02.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sony can",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/4tSExyvtHN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person typing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/crGmQ4mJyY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "data center",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mars_syn-synchronous_data_centers.webm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "sony can",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/FPasSxxtsN"
+      },
+      {
+        "type": "Video Clip",
+        "query": "calendar page",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/hQmn6DCN3p"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "sony can policy",
+        "provider": "Unsplash (Nikita Kostrykin)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/black-sony-ps2-controller-on-white-surface-i1Q9pphrWUw"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "sony can red locked door with digital glitch effect",
+        "provider": "Unsplash (Mustafi Numann)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-sony-headphones-on-a-dark-background-KeI2g1r_R3s"
+      },
+      {
+        "type": "Video Clip",
+        "query": "crowd looking",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ZJfhfvrDwI"
+      },
+      {
+        "type": "Video Clip",
+        "query": "crowd people",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/aiWERARfPi"
+      },
+      {
+        "type": "Video Clip",
+        "query": "game character",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/RPp9QxKCm1"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "video game character on screen",
+        "provider": "Unsplash (Florian Olivo)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"
+      },
+      {
+        "type": "Video Clip",
+        "query": "hand reaching",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BuE1Agw1dr"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "hand reaching for power button",
+        "provider": "Unsplash (rur)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/low-light-photo-of-left-persons-hand-pointing-gray-surface-KdyoamWWQ3g"
+      },
+      {
+        "type": "Video Clip",
+        "query": "empty room",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/pEeGts0hP9"
+      },
+      {
+        "type": "Video Clip",
+        "query": "empty dark",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/3Wpl6uWEk8"
+      },
+      {
+        "type": "Video Clip",
+        "query": "PlayStation logo on black background",
+        "provider": "Wikimedia Commons Video",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:How_to_Fix_Sticking_or_Squeaking_Buttons_on_the_PlayStation_1.webm"
+      }
+    ]
+  },
+  {
     "id": 1798505751920,
     "title": "OpenAI Just Killed the Mac Requirement",
     "topic": "Codex Cloud lets you preview iPhone apps without a Mac",
@@ -6953,85 +7128,6 @@
         "provider": "Coverr",
         "license": "Coverr License (Free Commercial)",
         "source_url": "https://coverr.co/videos/pyguZYu5ZN"
-      }
-    ]
-  },
-  {
-    "id": 1797860641230,
-    "title": "Qualcomm’s Big Flagship Snapdragon Miss",
-    "channel": "Tech Briefing",
-    "format": "Shorts",
-    "stage": "Ideation & Scripting",
-    "progress": 100,
-    "time": "Cloud · Dec 21 13:44 UTC",
-    "score": 85,
-    "tag": "REJECTED",
-    "color": "#f87171",
-    "youtube_url": "",
-    "hook": "Your next flagship phone is missing the fix you expected.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "andrew",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Visual Background",
-        "query": "procedural-gradient",
-        "provider": "AetherStudio",
-        "license": "Original Procedural Visual",
-        "source_url": "local"
-      },
-      {
-        "type": "Video Clip",
-        "query": "city skyline",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/11EOdx9qjO"
-      },
-      {
-        "type": "Video Clip",
-        "query": "computer processor",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/aXmzfWMUkQ"
-      },
-      {
-        "type": "Video Clip",
-        "query": "business office",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/ZpohoVyWZD"
-      },
-      {
-        "type": "Video Clip",
-        "query": "digital screen",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/nrDmzq5bU4"
-      },
-      {
-        "type": "Video Clip",
-        "query": "data graph",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/Be6oYB4jeR"
-      },
-      {
-        "type": "Video Clip",
-        "query": "city skyline",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/IZKB4qwfkp"
-      },
-      {
-        "type": "Video Clip",
-        "query": "smartphone screen",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/j4QKugY5DI"
       }
     ]
   }

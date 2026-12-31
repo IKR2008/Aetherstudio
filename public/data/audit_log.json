@@ -1,5 +1,26 @@
 [
   {
+    "title": "Sony Is Training AI on Your PlayStation Data — With No Opt-Out",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "openrouter:openrouter/auto",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Mustafi Numann)",
+      "Unsplash (Nikita Kostrykin)",
+      "Unsplash (rur)",
+      "Wikimedia Commons Video"
+    ],
+    "passed": true,
+    "score": 96,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2026-12-31T00:17:56.078245+00:00"
+  },
+  {
     "title": "OpenAI Just Killed the Mac Requirement",
     "channel": "Tech Briefing",
     "format": "Shorts",
