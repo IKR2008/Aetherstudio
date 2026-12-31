@@ -1,5 +1,182 @@
 [
   {
+    "id": 1798756411837,
+    "title": "Apple's 2027 Bottleneck: AI Glasses or Bust?",
+    "topic": "Everything Apple is Releasing in 2027: AI Glasses, iPhone 20, Robot HomeView and More",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Dec 31 22:33 UTC",
+    "score": 96,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Apple's 2027 frenzy hits one brutal bottleneck!",
+    "writer_ai": "openrouter:openrouter/auto",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=4); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Auguras Pipiras)",
+      "Unsplash (Igor Omilaev)",
+      "Unsplash (Nikolai Chernichenko)",
+      "Unsplash (Shekai)",
+      "Unsplash (Tobi)",
+      "Unsplash (Zana Latif)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone concept",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/E685sA9qo3"
+      },
+      {
+        "type": "Video Clip",
+        "query": "apple iphone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/AqIYfhv6gY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "everything apple iPhone 20 anniversary model",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apple_I"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iPhone 20 anniversary model",
+        "provider": "Unsplash (Zana Latif)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/blue-iphone-case-on-persons-hand-Ltro6Kc37S0"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Data_center"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "data center",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Google_data_centers"
+      },
+      {
+        "type": "Video Clip",
+        "query": "iphone pro",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/GiGXfTS1OU"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "iPhone Pro lineup models",
+        "provider": "Unsplash (Igor Omilaev)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/two-iphones-side-by-side-on-a-gray-background-lDWTfYhZ85w"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apple headquarters Cupertino building",
+        "provider": "Unsplash (Shekai)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-aerial-view-of-a-building-with-a-circular-roof-hAryFPeMqTM"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "everything apple but",
+        "provider": "Unsplash (Tobi)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-on-white-surface-zLCR7RsxYGs"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Mark Gurman Apple analyst",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/John_Ternus"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "everything apple mark",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Everything_Everything"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Apple Watch redesigned model",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Apple_Watch"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "everything apple redesigned",
+        "provider": "Unsplash (Nikolai Chernichenko)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/red-apple-sliced-hFBsF-CX5eQ"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person using smartphone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/AgXaYF5lws"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person using smartphone",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/3fJfi4ShuV"
+      },
+      {
+        "type": "Video Clip",
+        "query": "person wearing",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/9JjWXyOtnd"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "everything apple glasses save",
+        "provider": "Unsplash (Auguras Pipiras)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/an-apple-watch-is-surrounded-by-broken-glass-iB5-rkQ0kkg"
+      }
+    ]
+  },
+  {
     "id": 1798676276080,
     "title": "Sony Is Training AI on Your PlayStation Data — With No Opt-Out",
     "topic": "Sony can now use PlayStation players' personal data to train AI. Here's what you can do about it",
@@ -7035,99 +7212,6 @@
         "provider": "Openverse (flickr)",
         "license": "Creative Commons (by)",
         "source_url": "https://www.flickr.com/photos/186115482@N03/49248437858"
-      }
-    ]
-  },
-  {
-    "id": 1797860913398,
-    "title": "Why A Single Snowflake Used To Close Entire Cities",
-    "channel": "History, Unpacked",
-    "format": "Shorts",
-    "stage": "Ideation & Scripting",
-    "progress": 100,
-    "time": "Cloud · Dec 21 13:48 UTC",
-    "score": 84,
-    "tag": "REJECTED",
-    "color": "#f87171",
-    "youtube_url": "",
-    "hook": "A single winter storm could completely freeze an entire American city.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "andrew",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Video Clip",
-        "query": "modern technology",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/3KxKeM5fKk"
-      },
-      {
-        "type": "Video Clip",
-        "query": "blizzard street",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/2lP31rjsLG"
-      },
-      {
-        "type": "Video Clip",
-        "query": "laptop coding",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/rXf1Hyrfkk"
-      },
-      {
-        "type": "Video Clip",
-        "query": "business office",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/ZpohoVyWZD"
-      },
-      {
-        "type": "Video Clip",
-        "query": "digital screen",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/nrDmzq5bU4"
-      },
-      {
-        "type": "Video Clip",
-        "query": "winter city",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/9szqWAF6bj"
-      },
-      {
-        "type": "Video Clip",
-        "query": "old paper",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/lPk7SvjFBp"
-      },
-      {
-        "type": "Video Clip",
-        "query": "snow plow",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/UGYtRyPa8i"
-      },
-      {
-        "type": "Video Clip",
-        "query": "business office",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/LzeclFTWXc"
-      },
-      {
-        "type": "Video Clip",
-        "query": "sunny snow",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/pyguZYu5ZN"
       }
     ]
   }
