@@ -1,10 +1,10 @@
 {
   "region": "US",
-  "updatedAt": "2027-01-01T03:36:24.430072+00:00",
+  "updatedAt": "2027-01-01T04:26:12.189462+00:00",
   "count": 35,
   "items": [
     {
-      "title": "james van der beek",
+      "title": "joe flacco",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -13,11 +13,11 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "hayden panettiere",
+      "title": "taika waititi",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -26,11 +26,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "drew carey",
+      "title": "glen powell",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -39,7 +39,20 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
+      "cross_source_hits": 1
+    },
+    {
+      "title": "eric adams",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "source": "Google Trends US",
+      "channel": "History, Unpacked",
+      "virality_score": 88,
+      "score_basis": "Google Trends feed order",
+      "confidence": "source-rank heuristic",
+      "format": "Short 9:16",
+      "region": "US",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -95,7 +108,7 @@
       "cross_source_hits": 1
     },
     {
-      "title": "dolly parton",
+      "title": "keith urban and nicole kidman",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -104,7 +117,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
       "cross_source_hits": 1
     },
     {
@@ -160,19 +173,6 @@
       "cross_source_hits": 1
     },
     {
-      "title": "rob reiner",
-      "url": "https://trends.google.com/trending/rss?geo=US",
-      "source": "Google Trends US",
-      "channel": "History, Unpacked",
-      "virality_score": 84,
-      "score_basis": "Google Trends feed order",
-      "confidence": "source-rank heuristic",
-      "format": "Long-Form 16:9",
-      "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
-      "cross_source_hits": 1
-    },
-    {
       "title": "Warhammer Miniature of the Year 2026 – The winners revealed",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPay1renljajBaRUgwM0EtZFRiRnpOand1UzZwX1VneklHcko2eVBCZ09iQmNvZlZnZkJNaXgyRTlITkY2dXJjc295bi15N3RjTXRJZzVJS1JRcEl1cDlCWFNfSXJzVHV5R2hjOXBuUmhodm9mdjZ2WWxrbk5vOG0ybWF6N0tPTFJVUTNuUy1Ya3M5M0hMZ0hhZ1lGNkY3NkUzVFJjVzV0VWlBUnJtc3FZb0pNc3NraTg0ZkE?oc=5",
       "source": "Google News US · Tech",
@@ -212,8 +212,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Lana Del Rey Announces Two Albums, ‘Stove’ and ‘You’ve Got a Friend,’ Both Due This Spring",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcEl3R21DYWQwaVYzMmJVZWhEbnhOTXpRNkhycThJVVZuU0tQOWp6ajZXUjZYWjZvaXhPOXdtZUw4dmRGWk12anNGcmR3clRwVmdGRWpvalNQbzg3aTBRWjA2TFJuLWd2UlVoVy00MnpmeUJNNE9fYkFxR3ZwV0RjTGZnQTRnSWRRbThCVENJWWQ3UXJDbGZqbTlTUG9FM3dFSURBS0NWc0NJQQ?oc=5",
+      "title": "Lana Del Rey announces two new albums in 2027: Stove and You’ve Got a Friend",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcnhBZmpranZ2UzBZNjk5cVZFZjJuMVdQTFNFTEd0VkVPdFZTR1VTSGJaNng3a1dLbVhhNnI2eGhfT0xNWENTeGcxMFNiejBZNlY0OVRvb3RYaGRsY3owUjJIMi0wTWhZMW5qTGtyLWZaYzNZNWJ0M1BYaTl3XzJLNmpNdUZnQnBOWmJTc05tbkF1QjJNRnNnNUFXRkNVZ1RZS1VqRmFBY1BNVE1SYUxSYnFOU3hGWWNjYVJKbA?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 84,
@@ -221,11 +221,11 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 18:11:00 GMT",
+      "published": "Thu, 31 Dec 2026 22:40:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "ted turner",
+      "title": "jason statham",
       "url": "https://trends.google.com/trending/rss?geo=US",
       "source": "Google Trends US",
       "channel": "History, Unpacked",
@@ -234,12 +234,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
       "cross_source_hits": 1
     },
     {
-      "title": "Epic Games Boss Expects AI-Equipped Game Developers With 10x+ Productivity Boosts to Outcompete Both Old-School Studios (Who Have Only Months to Adapt) and ‘AI Slop’",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRHNWTXNUdFhkTEFNekxZS2I1RVFhX2g0U0tRTFZPWHVJc0lNQ0pvaDJLRTBENVJRM21CdDN6X3BZWFUwRXlHTEpEbVhYY1U2TWdvemljY0RqOXlpVlhidDJfcnlPUHdOcnBCMi1UQ2dRMEFlcjk1NkhIZEhqbllDM2thZ9IBiAFBVV95cUxPaFYzQ2lGMXFJb2thVlhzZUpoeUtLVXI5VjFkc1VMZXpPdEd1cWpGLXdrR3pvQlpNakFucXhhTG5hVmRNdDlQSThIeUdlM1lvZzFhMVhQcG1jWXdiWlZCYndoZzlqMGFOX3hzRlk5YlpJYVpZRkpLeGx2bkJ1V1FhS0V3WEFkOXJm?oc=5",
+      "title": "iPhone attack code found on 2,000 websites, from banks to schools",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOXREZEJNZ2pabzlQd21xVlptcjJyN0c0UEpDVlcxSktuYnM4MkZjSjRRYTkzLWlsd3gzZHYzay1sT0tfUnRSVFhKWE4wb0dxYU5LVE1GMlp3RVdENjQyV3VGM3p0MFlhZ0VqWEgyNXJZdjBnR3A1ZFVwWDJ4eE9Lb1RvelV3RTA?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 82,
@@ -247,7 +247,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 13:30:00 GMT",
+      "published": "Wed, 30 Dec 2026 17:11:46 GMT",
       "cross_source_hits": 1
     },
     {
@@ -264,8 +264,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Unusual high-energy nuclear recoil leads to a theory that proposes a new fundamental force",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1CcHNpckFVMHRZR0MxSEI1OFk2YlZpaDU3SDFsVmVmZ0V4WS1ocnBzWHpWZzlZeEhLM2Fscl9kNU91MWluaFJ5bUl6Y25HLUR1eDhnVW1fNFlkRHpybFFGX20wOEZ1TDA3M1N5TUt0a0RPcXVZT09zeQ?oc=5",
+      "title": "The Y Chromosome May Be Slowly Vanishing. Is a New Sex Gene The Future of Men?",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRV9qSFdoNE1ydml4MERXbEdTZ0puTGtwdENLUmpHWEd0ekJCVFMwU245blNHU2U3aWdyb2FLWjRMa21BRGRCcjRVMnFhSHBJZ0xnd3ZqQXNIVXNOaUF3bEFMcmVwUkcyUkZSRDVfbmd3SzBLcTA5SjJHOHNxNTlHV0VXY3YtWklYREU1enNETHIyamM4RWVYNlZNQmJieTllR2p6WTI3bkE?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 82,
@@ -273,12 +273,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Wed, 30 Dec 2026 17:00:01 GMT",
+      "published": "Thu, 31 Dec 2026 11:04:38 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Andy Cohen engaged to Kevin Sobieski on New Year's Eve – See the post",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaXJkbmh5RWxLWm9YN1B4bW9hYUZKSEY5eXItaWw0c2k2ZVhwZGxJZEVBdU5zMlR2QjdPRnNvUHlqcW1LRXU5MExzQVlmRmt3aWlueU4tOGZjM0s4dFg2U0lqSDliWGVzSU8yRDZ5Mzc2QS1aazFwSy1aZUJBVENVUEJDb0dLaFM5S2kzdGQxSlZjTUZQcnlvMThqdGNoVUd5X0FLWUlKSlROSXpPdVUxVVBuaWxpWGVFcFRTelMtQWN3Ti1QRVdhTQ?oc=5",
+      "title": "Kiefer Sutherland Charged With Battery and Assault by L.A. City Attorney",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOV0d6RXFSMGtlaHRoRDNlaDVzMXAtcWVhX1B5bjZMVEgxTG5PbzFLLWJJblNpN1hiM252cUlsbXNROWpkMXN5cTY3N3hTWjVBQnd2ZG1YSzRxUC1Rdml1eVlQaUlQTmNselJWV09uc1RLSlo0Ql9MeTdhanRNdzJmVno2VFdzc3hDTXhuLXE2X0JBeXFfVXZVaXRVLXEtOGJi?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 82,
@@ -286,12 +286,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 18:38:00 GMT",
+      "published": "Fri, 01 Jan 2027 01:17:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "iPhone attack code found on 2,000 websites, from banks to schools",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOXREZEJNZ2pabzlQd21xVlptcjJyN0c0UEpDVlcxSktuYnM4MkZjSjRRYTkzLWlsd3gzZHYzay1sT0tfUnRSVFhKWE4wb0dxYU5LVE1GMlp3RVdENjQyV3VGM3p0MFlhZ0VqWEgyNXJZdjBnR3A1ZFVwWDJ4eE9Lb1RvelV3RTA?oc=5",
+      "title": "Epic Games Boss Expects AI-Equipped Game Developers With 10x+ Productivity Boosts to Outcompete Both Old-School Studios (Who Have Only Months to Adapt) and ‘AI Slop’",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRHNWTXNUdFhkTEFNekxZS2I1RVFhX2g0U0tRTFZPWHVJc0lNQ0pvaDJLRTBENVJRM21CdDN6X3BZWFUwRXlHTEpEbVhYY1U2TWdvemljY0RqOXlpVlhidDJfcnlPUHdOcnBCMi1UQ2dRMEFlcjk1NkhIZEhqbllDM2thZ9IBiAFBVV95cUxPaFYzQ2lGMXFJb2thVlhzZUpoeUtLVXI5VjFkc1VMZXpPdEd1cWpGLXdrR3pvQlpNakFucXhhTG5hVmRNdDlQSThIeUdlM1lvZzFhMVhQcG1jWXdiWlZCYndoZzlqMGFOX3hzRlk5YlpJYVpZRkpLeGx2bkJ1V1FhS0V3WEFkOXJm?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 80,
@@ -299,7 +299,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 30 Dec 2026 17:11:46 GMT",
+      "published": "Thu, 31 Dec 2026 13:30:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -316,8 +316,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "How life could survive Mars' harsh conditions",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtZHo2TTJhLXJrdXY4NTFpaVNpM19yZGwwdXEtNlhZTUZ2ZVdQS0gwYVlJcUYyMUs4YURDa195aC1wVXJOWTZldkRrdGJhWjNQYUFuT3RlZXpQRXZSV0RtNHlIdThiN2hNUFI5eFVGb1BPMnNMVTRCMg?oc=5",
+      "title": "Unusual high-energy nuclear recoil leads to a theory that proposes a new fundamental force",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1CcHNpckFVMHRZR0MxSEI1OFk2YlZpaDU3SDFsVmVmZ0V4WS1ocnBzWHpWZzlZeEhLM2Fscl9kNU91MWluaFJ5bUl6Y25HLUR1eDhnVW1fNFlkRHpybFFGX20wOEZ1TDA3M1N5TUt0a0RPcXVZT09zeQ?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 80,
@@ -325,12 +325,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 30 Dec 2026 12:00:08 GMT",
+      "published": "Wed, 30 Dec 2026 17:00:01 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Kiefer Sutherland Charged With Battery & More Over Alleged Uber Driver Assault",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPd1YwM2Z0ay1CZ214UmdpdkEtb2NEUWd2TkI0eDRVcjlvSDI3RjI0X1d2UFVaNEFwSkw4ZlNQMlJZLUloWnd3TldLaEpjandIQk8tYkxzZGhUSy0xY2RxTWtVbUZHT3ktR2pnTjlESWNjbVg3YXoyanJ1QldBZEdLX2JjcU9tZw?oc=5",
+      "title": "Andy Cohen engaged to Kevin Sobieski on New Year's Eve – See the post",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaXJkbmh5RWxLWm9YN1B4bW9hYUZKSEY5eXItaWw0c2k2ZVhwZGxJZEVBdU5zMlR2QjdPRnNvUHlqcW1LRXU5MExzQVlmRmt3aWlueU4tOGZjM0s4dFg2U0lqSDliWGVzSU8yRDZ5Mzc2QS1aazFwSy1aZUJBVENVUEJDb0dLaFM5S2kzdGQxSlZjTUZQcnlvMThqdGNoVUd5X0FLWUlKSlROSXpPdVUxVVBuaWxpWGVFcFRTelMtQWN3Ti1QRVdhTQ?oc=5",
       "source": "Google News US · Entertainment",
       "channel": "Pixel Lore",
       "virality_score": 80,
@@ -338,7 +338,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 21:47:00 GMT",
+      "published": "Thu, 31 Dec 2026 18:38:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -355,8 +355,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "2026 was the year that AI became impossible to ignore",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lT3QwX1NVV3dxdWlyZmstZ1NmVzJ1MVF0QV96M0QwamtMS3pPTUN2NlZ6OXdUNmplWU02c2poWmFScWJISFZfbWp2Ml9HS2pERXBRZE1SUW1nOEJYRTk1Y2xYZzNaMW1SYlBqQQ?oc=5",
+      "title": "NSA issues rare public warning on AI's threat to digital security",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWmdNSTRmNG9VU1YyN0I3dUVZTUV6VHBYdlpLTzFDMVp2YnR2V1JDMWMwaURlTl9aOTlMaFV6X2k4QU83ZEt5LXd6ZHdaTnd5VEZSQUhXR01pbjdYbGJRZEhnY0pKSTk3bG1kcWVSaTVNc0FsdVRFQ3dOSmV3VG44cXdrSk9oZm1OVjRoblR1M2xPZUhKMWFIVjdOMkdfLWFsT1ZBQkNQNnY2eWFvVVE?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 78,
@@ -364,12 +364,12 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 17:31:03 GMT",
+      "published": "Thu, 31 Dec 2026 23:55:39 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Counting Down to 2027: One",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMzd3OEhHQ1JnUU9IZFo2dzBfTDJPTEUzbnBpdEtiTUNqamtoVXdoWG1weWltM29kd3lUS1Y3MENKOUhkUmRYZGNmTFVZdzdKS3ZEeDM2ZWxoWW51WTZFT2t4b0VVdXU1Wjdwdm01TldkZ29JakRieFJDZ2ZzX3o3bQ?oc=5",
+      "title": "How life could survive Mars' harsh conditions",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtZHo2TTJhLXJrdXY4NTFpaVNpM19yZGwwdXEtNlhZTUZ2ZVdQS0gwYVlJcUYyMUs4YURDa195aC1wVXJOWTZldkRrdGJhWjNQYUFuT3RlZXpQRXZSV0RtNHlIdThiN2hNUFI5eFVGb1BPMnNMVTRCMg?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 78,
@@ -377,7 +377,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 05:00:00 GMT",
+      "published": "Wed, 30 Dec 2026 12:00:08 GMT",
       "cross_source_hits": 1
     },
     {
@@ -394,8 +394,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "New T’au Empire Supreme Commander spearheads the Great Expansion",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcGstVmZ3TzFVa01ndzlkR3lkZHlqajkyUDk3S2F5bFFlLUJhTnAtODQ1UWpWQWY1ZGx1WEZLb0Y4QWhGeHUxVmVnSHJVa0RYYU55WDF4RE9Ealo0dmdtZzk1VmIwSXpVYTJHSDZlRmpRcVVoTUtORUhFM3doSEF6azlxVFFtUE95YTBsVzRBcjE4RWFUNEplYzZCenppTHlUSUpucHE4VUNiMGNyb1YtRHhLMGY1YXdEaFZVR1pxYkllQQ?oc=5",
+      "title": "Ghost Of Yōtei Legends And Kena: Bridge Of Spirits Lead The January 2027 PlayStation Plus Free Games Drop",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQa0E3TVVZYWVhdjM1dlFqdE05ZFdTUURWdy1QVkZlNlYyUXFMRHIyRG5WVGNubmc2aDEzT3ZEcEdFbFRaRUZXWnpiSGZKT0JLZUo2WnVueHUtZFdNUkwxaTdpVlBadVppVUxzd244dGdWRXltRS1YTXU2bktDYzFNbE5NVklQQVVDWkc1ZXZVRHIwSGRnNnR2empzc0ZpcDd2cHdMWHAzNWpNeks4a09WYzNCd3ByUER5bGhhbDJTWnhhZw?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 76,
@@ -403,12 +403,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 13:02:24 GMT",
+      "published": "Wed, 30 Dec 2026 17:35:00 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "3 cheeses recalled nationwide over listeria concerns. See products",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSVJGU3h5aHY2dmJpWElaamdudEFSOEpDT2tVSmNhRHB2d2Jjb1plZGdwVUZmWEhhZHJHQTdVOHFDYmllMnpWSnNNMkUteEpyQ3VEWkVIcTNmd0dhWTNMeG41bUtQMzNCM1BSR3diQUV6QzQ3ekNaaHJDNGZZckN5X0VVWlZsRF9NMURFRVdUSGtDRnJZYU5lVWZ3d3M1aTR4SlNrS3JkRDNLLWNDNTI0aFlmQ0JoVkVkRHdYUTQxejdXZUJsQ0R3UlpLU1N0X08xcWQxMDlwYzk?oc=5",
+      "title": "2026 was the year that AI became impossible to ignore",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lT3QwX1NVV3dxdWlyZmstZ1NmVzJ1MVF0QV96M0QwamtMS3pPTUN2NlZ6OXdUNmplWU02c2poWmFScWJISFZfbWp2Ml9HS2pERXBRZE1SUW1nOEJYRTk1Y2xYZzNaMW1SYlBqQQ?oc=5",
       "source": "Google News US · Business",
       "channel": "Money, Decoded",
       "virality_score": 76,
@@ -416,12 +416,12 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 20:02:00 GMT",
+      "published": "Thu, 31 Dec 2026 17:31:03 GMT",
       "cross_source_hits": 1
     },
     {
-      "title": "Northern Lights Alert: 12 States May See Aurora Tonight As 2027 Begins",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdlAySUZqb0FrcElHRC0xUWdLWEVCZlIxQ0ZZZWFNY1FJYW5XWkJOSV9CVHFKUUNvTjNOYktKVnpvMGdDRUc3Y015d3RaWWdMUjNfU1k2djJYM0RJMklQTHg3ajh5eU1rSHktLXI4X0dvel9yXzNreERQZFQ1QWhEdlBwM0NjNGZlVEl0UW5GTlZuVWVXVDF5ZUszcw?oc=5",
+      "title": "Counting Down to 2027: One",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMzd3OEhHQ1JnUU9IZFo2dzBfTDJPTEUzbnBpdEtiTUNqamtoVXdoWG1weWltM29kd3lUS1Y3MENKOUhkUmRYZGNmTFVZdzdKS3ZEeDM2ZWxoWW51WTZFT2t4b0VVdXU1Wjdwdm01TldkZ29JakRieFJDZ2ZzX3o3bQ?oc=5",
       "source": "Google News US · Science",
       "channel": "History, Unpacked",
       "virality_score": 76,
@@ -429,7 +429,7 @@
       "confidence": "source-rank heuristic",
       "format": "Long-Form 16:9",
       "region": "US",
-      "published": "Thu, 31 Dec 2026 08:57:44 GMT",
+      "published": "Thu, 31 Dec 2026 05:00:00 GMT",
       "cross_source_hits": 1
     },
     {
@@ -446,8 +446,8 @@
       "cross_source_hits": 1
     },
     {
-      "title": "Ghost Of Yōtei Legends And Kena: Bridge Of Spirits Lead The January 2027 PlayStation Plus Free Games Drop",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQa0E3TVVZYWVhdjM1dlFqdE05ZFdTUURWdy1QVkZlNlYyUXFMRHIyRG5WVGNubmc2aDEzT3ZEcEdFbFRaRUZXWnpiSGZKT0JLZUo2WnVueHUtZFdNUkwxaTdpVlBadVppVUxzd244dGdWRXltRS1YTXU2bktDYzFNbE5NVklQQVVDWkc1ZXZVRHIwSGRnNnR2empzc0ZpcDd2cHdMWHAzNWpNeks4a09WYzNCd3ByUER5bGhhbDJTWnhhZw?oc=5",
+      "title": "New T’au Empire Supreme Commander spearheads the Great Expansion",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcGstVmZ3TzFVa01ndzlkR3lkZHlqajkyUDk3S2F5bFFlLUJhTnAtODQ1UWpWQWY1ZGx1WEZLb0Y4QWhGeHUxVmVnSHJVa0RYYU55WDF4RE9Ealo0dmdtZzk1VmIwSXpVYTJHSDZlRmpRcVVoTUtORUhFM3doSEF6azlxVFFtUE95YTBsVzRBcjE4RWFUNEplYzZCenppTHlUSUpucHE4VUNiMGNyb1YtRHhLMGY1YXdEaFZVR1pxYkllQQ?oc=5",
       "source": "Google News US · Tech",
       "channel": "Tech Briefing",
       "virality_score": 74,
@@ -455,7 +455,7 @@
       "confidence": "source-rank heuristic",
       "format": "Short 9:16",
       "region": "US",
-      "published": "Wed, 30 Dec 2026 17:35:00 GMT",
+      "published": "Thu, 31 Dec 2026 13:02:24 GMT",
       "cross_source_hits": 1
     }
   ]
