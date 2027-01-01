@@ -1,5 +1,204 @@
 [
   {
+    "id": 1798774766141,
+    "title": "Oliver Mackenzie's 2026 Top 5: The Real Winner",
+    "topic": "The Oliver Mackenzie Collection 2026: Top 5 Games of the Year",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "stage": "QC & Copyright Gate",
+    "progress": 100,
+    "time": "Cloud · Jan 01 03:39 UTC",
+    "score": 97,
+    "tag": "CLOUD READY",
+    "color": "#34d399",
+    "youtube_url": "",
+    "hook": "Oliver Mackenzie's 2026 list ignores the biggest hype!",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "brain_reason": "Groq primary (fast breaking/viral pacing score=2); OpenRouter & Gemini backups",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Branden Skeli)",
+      "Unsplash (Chuck Fortner)",
+      "Unsplash (ELLA DON)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Javier Martínez)",
+      "Unsplash (Kamil Switalski)",
+      "Unsplash (Pict4life)",
+      "Wikipedia"
+    ],
+    "vision_verified_cuts": 0,
+    "licenses": [
+      {
+        "type": "Voiceover",
+        "query": "kokoro:am_michael",
+        "provider": "Kokoro-82M (ONNX)",
+        "license": "Kokoro-82M Neural Voice (Apache 2.0 Commercial)",
+        "source_url": "https://github.com/thewh1teagle/kokoro-onnx",
+        "rights_basis": "license",
+        "rights_verified": true
+      },
+      {
+        "type": "Background Music",
+        "query": "ambient-cinematic-pad",
+        "provider": "AetherStudio Synth",
+        "license": "Original Procedural Audio (100% Copyright-Free)",
+        "source_url": "local://procedural-ambient-bed",
+        "rights_basis": "generated",
+        "rights_verified": true
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/BUualSUsgd"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/nVeomjBiRm"
+      },
+      {
+        "type": "Video Clip",
+        "query": "neon computer",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/bTylW2OT5c"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Fast-paced montage of video game controllers, glowing screens",
+        "provider": "Unsplash (Branden Skeli)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/game-console-and-controller-with-figurines-ssVt_BoJV2U"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/79JVmW8DHo"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/oihaLuXlMw"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/ntEkqNCmdO"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Xbox controller, glitching screen effect, technical error code",
+        "provider": "Unsplash (Javier Martínez)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/game-controller-in-neon-light-hUD0PUczwJQ"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "Xbox controller, glitching screen effect, technical error code",
+        "provider": "Unsplash (Kamil Switalski)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/white-xbox-one-game-controller-SuPAbuuK7f4"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "neon computer",
+        "provider": "Unsplash (ELLA DON)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/a-computer-keyboard-sitting-on-top-of-a-desk-gETE8IyZPrM"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/JYsyk3il86"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/HD3Tqf2ndH"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "oliver mackenzie industry",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Mackenzie_Bowell"
+      },
+      {
+        "type": "Video Clip",
+        "query": "city skyline",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/PEbDfzKMdz"
+      },
+      {
+        "type": "Video Clip",
+        "query": "finance business",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/0FW9yIS3na"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "digital foundry frame",
+        "provider": "Unsplash (Pict4life)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/empty-silver-picture-frame-on-a-wall-MgUVqNIo04Q"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "oliver mackenzie oliver",
+        "provider": "Wikipedia",
+        "license": "Free / Creative Commons (Wikimedia)",
+        "source_url": "https://en.wikipedia.org/wiki/Oliver_Cromwell"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "esports gaming",
+        "provider": "Unsplash (Florian Olivo)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"
+      },
+      {
+        "type": "Photo (Ken Burns)",
+        "query": "gaming setup",
+        "provider": "Unsplash (Chuck Fortner)",
+        "license": "Unsplash License (Free Commercial)",
+        "source_url": "https://unsplash.com/photos/gaming-workspace-with-neon-signs-LFVBohYmtgc"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/8tTBIIMa4z"
+      },
+      {
+        "type": "Video Clip",
+        "query": "video gaming",
+        "provider": "Coverr",
+        "license": "Coverr License (Free Commercial)",
+        "source_url": "https://coverr.co/videos/lg18iywndb"
+      }
+    ]
+  },
+  {
     "id": 1798756411837,
     "title": "Apple's 2027 Bottleneck: AI Glasses or Bust?",
     "topic": "Everything Apple is Releasing in 2027: AI Glasses, iPhone 20, Robot HomeView and More",
@@ -7091,127 +7290,6 @@
         "provider": "Wikipedia",
         "license": "Free / Creative Commons (Wikimedia)",
         "source_url": "https://en.wikipedia.org/wiki/Interplanetary_spaceflight"
-      }
-    ]
-  },
-  {
-    "id": 1797866432991,
-    "title": "Samsung's 3-Year Galaxy Strategy",
-    "channel": "Tech Briefing",
-    "format": "Shorts",
-    "stage": "Ideation & Scripting",
-    "progress": 100,
-    "time": "Cloud · Dec 21 15:20 UTC",
-    "score": 84,
-    "tag": "REJECTED",
-    "color": "#f87171",
-    "youtube_url": "",
-    "hook": "Most people keep their Galaxy phone for over three years.",
-    "licenses": [
-      {
-        "type": "Voiceover",
-        "query": "andrew",
-        "provider": "Microsoft Edge-TTS",
-        "license": "Edge-TTS Neural Voice (Original)",
-        "source_url": "edge-tts"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "Samsung Galaxy smartphone on desk",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Galaxy_Nexus"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "samsung wants galaxy",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Z_Flip_7"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "pile of old smartphones",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "upgrading used feel",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/PalmPilot"
-      },
-      {
-        "type": "Video Clip",
-        "query": "person holding",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/vuvTKhvob9"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "Samsung flagship store display",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "samsung wants those",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Samsung_Electronics"
-      },
-      {
-        "type": "Video Clip",
-        "query": "futuristic",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/70N5BxZcLx"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "Samsung Galaxy device close up",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_7"
-      },
-      {
-        "type": "Video Clip",
-        "query": "fast city traffic timelapse at night",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/HroOw0gySy"
-      },
-      {
-        "type": "Video Clip",
-        "query": "three",
-        "provider": "Coverr",
-        "license": "Coverr License (Free Commercial)",
-        "source_url": "https://coverr.co/videos/q59CQJeqJW"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "Android smartphone screen interface",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Android_Nougat"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "bridging massive gap",
-        "provider": "Wikipedia",
-        "license": "Free / Creative Commons (Wikimedia)",
-        "source_url": "https://en.wikipedia.org/wiki/Loughborough_Gap"
-      },
-      {
-        "type": "Photo (Ken Burns)",
-        "query": "latest Samsung Galaxy smartphone",
-        "provider": "Openverse (flickr)",
-        "license": "Creative Commons (by)",
-        "source_url": "https://www.flickr.com/photos/186115482@N03/49248437858"
       }
     ]
   }

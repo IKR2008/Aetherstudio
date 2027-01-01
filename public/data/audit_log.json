@@ -1,5 +1,29 @@
 [
   {
+    "title": "Oliver Mackenzie's 2026 Top 5: The Real Winner",
+    "channel": "Tech Briefing",
+    "format": "Shorts",
+    "writer_ai": "groq:qwen/qwen3.8-27b",
+    "auditor_ai": "gemini:gemini-3.5-flash-lite",
+    "media_providers": [
+      "AetherStudio Synth",
+      "Coverr",
+      "Kokoro-82M (ONNX)",
+      "Unsplash (Branden Skeli)",
+      "Unsplash (Chuck Fortner)",
+      "Unsplash (ELLA DON)",
+      "Unsplash (Florian Olivo)",
+      "Unsplash (Javier Martínez)",
+      "Unsplash (Kamil Switalski)",
+      "Unsplash (Pict4life)",
+      "Wikipedia"
+    ],
+    "passed": true,
+    "score": 97,
+    "reason": "Passed all 6 automated safety, copyright & media checks.",
+    "timestamp": "2027-01-01T03:39:26.139777+00:00"
+  },
+  {
     "title": "Apple's 2027 Bottleneck: AI Glasses or Bust?",
     "channel": "Tech Briefing",
     "format": "Shorts",
